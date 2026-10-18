@@ -8,3 +8,9 @@
     padding-block: var(--sp-9);
   }
 }
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--sp-7);
+}

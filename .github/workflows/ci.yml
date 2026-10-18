@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   checks:
-    name: Typecheck, lint, unit tests, build
+    name: Typecheck, lint, translations, unit tests, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,6 +29,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run i18n:check
       - run: npm test
       - run: npm run build
 
