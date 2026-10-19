@@ -14,15 +14,16 @@ npm run dev                  # האתר עולה בכתובת שמודפסת ב�
 
 ## פקודות
 
-| פקודה               | מה היא עושה                                                                   |
-| ------------------- | ----------------------------------------------------------------------------- |
-| `npm run dev`       | שרת פיתוח עם רענון אוטומטי                                                    |
-| `npm run build`     | בדיקת טיפוסים ובנייה לתיקייה `dist`                                           |
-| `npm run typecheck` | בדיקת טיפוסים בלבד                                                            |
-| `npm run lint`      | ESLint                                                                        |
-| `npm run format`    | סידור קוד עם Prettier                                                         |
-| `npm test`          | בדיקות יחידה (Vitest)                                                         |
-| `npm run test:e2e`  | בדיקות קצה לקצה (Playwright). בפעם הראשונה: `npx playwright install chromium` |
+| פקודה                | מה היא עושה                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`        | שרת פיתוח עם רענון אוטומטי                                                    |
+| `npm run build`      | בדיקת טיפוסים ובנייה לתיקייה `dist`                                           |
+| `npm run typecheck`  | בדיקת טיפוסים בלבד                                                            |
+| `npm run lint`       | ESLint                                                                        |
+| `npm run format`     | סידור קוד עם Prettier                                                         |
+| `npm run i18n:check` | בדיקה ש-en.json ו-he.json זהים במפתחות                                        |
+| `npm test`           | בדיקות יחידה (Vitest)                                                         |
+| `npm run test:e2e`   | בדיקות קצה לקצה (Playwright). בפעם הראשונה: `npx playwright install chromium` |
 
 ## מבנה
 
