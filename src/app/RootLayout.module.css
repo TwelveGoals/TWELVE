@@ -1,0 +1,10 @@
+.main {
+  padding-block: var(--sp-8);
+  padding-inline: var(--gutter);
+}
+
+@container app (min-width: 640px) {
+  .main {
+    padding-block: var(--sp-9);
+  }
+}
