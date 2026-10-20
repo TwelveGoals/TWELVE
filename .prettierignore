@@ -6,3 +6,4 @@ package-lock.json
 *.docx
 CLAUDE.md
 DECISIONS.md
+src/shared/lib/database.types.ts
