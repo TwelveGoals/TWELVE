@@ -41,6 +41,18 @@ npm run db:types                                           # ואז לעדכן �
 
 לא יוצרים ולא משנים טבלאות בממשק של Supabase.
 
+**רשת:** פקודות שמתחברות למסד הנתונים (`db push`, `migration list`, `link`) צריכות פורטים 5432 ו-6543. רשת האורחים של האוניברסיטה (HUJI-guest) חוסמת אותם. מריצים מהבית או מנקודה חמה.
+
+## אתרים
+
+| סביבה       | ענף        | כתובת                                  | Supabase         |
+| ----------- | ---------- | -------------------------------------- | ---------------- |
+| ייצור       | `main`     | https://twelve-goals.pages.dev         | `twelve-prod`    |
+| בדיקות      | `develop`  | https://develop.twelve-goals.pages.dev | `twelve-staging` |
+| תצוגה של PR | כל ענף אחר | קישור שמופיע ב-PR                      | `twelve-staging` |
+
+האירוח ב-Cloudflare Pages (פרויקט `twelve-goals`). המשתנים `VITE_SUPABASE_*` מוגדרים שם בנפרד ל-Production ול-Preview.
+
 ## מבנה
 
 ```
