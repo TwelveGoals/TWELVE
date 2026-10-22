@@ -1,0 +1,175 @@
+/*
+ * Design tokens, from the Twelve design system v1.2 (palette A).
+ * Components use role names only (var(--brand), var(--surface)...), never raw values.
+ * Theme: no attribute = follow the OS; data-theme="light" | "dark" on <html> = user choice.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #eaf0fa;
+  --surface: #ffffff;
+  --surface2: #f2f5fb;
+  --line: #e0e6f1;
+
+  /* Text */
+  --text: #0b1220;
+  --muted: #586379;
+  --faint: #a3aec2; /* decorative only, never for readable text */
+
+  /* Brand */
+  --brand: #1b76ff;
+  --brand-ink: #1255bf;
+  --brand-soft: #e1edff;
+  --on-brand: #ffffff;
+
+  /* Accent: today, success, progress */
+  --accent: #0dcdb7;
+  --accent-soft: #d3f5f0;
+  --accent-ink: #096e62;
+  --on-accent: #04201b;
+
+  /* Warning: delay, not reached, blocked (never red) */
+  --warn-soft: #ffebdc;
+  --warn-ink: #b4420b;
+
+  /* Glass: bottom bar and notifications sheet only */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.7);
+  --glass-bar-filter: blur(16px) saturate(1.5);
+  --glass-sheet-filter: blur(20px) saturate(1.6);
+
+  --shadow: 0 1px 2px rgba(20, 40, 90, 0.06), 0 10px 26px rgba(40, 80, 160, 0.1);
+
+  /* Typography */
+  --font-sans: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --fs-display: 34px;
+  --fs-title: 22px;
+  --fs-heading: 21px;
+  --fs-subheading: 15px;
+  --fs-body: 13px;
+  --fs-body-strong: 13.5px;
+  --fs-label: 12px;
+  --fs-caption: 12px; /* 12px is the minimum for any text */
+  --fs-number: 30px;
+
+  --lh-display: 1.15;
+  --lh-heading: 1.2;
+  --lh-subheading: 1.3;
+  --lh-body: 1.45;
+  --lh-label: 1.4;
+  --lh-caption: 1.5;
+
+  --ls-display: -0.02em;
+  --ls-heading: -0.015em;
+  --ls-subheading: -0.01em;
+
+  /* Spacing (4px base) */
+  --sp-1: 4px;
+  --sp-2: 6px;
+  --sp-3: 8px;
+  --sp-4: 10px;
+  --sp-5: 12px;
+  --sp-6: 14px;
+  --sp-7: 16px;
+  --sp-8: 20px;
+  --sp-9: 28px;
+  --sp-10: 32px;
+  --sp-11: 40px;
+
+  --gutter: var(--sp-7); /* 16 on mobile, 32 from tablet (set in global.css) */
+  --card-gap: var(--sp-4); /* 10 on mobile, 14 from tablet */
+  --card-padding: var(--sp-6);
+
+  /* Radii */
+  --r-xs: 10px; /* calendar day */
+  --r-icon: 13px; /* icon button */
+  --r-ctl: 14px; /* button, input */
+  --r-md: 16px; /* option row, goal preview */
+  --r-card: 20px;
+  --r-tab: 25px; /* bottom bar */
+  --r-sheet: 28px; /* notifications sheet */
+  --r-pill: 99px;
+
+  /* Touch targets */
+  --target-primary: 44px;
+  --target-secondary: 36px;
+
+  /* Focus */
+  --focus-ring: 2px solid var(--brand);
+  --focus-offset: 2px;
+
+  /* States */
+  --hover-filter: brightness(1.06);
+  --pressed-shift: translateY(1px);
+
+  /* Motion */
+  --dur-toggle: 150ms;
+  --dur-pop: 500ms;
+  --dur-story-step: 1200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout */
+  --sidebar-tablet: 76px;
+  --sidebar-desktop: 244px;
+  --aside-desktop: 320px;
+  --content-tablet: 720px;
+  --content-desktop: 760px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #030712;
+    --surface: #0e1524;
+    --surface2: #131c2f;
+    --line: #1e283b;
+    --text: #f3f4f6;
+    --muted: #9aa4b6;
+    --faint: #566279;
+    --brand: #2f82ff;
+    --brand-ink: #7db1ff;
+    --brand-soft: #10244a;
+    --on-brand: #ffffff;
+    --accent: #0dcdb7;
+    --accent-soft: #0b3a38;
+    --accent-ink: #4fe3d0;
+    --on-accent: #04201b;
+    --warn-soft: #3a2212;
+    --warn-ink: #fdba74;
+    --glass: rgba(17, 24, 39, 0.55);
+    --glass-line: rgba(255, 255, 255, 0.09);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #030712;
+  --surface: #0e1524;
+  --surface2: #131c2f;
+  --line: #1e283b;
+  --text: #f3f4f6;
+  --muted: #9aa4b6;
+  --faint: #566279;
+  --brand: #2f82ff;
+  --brand-ink: #7db1ff;
+  --brand-soft: #10244a;
+  --on-brand: #ffffff;
+  --accent: #0dcdb7;
+  --accent-soft: #0b3a38;
+  --accent-ink: #4fe3d0;
+  --on-accent: #04201b;
+  --warn-soft: #3a2212;
+  --warn-ink: #fdba74;
+  --glass: rgba(17, 24, 39, 0.55);
+  --glass-line: rgba(255, 255, 255, 0.09);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px rgba(0, 0, 0, 0.5);
+}
