@@ -1,274 +1,278 @@
-# Twelve: החלטות, נתונים וקישורים
+# Twelve: decisions, data and links
 
-מסמך הרקע המלא. `CLAUDE.md` קצר וחל תמיד, והמסמך הזה מכיל את הפירוט כדי שאפשר יהיה להמשיך מאותו מקום בשיחה חדשה. עודכן ב-24.10.2026.
+The full background document. `CLAUDE.md` is short and always applies; this document holds the details so work can resume from the same place in a new conversation. Updated 24.10.2026.
 
-## 1. שינוי היקף (18.10.2026)
+## 1. Scope change (18.10.2026)
 
-הוחלט להוריד בשלב זה: **שותפים לאתגר, מנטורים, ותקשורת חופשית בין משתמשים.** הבהרת המייסדת (18.10): "אינטראקציה" שהוסרה היא תוכן חופשי בין משתמשים, כמו תגובות טקסט על פרסום או צ'אט. מעקב, עידוד, פיד ופרופיל נשארים כמו שתוכננו.
+Removed for now: **challenge partners, mentors, and free-form communication between users.** Founder clarification (18.10): the removed "interaction" is free-form content between users, such as text comments on a post or chat. Follows, cheers, feed and profile stay as planned.
 
-| מה | מצב |
+| What | Status |
 | --- | --- |
-| שותפים לאתגר (עד 3 אנשים), הזמנה, התאמה אוטומטית, תזכורת ידידותית, כרטיס שותף | הורד |
-| מנטורים | הורד (גם קודם לא בגרסה הראשונה) |
-| תגובות טקסט, צ'אט, הודעות בין משתמשים | הורד (גם קודם לא תוכנן) |
-| מעקב, בקשות מעקב לפרופיל פרטי (אישור או דחייה, בקשה חוזרת אחרי 7 ימים), התראות מעקב | **נשאר כמו שתוכנן** |
-| פיד אבני דרך עם שמות: אבני דרך (שבוע הושלם, יעד הושג, מתחילים מחדש) נכנסות לפיד של העוקבים המאושרים. המחבר יכול להסיר | **נשאר כמו שתוכנן** |
-| עידוד (cheer): מונה, עידוד חוזר מבטל, התראה מרוכזת למחבר | **נשאר כמו שתוכנן** |
-| פרופיל שנראה לאחרים והגדרת ציבורי או פרטי (פרטי: שם מוצג, תוכן מוסתר, עוקבים קיימים נשארים) | **נשאר כמו שתוכנן** |
-| דף מחזור | **נשאר, נתונים מצטברים וסטטיסטיקות בלבד.** בלי רשימת משתתפים ובלי שמות. מחזור קטן מוצג בלי אחוזים. ייתכן שינוי בהמשך |
+| Challenge partners (up to 3 people), invitation, automatic matching, friendly reminder, partner card | Removed |
+| Mentors | Removed (was not in the first version before either) |
+| Text comments, chat, messages between users | Removed (was never planned) |
+| Follows, follow requests for a private profile (approve or reject, re-request after 7 days), follow notifications | **Kept as planned** |
+| Milestone feed with names: milestones (week completed, goal achieved, starting over) go into approved followers' feeds. The author can remove them | **Kept as planned** |
+| Cheer: counter, a second cheer cancels, aggregated notification to the author | **Kept as planned** |
+| Profile visible to others and a public or private setting (private: name shown, content hidden, existing followers stay) | **Kept as planned** |
+| Cohort page | **Kept, aggregate data and statistics only.** No participant list and no names. A small cohort is shown without percentages. May change later |
 
-**מסכים מתוך 27 שעוצבו:**
+**Screens out of the 27 designed:**
 
-- **נשארים (25):** כל המסכים חוץ משותפים והזמנת שותף. בית והגדרות בלי שורות וכרטיסי שותפים. דף המחזור עובר לפילוח נתונים בלבד.
-- **מושמטים (2):** שותפים, הזמנת שותף.
+- **Kept (25):** every screen except partners and partner invitation. Home and settings without partner rows and cards. The cohort page becomes a data breakdown only.
+- **Dropped (2):** partners, partner invitation.
 
-**השפעה על הנתונים:** אין טבלאות לשותפויות, מנטורים ותגובות. יש טבלאות למעקב (כולל בקשות), אבני דרך ועידודים. המחזור נגזר מחודש תחילת המסע, בלי טבלה (סעיף 12).
+**Data impact:** no tables for partnerships, mentors or comments. There are tables for follows (including requests), milestones and cheers. The cohort is derived from the journey start month, with no table (section 12).
 
-**השפעה על התכנית:** שלב 3 כולל שוב את החלק החברתי (בלי שותפים) וגם ניהול. התכנית עוד לא עודכנה, וצריך לעדכן אותה בהתייעצות.
+**Plan impact:** phase 3 again includes the social part (without partners) and admin. The plan was updated on 24.10 (section 9).
 
-**האפיון והמוקאפים המקוריים עדיין כוללים שותפים, ודף מחזור עם חברים.** אלה מחוץ להיקף.
+**The original spec and mockups still include partners, and a cohort page with members.** Those are out of scope.
 
-## 2. כללי מוצר (מעודכן)
+## 2. Product rules (updated)
 
-1. **מסע:** 12 תחנות, חודש לכל תחנה, מתחיל תמיד ב-1 לחודש הבא לפי אזור הזמן של המשתמש.
-2. **יעד:** מובנה. שדות: שם האתגר, סוג מדד, מספר, יחידה, תנאים. כמות קהל גדולה יותר נחשבת רמה קשה יותר.
-3. **נעילה:** ב-1 לחודש, לא ניתנת לעריכה לאיש. אישור מפורש לפני.
-4. **תוצאה (עודכן 24.10):** נקבעת אוטומטית מהתיעוד, בלי דיווח עצמי. היעד הושג כשלפחות אימון אחד בחודש עמד במספר ובכל התנאים (בכל תיעוד מסמנים אילו תנאים התקיימו). "הושג" מוצג מיד, ונוצרת אבן דרך. אפשר להשלים תיעוד של ימי החודש עד יום אחד אחרי סופו (לפי אזור הזמן של המשתמש), ואז התוצאה ננעלת: הושג או לא הושג.
-5. **חזרה וחסימה:** יעד זהה = אותו מפתח יעד. הושג: חסום ל-12 חודשים אחרי חודש ההשגה. לא הושג: אפשר שוב רק אחרי פער של חודש. אותה מיומנות ברמה אחרת = אתגר חדש (קשה יותר אחרי הצלחה, קל יותר אחרי כישלון). בחודש שאחרי סיכום מוצגים אתגרים חדשים בלבד.
-6. **איחור:** פער = אימונים מתוכננים עד היום פחות אימונים שבוצעו. 1: עדין, 2 עד 3: מאוזן, 4 ומעלה: תקיף. ביום הראשון בחודש אין הודעה. חישוב פעם ביום ובכל תיעוד. ההודעה מוצגת בכרטיס "הקצב שלך" בבית, לא כהתראה.
-7. **תיעוד וצ'ק-אין:** תיעוד אימון אחד לכל פעם (משך, תוצאה, סימון תנאים שהתקיימו אם ליעד יש תנאים, הערה). בשלושת הימים האחרונים של החודש יש תזכורות לתעד בזמן. צ'ק-אין שבועי עד יום ראשון. תזכורות בפעמון בלבד (ברירת מחדל: יומי 19:00, יום ראשון 18:00, לאישור).
-8. **חודש ריק:** מותר, נחשב לא הושג. תזכורת עם הצעה לאתגר קליל שבוע לפני סוף החודש ושוב שלושה ימים לפני.
-9. **הצעות מיומנות:** מיומנות חופשית לא דורשת אישור מראש. המשתמש ממשיך מיד, המנהלים מקבלים התראה (פעמון ואימייל) ויכולים להוסיף לספרייה, למזג, לדחות או להשאיר בהמתנה. פרסום חסום עד ששם ותיאור מלאים בעברית ובאנגלית.
-10. **מנהלים:** הרשאה לפי חשבון (שתי המייסדות). גישה למסך הניהול דרך ההגדרות.
-11. **סיום שנה:** מסך סיום ואפשרות למסע חדש. כל הנתונים נשמרים בהיסטוריה, וחסימות יעדים שהושגו נמשכות. נדרש רק אחרי 12 חודשים, אפשר לפרסם אחרי ההשקה.
-12. **מחיקת חשבון:** סגירה מיידית, 14 ימי שחזור, מחיקה סופית של כל הנתונים. כניסה בתוך 14 הימים משחזרת.
-13. **שפה ואזור זמן:** עברית ואנגלית זהות. אזור הזמן מזוהה בשקט מהדפדפן, בלי הרשאת מיקום ובלי בקשת אישור. מוצגת הודעה רק אם הזיהוי נכשל או הדפדפן דורש. שינוי באמצע חודש נכנס לתוקף מהחודש הבא.
-14. **אימות אימייל** חוסם המשך. משתמשי Google מאומתים אוטומטית.
+1. **Journey:** 12 stations, one month each, always starts on the 1st of next month in the user's time zone.
+2. **Goal:** structured. Fields: challenge name, metric type, number, unit, conditions. A larger audience counts as a harder level.
+3. **Lock:** on the 1st of the month, not editable by anyone. Explicit confirmation before.
+4. **Result (updated 24.10):** determined automatically from the logs, with no self-report. The goal is achieved when at least one session in the month met the number and every condition (each log marks which conditions were met). "Achieved" shows immediately and a milestone is created. Logs for days in the month can be completed until one day after it ends (in the user's time zone), then the result locks: achieved or not achieved.
+5. **Repeat and block:** same goal = same goal key. Achieved: blocked for 12 months after the month it was achieved. Not achieved: allowed again only after a one-month gap. The same skill at a different level = a new challenge (harder after success, easier after failure). In the month after a summary, only new challenges are suggested.
+6. **Gap:** gap = sessions planned up to today minus sessions done. 1: gentle, 2 to 3: balanced, 4 or more: firm. No message on the first day of the month. Calculated once a day and on every log. The message shows in the "Your pace" card on home, not as a notification.
+7. **Logging and check-in:** one practice log per session (duration, result, ticked conditions if the goal has conditions, note). Reminders to log on time in the last three days of the month. Weekly check-in by Sunday. Reminders in the bell only (defaults: daily 19:00, Sunday 18:00, to confirm).
+8. **Empty month:** allowed, counts as not achieved. Reminder suggesting a light challenge a week before month end and again three days before.
+9. **Skill suggestions:** a free-form skill needs no prior approval. The user continues immediately, admins are notified (bell and email) and can add it to the library, merge, reject or leave pending. Publishing is blocked until name and description exist in Hebrew and English.
+10. **Admins:** per-account permission (both founders). Admin screen reached through settings.
+11. **Year end:** end screen and an option for a new journey. All data is kept in history, and blocks on achieved goals carry over. Needed only after 12 months, can ship after launch.
+12. **Account deletion:** closed immediately, 14 days to restore, then all data is permanently deleted. Signing in within the 14 days restores the account.
+13. **Language and time zone:** Hebrew and English are identical. The time zone is detected silently from the browser, with no location permission and no prompt. A message shows only if detection fails or the browser requires it. A change mid-month takes effect next month.
+14. **Email verification** blocks progress. Google users are verified automatically.
 
-## 3. נתוני יעד מובנה
+## 3. Structured goal data
 
-**סוגי מדד ויחידות:** זמן (שניות, דקות, שעות, פחות הוא קשה יותר), כמות (חזרות, פעמים, פריטים, מילים, תרגילים), משך (שניות, דקות), מרחק (מטרים, ק״מ), ציון או דיוק (%, נקודות), משקל (ק״ג), קצב (מילים לדקה, חזרות לדקה, קמ״ש), ימים ברצף (ימים ברצף, ימים בסך הכל), בוצע או לא (בלי מספר).
+**Metric types and units:** time (seconds, minutes, hours, lower is harder), count (reps, times, items, words, exercises), duration (seconds, minutes), distance (meters, km), score or accuracy (%, points), weight (kg), pace (words per minute, reps per minute, km/h), streak days (days in a row, days in total), done or not (no number).
 
-**תנאים אופציונליים:** ברצף אחד, בלי טעויות, בלי עזרה או הערות, מול עד, מול קהל (לפחות N אנשים).
+**Optional conditions:** in one go, no mistakes, no help or notes, in front of a witness, in front of an audience (at least N people).
 
-**קטגוריות (11):** גוף, שפה, יצירה, חשיבה, מוזיקה, בישול ואוכל, טכנולוגיה וקוד, בריאות ונפש, חוץ וטבע, יצירה ידנית, חופשי.
+**Categories (11):** body, language, creative, thinking, music, cooking and food, tech and code, health and mind, outdoors and nature, crafts, free.
 
-## 4. ספריית מיומנויות ראשונית (מהדמו, 33)
+## 4. Initial skill library (from the demo, 33)
 
-| קטגוריה | EN | HE | מדד וברירת מחדל |
+The HE column is app content and stays in Hebrew.
+
+| Category | EN | HE | Metric and default |
 | --- | --- | --- | --- |
-| גוף | Handstand | עמידת ידיים | משך, 30 שניות |
-| גוף | Pull-ups | מתח | כמות, 40 חזרות |
-| גוף | 5K run | ריצת 5 ק״מ | זמן, פחות מ-25 דקות |
-| שפה | Conversation | שיחה (בספרדית) | משך, 30 דקות |
-| שפה | Vocabulary | אוצר מילים | ציון, 90% |
-| שפה | Listening | האזנה | ציון, 90% |
-| יצירה | Guitar chords | אקורדים בגיטרה | כמות, 40 פעמים |
-| יצירה | Freestyle rap | ראפ פריסטייל | משך, 3 דקות |
-| יצירה | Portraits | דיוקנאות | זמן, פחות מ-30 דקות |
-| חשיבה | Speed cubing | קובייה הונגרית | זמן, פחות מ-60 שניות |
-| חשיבה | Memory | זיכרון | זמן, פחות מ-3 דקות |
-| חשיבה | Mental math | חשבון בראש | זמן, פחות מ-15 שניות |
-| מוזיקה | Piano | פסנתר | משך, 3 דקות |
-| מוזיקה | Singing | שירה | ציון, 90% |
-| מוזיקה | Ear training | אימון שמיעה | כמות, 20 פריטים |
-| בישול ואוכל | Sourdough | לחם שאור | בוצע או לא |
-| בישול ואוכל | Knife skills | עבודת סכין | זמן, פחות מ-60 שניות |
-| בישול ואוכל | Dinner party | ארוחה לאורחים | בוצע או לא |
-| טכנולוגיה וקוד | First app | אפליקציה ראשונה | בוצע או לא |
-| טכנולוגיה וקוד | Algorithms | אלגוריתמים | כמות, 30 תרגילים |
-| טכנולוגיה וקוד | SQL | SQL | ציון, 90% |
-| בריאות ונפש | Meditation | מדיטציה | ימים ברצף, 30 |
-| בריאות ונפש | Early rising | קימה מוקדמת | ימים בסך הכל, 25 |
-| בריאות ונפש | Splits | פיצולים | בוצע או לא |
-| חוץ וטבע | Hiking | טיולים | מרחק, 20 ק״מ |
-| חוץ וטבע | Swimming | שחייה | מרחק, 1000 מטר |
-| חוץ וטבע | Cycling | רכיבה | מרחק, 100 ק״מ |
-| יצירה ידנית | Knitting | סריגה | בוצע או לא |
-| יצירה ידנית | Woodworking | נגרות | בוצע או לא |
-| יצירה ידנית | Pottery | קדרות | כמות, 6 פריטים |
-| חופשי | Your own challenge | אתגר אישי | המשתמש בוחר |
+| Body | Handstand | עמידת ידיים | Duration, 30 seconds |
+| Body | Pull-ups | מתח | Count, 40 reps |
+| Body | 5K run | ריצת 5 ק״מ | Time, under 25 minutes |
+| Language | Conversation | שיחה (בספרדית) | Duration, 30 minutes |
+| Language | Vocabulary | אוצר מילים | Score, 90% |
+| Language | Listening | האזנה | Score, 90% |
+| Creative | Guitar chords | אקורדים בגיטרה | Count, 40 times |
+| Creative | Freestyle rap | ראפ פריסטייל | Duration, 3 minutes |
+| Creative | Portraits | דיוקנאות | Time, under 30 minutes |
+| Thinking | Speed cubing | קובייה הונגרית | Time, under 60 seconds |
+| Thinking | Memory | זיכרון | Time, under 3 minutes |
+| Thinking | Mental math | חשבון בראש | Time, under 15 seconds |
+| Music | Piano | פסנתר | Duration, 3 minutes |
+| Music | Singing | שירה | Score, 90% |
+| Music | Ear training | אימון שמיעה | Count, 20 items |
+| Cooking and food | Sourdough | לחם שאור | Done or not |
+| Cooking and food | Knife skills | עבודת סכין | Time, under 60 seconds |
+| Cooking and food | Dinner party | ארוחה לאורחים | Done or not |
+| Tech and code | First app | אפליקציה ראשונה | Done or not |
+| Tech and code | Algorithms | אלגוריתמים | Count, 30 exercises |
+| Tech and code | SQL | SQL | Score, 90% |
+| Health and mind | Meditation | מדיטציה | Streak days, 30 |
+| Health and mind | Early rising | קימה מוקדמת | Days in total, 25 |
+| Health and mind | Splits | פיצולים | Done or not |
+| Outdoors and nature | Hiking | טיולים | Distance, 20 km |
+| Outdoors and nature | Swimming | שחייה | Distance, 1000 meters |
+| Outdoors and nature | Cycling | רכיבה | Distance, 100 km |
+| Crafts | Knitting | סריגה | Done or not |
+| Crafts | Woodworking | נגרות | Done or not |
+| Crafts | Pottery | קדרות | Count, 6 items |
+| Free | Your own challenge | אתגר אישי | User chooses |
 
-**אתגרים קלילים ויומיומיים** (תגית בספרייה): מדיטציה 5 דקות (30 ימים ברצף), מתיחות 10 דקות (25), קריאת 10 עמודים (25), כתיבת 3 שורות ביומן (30), הליכה 20 דקות (25).
+**Light, everyday challenges** (a library tag): meditation 5 minutes (30 days in a row), stretching 10 minutes (25), reading 10 pages (25), writing 3 journal lines (30), walking 20 minutes (25).
 
-## 5. סיפור מקס דויטש: נתוני האנימציה
+## 5. Max Deutsch's story: animation data
 
-התחיל ב-1.11.2016. נתונים מ-M2M Day 1 ומכתבה ב-Brown Alumni Magazine (לאמת שוב בפיתוח). הוא הצליח ב-11 מתוך 12, אחרי שחזה 9. ניסוח הסיפור עצמו טיוטה, יוחלט בפיתוח, וצריך אישור ממקס לספר אותו.
+Started on 1.11.2016. Data from M2M Day 1 and a Brown Alumni Magazine article (to verify again during development). He succeeded in 11 of 12, after predicting 9. The story wording is a draft, to be decided during development, and needs Max's permission to tell it.
 
-| חודש | אתגר | תוצאה |
+| Month | Challenge | Result |
 | --- | --- | --- |
-| נוב׳ 2016 | לשנן חפיסת קלפים בפחות מ-2 דקות | הושג |
-| דצמ׳ | דיוקן עצמי ריאליסטי | הושג |
-| ינו׳ 2017 | קובייה הונגרית בפחות מ-20 שניות | הושג (17 שניות) |
-| פבר׳ | סלטה לאחור מעמידה | הושג |
-| מרץ | סולו בלוז מאולתר של 5 דקות בגיטרה | הושג |
-| אפר׳ | שיחה של 30 דקות בעברית על עתיד הטכנולוגיה | הושג |
-| מאי | לבנות רכב אוטונומי | הושג |
-| יוני | שמיעה מוחלטת: לזהות 20 תווים אקראיים ברצף | הושג |
-| יולי | תשבץ של ה-New York Times ביום שבת | הושג |
-| אוג׳ | 40 מתחים ברצף | הושג |
-| ספט׳ | 3 דקות ראפ פריסטייל ברצף | הושג |
-| אוק׳ 2017 | לנצח את מגנוס קרלסן בשחמט (המשחק בהמבורג, נובמבר) | לא הושג |
+| Nov 2016 | Memorize a deck of cards in under 2 minutes | Achieved |
+| Dec | Realistic self-portrait | Achieved |
+| Jan 2017 | Rubik's cube in under 20 seconds | Achieved (17 seconds) |
+| Feb | Standing backflip | Achieved |
+| Mar | 5-minute improvised blues guitar solo | Achieved |
+| Apr | 30-minute conversation in Hebrew about the future of technology | Achieved |
+| May | Build a self-driving car | Achieved |
+| Jun | Perfect pitch: identify 20 random notes in a row | Achieved |
+| Jul | Saturday New York Times crossword | Achieved |
+| Aug | 40 pull-ups in a row | Achieved |
+| Sep | 3 minutes of freestyle rap in a row | Achieved |
+| Oct 2017 | Beat Magnus Carlsen at chess (game in Hamburg, November) | Not achieved |
 
-**התנהגות האנימציה:** הטקסט קודם, האנימציה מתחתיה ומתחילה כשמגיעים אליה בגלילה. לחיצה על תחנה חושפת אותה מיד. כפתור "המשך" מופיע רק אחרי שכל 12 התחנות נחשפו. אין דילוג. מי שמבקש הפחתת תנועה רואה גרסה סטטית. מוצג פעם אחת, בהרשמה הראשונה.
+**Animation behavior:** text first, the animation below it starts when scrolled into view. Tapping a station reveals it immediately. The "Continue" button appears only after all 12 stations are revealed. No skip. Users who ask for reduced motion see a static version. Shown once, on first sign-up.
 
-## 6. נוסחי איחור (דמו)
+## 6. Gap message wording (demo)
 
-- עדין: You're a little behind this month. A short session today gets you back on track. / יש קצת פיגור החודש. אימון קצר היום יחזיר למסלול.
-- מאוזן: You're 2 sessions behind your plan. 30 minutes today closes the gap. You set this goal, so keep it. / יש פער של 2 אימונים מהתוכנית. 30 דקות היום סוגרות אותו. היעד נקבע על ידך, ונעול.
-- תקיף: 4 sessions missed. At this pace you finish at 1:24, not under 1:00. Practice today. / פוספסו 4 אימונים. בקצב הנוכחי הזמן הסופי יהיה 1:24 ולא מתחת ל-1:00. הגיע הזמן להתאמן.
+The Hebrew lines are app content and stay in Hebrew.
 
-מומלץ להוסיף 3 ניסוחים לכל טון כדי למנוע חזרתיות.
+- Gentle: You're a little behind this month. A short session today gets you back on track. / יש קצת פיגור החודש. אימון קצר היום יחזיר למסלול.
+- Balanced: You're 2 sessions behind your plan. 30 minutes today closes the gap. You set this goal, so keep it. / יש פער של 2 אימונים מהתוכנית. 30 דקות היום סוגרות אותו. היעד נקבע על ידך, ונעול.
+- Firm: 4 sessions missed. At this pace you finish at 1:24, not under 1:00. Practice today. / פוספסו 4 אימונים. בקצב הנוכחי הזמן הסופי יהיה 1:24 ולא מתחת ל-1:00. הגיע הזמן להתאמן.
 
-## 7. התראות שנשארות בהיקף
+Recommended: add 3 wordings per tone to avoid repetition.
 
-פעמון (בהיקף): צ'ק-אין שבועי מתקרב, תזכורת תרגול יומית, 7 ו-3 ימים לפני סוף החודש בלי אתגר, תזכורת לתעד בזמן בשלושת הימים האחרונים בחודש (24.10), סיכום החודש מוכן, הצעת מיומנות התקבלה, הצעת מיומנות נדחתה (רק אם נכתבה סיבה), הצעת מיומנות חדשה (למנהלים, גם אימייל).
+## 7. Notifications in scope
 
-אימייל (בהיקף): אימות אימייל, שחזור סיסמה (תוקף 60 דקות), הצעת מיומנות חדשה למנהלים, מחיקת חשבון נקבעה, חשבון שוחזר או נמחק, תזכורת צ'ק-אין שבועי (רק למי שהפעיל).
+Bell (in scope): weekly check-in coming up, daily practice reminder, 7 and 3 days before month end with no challenge, reminder to log on time in the last three days of the month (24.10), month summary ready, skill suggestion accepted, skill suggestion rejected (only if a reason was written), new skill suggestion (for admins, also by email).
 
-**חזרו (18.10):** התחיל לעקוב, בקשת מעקב, בקשה אושרה, עידוד (מרוכז), התחלת מחזור, סיכום מחזור. **הורדו:** שותפות (הזמנה, התאמה, מקום נתפס, תזכורת, יציאה).
+Email (in scope): email verification, password reset (valid 60 minutes), new skill suggestion for admins, account deletion scheduled, account restored or deleted, weekly check-in reminder (only for those who turned it on).
 
-מבנה אימייל קבוע: נושא עד 50 תווים, תצוגה מקדימה, פנייה בשם, גוף של מטרה אחת, כפתור ראשי אחד, קישור גיבוי, הערת אבטחה, כותרת תחתונה עם פרטיות ותמיכה. פורמט: HTML מבוסס טבלאות עם inline CSS, עד 600px, גרסת טקסט, שתי גרסאות (עברית עם `dir=rtl`, ואנגלית), בלי מעקב קליקים באימיילים רגישים. במסד נתונים שומרים סוג ופרמטרים ולא טקסט.
+**Returned (18.10):** started following, follow request, request approved, cheer (aggregated), cohort start, cohort summary. **Removed:** partnerships (invitation, matching, spot taken, reminder, leaving).
 
-## 8. תשתית: החלטות
+Fixed email structure: subject up to 50 characters, preview text, greeting by name, a single-purpose body, one primary button, fallback link, security note, footer with privacy and support. Format: table-based HTML with inline CSS, up to 600px, plain-text version, two versions (Hebrew with `dir=rtl`, and English), no click tracking in sensitive emails. The database stores type and parameters, not text.
 
-- **אושר לגרסה הראשונה:** TypeScript, React + Vite, Supabase חינמי, Supabase Auth, Cloudflare Pages, pg_cron + Edge Functions, פעמון + Resend, react-i18next, RLS, Sentry + UptimeRobot + Cloudflare Web Analytics.
-- **סביבות:** מקומי, בדיקות, ייצור. עבודה ב-VS Code.
-- **תזכורות יומיות:** בפעמון בלבד.
-- **סרטונים (24.10):** לא לפני ההשקה. אולי תכונה אחרי ההשקה (Cloudflare R2).
-- **תמונות והקלטות ביומן (24.10):** הוצאו מהגרסה הראשונה, ויחזרו בגרסה מתקדמת. אין טבלה ואין Storage בשלב זה.
-- **גיבויים:** אפשרות 2 עכשיו (GitHub Actions, ייצוא לילי חינמי לאחסון חיצוני, בדיקת שחזור רבעונית). אפשרות 4 לפני ההשקה (Supabase Pro עם גיבוי יומי + העתק חיצוני שבועי). החלטת תשלום תתקבל אז.
-- **תשלומים לפני ההשקה (להחליט אז):** Supabase Pro (בערך 25 דולר לחודש, מונע עצירה אחרי שבוע בלי פעילות), Resend Pro (בערך 20 דולר לחודש, כי מכסת 100 אימיילים ביום חוסמת הרשמות), דומיין (בערך 10 עד 15 דולר בשנה). מחירים לפי מקורות חיצוניים, לאמת.
-- **דומיין:** נקנה לפני פתיחת הבטא (סעיף 9). עד אז pages.dev. בדיקת זמינות וסימן מסחרי ל-Twelve לפני ההשקה.
-- **מדיניות פרטיות ותנאי שימוש:** נכתבים יחד, בעברית ובאנגלית, עם בדיקה מקצועית, לפני ההשקה. בהרשמה תיבת הסכמה (גרסה ותאריך).
-- **רשימת עתיד (עם "מתי עוברים"):** Next.js, Supabase Pro או Team, Redis ותורים, אירוח בתשלום, Resend Pro או SES, Web Push, עיבוד וידאו, חיפוש, PostHog, אפליקציית נייד, גיבוי לנקודת זמן. פירוט במסמך התשתית.
+## 8. Infrastructure decisions
 
-## 9. תכנית עבודה (אושרה 24.10.2026)
+- **Approved for the first version:** TypeScript, React + Vite, free Supabase, Supabase Auth, Cloudflare Pages, pg_cron + Edge Functions, bell + Resend, react-i18next, RLS, Sentry + UptimeRobot + Cloudflare Web Analytics.
+- **Environments:** local, staging, production. Work in VS Code.
+- **Daily reminders:** bell only.
+- **Videos (24.10):** not before launch. Maybe a feature after launch (Cloudflare R2).
+- **Photos and recordings in the journal (24.10):** removed from the first version, back in a later version. No table and no Storage for now.
+- **Backups:** option 2 now (GitHub Actions, free nightly export to external storage, quarterly restore test). Option 4 before launch (Supabase Pro with daily backup + weekly external copy). The payment decision is made then.
+- **Payments before launch (decide then):** Supabase Pro (about $25 per month, prevents pausing after a week of inactivity), Resend Pro (about $20 per month, because the 100 emails per day quota blocks sign-ups), domain (about $10 to $15 per year). Prices from external sources, to verify.
+- **Domain:** bought before the beta opens (section 9). Until then pages.dev. Check availability and trademark for Twelve before launch.
+- **Privacy policy and terms of use:** written together, in Hebrew and English, with professional review, before launch. Sign-up has a consent checkbox (version and date).
+- **Future list (with "when to switch"):** Next.js, Supabase Pro or Team, Redis and queues, paid hosting, Resend Pro or SES, Web Push, video processing, search, PostHog, mobile app, point-in-time backup. Details in the infrastructure document.
 
-שלב 0 הסתיים ב-24.10. השער של 1.11 לא ריאלי, ולכן נבחרה אפשרות ב': **שעון בדיקה** באתר הבדיקות בלבד (מזיז את תאריך המערכת כדי לבדוק נעילה, סוף חודש, תזכורות ותוצאה בלי לחכות ללוח השנה). כבוי בייצור, עם בדיקה אוטומטית שמוודאת את זה.
+## 9. Work plan (approved 24.10.2026)
 
-ספרינטים של שבוע, ראשון עד שבת. זמינות: כל שותפה שעה עד שלוש ביום לבדיקות ואישורים.
+Phase 0 ended on 24.10. The 1.11 gate was not realistic, so option B was chosen: a **test clock** on staging only (moves the system date to test locking, month end, reminders and results without waiting for the calendar). Off in production, with an automated test that verifies it.
 
-| ספרינט | תאריכים | תוכן | שער |
+One-week sprints, Sunday to Saturday. Availability: each partner one to three hours a day for reviews and approvals.
+
+| Sprint | Dates | Content | Gate |
 | --- | --- | --- | --- |
-| 1 | 25.10 עד 31.10 | migrations למשתמשות, מנהלות והסכמה לתנאים. הרשמה והתחברות (אימייל, Google, אימות, שחזור). מעטפת רספונסיבית וסרגל תחתון | הרשמה והתחברות באתר הבדיקות |
-| 2 | 1.11 עד 7.11 | ספריית מיומנויות, סיפור השראה, סיור עם פרופיל, שם משתמש ובחירת פרטיות, שעון בדיקה | הרשמה מלאה |
-| 3 | 8.11 עד 14.11 | הגדרת מסע ויעד, חזרה וחסימה, אישור, נעילה, אזור זמן | **אלפא פנימי 14.11** |
-| 4 | 15.11 עד 21.11 | בית, תיעוד עם תנאים, צ'ק-אין, איחור וטון, תוצאה אוטומטית, ציר ולוח שנה | חודש מקצה לקצה |
-| 5 | 22.11 עד 28.11 | פעמון ומשימות מתוזמנות, תזכורות, סיכום חודש, חודש ריק, האתגר הבא, הגדרות | **פתיחת בטא 26.11** |
-| 6 | 29.11 עד 5.12 | פרופיל, מעקב ובקשות, פיד אבני דרך, עידוד, סטטיסטיקת מחזור | נעילת בטא ראשונה 1.12 |
-| 7 | 6.12 עד 12.12 | מסך מנהלות והצעות, מחיקת חשבון, אימיילים, סיום שנה והיסטוריה | **הקפאת תכונות 13.12** |
-| 8 עד 9 | 13.12 עד 26.12 | תיקוני בטא, אבטחה, נגישות, ביצועים, מדיניות ותנאים, גיבויים, ניטור, החלטות תשלום | מוכנות 26.12 |
-| 10 | 27.12 עד 31.12 | העברה לייצור ובדיקות אחרונות | **השקה 31.12**, מחזור ראשון 1.1.2027 |
+| 1 | 25.10 to 31.10 | Migrations for profiles, admins and terms acceptance. Sign-up and sign-in (email, Google, verification, reset). Responsive shell and bottom bar | Sign-up and sign-in on staging |
+| 2 | 1.11 to 7.11 | Skill library, inspiration story, tour with profile, username and privacy choice, test clock | Full sign-up |
+| 3 | 8.11 to 14.11 | Journey and goal setup, repeat and block, confirmation, lock, time zone | **Internal alpha 14.11** |
+| 4 | 15.11 to 21.11 | Home, logging with conditions, check-in, gap and tone, automatic result, timeline and calendar | A month end to end |
+| 5 | 22.11 to 28.11 | Bell and scheduled jobs, reminders, month summary, empty month, next challenge, settings | **Beta opens 26.11** |
+| 6 | 29.11 to 5.12 | Profile, follows and requests, milestone feed, cheers, cohort statistics | First beta lock 1.12 |
+| 7 | 6.12 to 12.12 | Admin screen and suggestions, account deletion, emails, year end and history | **Feature freeze 13.12** |
+| 8 to 9 | 13.12 to 26.12 | Beta fixes, security, accessibility, performance, policy and terms, backups, monitoring, payment decisions | Ready 26.12 |
+| 10 | 27.12 to 31.12 | Production release and final checks | **Launch 31.12**, first cohort 1.1.2027 |
 
-**הקפאת תכונות:** מ-13.12 רק `fix/` ו-`chore/`, בלי `feat/`. מה שלא מוכן נדחה לאחרי ההשקה.
+**Feature freeze:** from 13.12 only `fix/` and `chore/`, no `feat/`. Whatever is not ready moves to after launch.
 
-**סדר דחייה אם יש פיגור:** סיום שנה והיסטוריה, סטטיסטיקת מחזור, עריכת מיומנויות במסך המנהלות, ואחרון החלק החברתי.
+**Deferral order if behind:** year end and history, cohort statistics, skill editing in the admin screen, and last the social part.
 
-**בטא:** באתר הייצור, כדי שהנתונים של החברות יישמרו וכדי לבדוק את הייצור עצמו.
+**Beta:** on production, so the beta users' data is kept and production itself gets tested.
 
-**דומיין:** נקנה רק כשבאמת צריך: לפני פתיחת הבטא (26.11), כדי ש-Resend ישלח מיילי אימות למשתמשות (בלי דומיין מאומת הוא שולח רק לבעלת החשבון, לאמת). בערך 10 עד 15 דולר לשנה (לאמת).
+**Domain:** bought only when truly needed: before the beta opens (26.11), so Resend can send verification emails to users (without a verified domain it only sends to the account owner, to verify). About $10 to $15 per year (to verify).
 
-**כלים:** לוח ב-GitHub Projects. ספרינט = Milestone בריפו עם תאריך סיום.
+**Tools:** board on GitHub Projects. Sprint = repo milestone with an end date.
 
-## 10. שאלות פתוחות
+## 10. Open questions
 
-- עמוד נחיתה בגרסה הראשונה?
-- יומן חודשי: יידון בשלב העיצוב (תמונות והקלטות הוצאו מהגרסה הראשונה).
-- מסך בחירת הפרטיות בסיור: ניסוח ומיקום מדויק, בשלב העיצוב.
-- מדדי הצלחה: לא הוגדרו, נקודה לדיון. ההחלטה קובעת אילו אירועים מודדים.
-- חלוקת עבודה ותוכן בין שתי השותפות (זמינות: שעה עד שלוש ביום לכל אחת).
-- איך בודקים את כללי מסד הנתונים (ספרינט 1, התייעצות).
-- בקשת אישור ממקס דויטש לספר את סיפורו.
-- דומיין והשם Twelve, פאביקון, בדיקה משפטית.
-- פערים מהרעיונות המקוריים: תבנית ללמידה מואצת, סטטיסטיקות מלאות, תגובות טקסט.
+- Landing page in the first version?
+- Monthly journal: to be discussed in the design phase (photos and recordings removed from the first version).
+- Privacy choice screen in the tour: exact wording and placement, in the design phase.
+- Success metrics: not defined, to discuss. The decision sets which events we measure.
+- How to test database rules (sprint 1, consultation, #10).
+- Permission from Max Deutsch to tell his story.
+- Domain and the name Twelve, favicon, legal check.
+- Gaps from the original ideas: accelerated learning template, full statistics, text comments.
 
-## 11. ארכיטקטורה, GitHub ושיטת עבודה (אושר 18.10.2026)
+## 11. Architecture, GitHub and way of working (approved 18.10.2026)
 
-**ריפו:** פרטי ב-GitHub, `TwelveGoals/TWELVE`, בארגון חינמי ששתי השותפות בעליו (Miri: MiriYaakobi).
+**Repo:** private on GitHub, `TwelveGoals/TWELVE`, in a free org owned by both partners (Miri: MiriYaakobi).
 
-| נושא | החלטה |
+| Topic | Decision |
 | --- | --- |
-| מבנה ריפו | ריפו אחד: האתר ו-`supabase/` יחד. בלי workspaces |
-| מנהל חבילות | npm |
-| ענפים | `main` (ייצור), `develop` (בדיקות), `feat/` `fix/` `chore/` לכל משימה |
-| הודעות commit | Conventional Commits (`feat: ...`, `fix: ...`) |
-| אכיפת אישור | בהסכמה, בלי חסימה טכנית: ב-GitHub החינמי אין branch protection לריפו פרטי (נבדק 18.10: "Upgrade to GitHub Pro or make this repository public"). Claude לא ממזג בעצמו. לשקול GitHub Pro או Team לפני ההשקה |
-| אישורים | PR רגיל: בדיקות אוטומטיות + אחת השותפות. שחרור `develop` ל-`main`: שתיהן |
-| סופי שורות | `.gitattributes` עם LF בכל מקום |
-| ארגון הקוד | משולב: `src/features/<feature>/` + `src/shared/` (ui, hooks, lib) + `src/app/` (כניסה, מסלולים, providers) |
-| כללי מוצר | מקור האמת במסד הנתונים (פונקציות SQL, טריגרים, RLS, pg_cron). חישובי תצוגה ב-`src/domain/` כקוד TypeScript טהור עם בדיקות Vitest |
-| גישה לנתונים | `api.ts` ו-hooks של TanStack Query בכל פיצ'ר. טיפוסים מ-`supabase gen types` |
-| מסלולים | קובץ מסלולים מרכזי אחד, React Router |
-| משתני עיצוב | `src/styles/tokens.css` ידני, שמות תפקיד, מצב כהה דרך `data-theme` |
-| תרגום ממשק | `src/locales/en.json` ו-`he.json`, מפתחות מקוננים לפי פיצ'ר. מפצלים מעל בערך 1,000 מפתחות. סקריפט התאמה ב-`scripts/` |
-| תוכן דו-לשוני במסד נתונים | עמודה לכל שפה (סעיף 12) |
-| מבנה מסד הנתונים | migrations בריפו דרך Supabase CLI. הרצה ידנית עכשיו, אוטומטית (GitHub Action) לפני ההשקה |
-| סודות | `.env.example` בריפו, `.env.local` מקומי ומוחרג. סודות ב-GitHub וב-Cloudflare |
-| בדיקות ב-PR | בכל PR: טיפוסים, ESLint, Vitest, התאמת תרגומים, בנייה. Playwright רק ב-PR ל-`main` ובאופן ידני. מכסה: 2,000 דקות בחודש בריפו פרטי (נבדק בתיעוד GitHub) |
-| עיצוב קוד | Prettier בשמירה ב-VS Code, בלי hooks לפני commit |
-| מיקום בדיקות | יחידה ליד הקובץ (`*.test.ts`), Playwright ב-`e2e/` |
+| Repo structure | One repo: the site and `supabase/` together. No workspaces |
+| Package manager | npm |
+| Branches | `main` (production), `develop` (staging), `feat/` `fix/` `chore/` per task |
+| Commit messages | Conventional Commits (`feat: ...`, `fix: ...`) |
+| Approval enforcement | By agreement, no technical block: free GitHub has no branch protection for private repos (checked 18.10: "Upgrade to GitHub Pro or make this repository public"). Claude never merges itself. Consider GitHub Pro or Team before launch |
+| Approvals | Regular PR: automated checks + one partner. Release `develop` to `main`: both |
+| Line endings | `.gitattributes` with LF everywhere |
+| Code organization | Hybrid: `src/features/<feature>/` + `src/shared/` (ui, hooks, lib) + `src/app/` (entry, routes, providers) |
+| Product rules | Source of truth in the database (SQL functions, triggers, RLS, pg_cron). Display calculations in `src/domain/` as pure TypeScript with Vitest tests |
+| Data access | `api.ts` and TanStack Query hooks per feature. Types from `supabase gen types` |
+| Routes | One central routes file, React Router |
+| Design tokens | Hand-written `src/styles/tokens.css`, role names, dark mode via `data-theme` |
+| UI translation | `src/locales/en.json` and `he.json`, keys nested by feature. Split above about 1,000 keys. Parity script in `scripts/` |
+| Bilingual content in the database | A column per language (section 12) |
+| Database schema | Migrations in the repo via the Supabase CLI. Applied manually now, automatically (GitHub Action) before launch |
+| Secrets | `.env.example` in the repo, `.env.local` local and ignored. Secrets in GitHub and Cloudflare |
+| PR checks | Every PR: types, ESLint, Vitest, translation parity, build. Playwright only on PRs to `main` and manually. Quota: 2,000 minutes a month for a private repo (checked in GitHub docs) |
+| Code formatting | Prettier on save in VS Code, no pre-commit hooks |
+| Test location | Unit tests next to the file (`*.test.ts`), Playwright in `e2e/` |
 
-**שיטת עבודה:** שלבים ושערים מהאפיון כמסגרת על, ובתוכם Scrum מוקטן עם פרקטיקות XP:
-1. ספרינט של שבוע: תכנון קצר בתחילתו, הצגה באתר הבדיקות בסופו, רטרו של 10 דקות.
-2. לוח ב-GitHub Projects (לעשות, בעבודה, בבדיקה, הושלם). Issue לכל משימה, ענף ו-PR לכל Issue.
-3. TDD בכללי המוצר ב-`src/domain/` (נעילה, חסימות, פער, טון, אזור זמן).
-4. הגדרת "הושלם": בדיקות עוברות, עברית ואנגלית, RTL, שלושה רוחבי מסך, אישור של השנייה, עלה לאתר הבדיקות.
-5. בכל ספרינט מסמנים מה נדחה אם לא מספיקים, כדי להגן על תאריך ההשקה.
+**Way of working:** phases and gates from the spec as the outer frame, and inside them Scrum-lite with XP practices:
+1. One-week sprint: short planning at the start, a demo on staging at the end, a 10-minute retro.
+2. Board on GitHub Projects (Todo, In Progress, In Review, Done). An issue per task, a branch and PR per issue.
+3. TDD for product rules in `src/domain/` (lock, blocks, gap, tone, time zone).
+4. Definition of done: tests pass, Hebrew and English, RTL, three screen widths, approval from the other partner, deployed to staging.
+5. Each sprint marks what is deferred if we fall behind, to protect the launch date.
+6. **Equal split (24.10):** the partners alternate days as driver and reviewer (see `CLAUDE.md`). A PR opened on one partner's day is approved by the other on the next day. Manual setup tasks are split evenly.
 
-## 12. סכמת מסד הנתונים (הוחלט 24.10.2026)
+## 12. Database schema (decided 24.10.2026)
 
-ההצעה המלאה, עם האפשרויות שנשקלו: מסמך הסכמה (קישור בסעיף 13). ה-migrations נכתבים בשלב 1, כל אחד ב-PR נפרד עם בדיקות. שינוי שיתגלה נחוץ בדרך מוצג כהתייעצות.
+The full proposal, with the options considered: the schema document (link in section 13). Migrations are written from sprint 1, each in its own PR with tests. Any change found necessary along the way is presented as a consultation.
 
-**15 טבלאות בחמישה תחומים:**
+**15 tables in five areas:**
 
-| תחום | טבלאות |
+| Area | Tables |
 | --- | --- |
-| משתמשות וחשבון | `profiles`, `admins`, `terms_acceptances` |
-| ספרייה | `skill_categories`, `skills`, `units` |
-| המסע | `journeys`, `stations`, `practice_logs`, `weekly_checkins` |
-| קהילה | `follows`, `milestones`, `cheers` |
-| מערכת | `notifications`, `email_log` |
+| Users and account | `profiles`, `admins`, `terms_acceptances` |
+| Library | `skill_categories`, `skills`, `units` |
+| Journey | `journeys`, `stations`, `practice_logs`, `weekly_checkins` |
+| Community | `follows`, `milestones`, `cheers` |
+| System | `notifications`, `email_log` |
 
-`journal_media` הוצאה יחד עם התמונות וההקלטות.
+`journal_media` was removed together with photos and recordings.
 
-| # | נושא | החלטה |
+| # | Topic | Decision |
 | --- | --- | --- |
-| 1 | טקסט בשתי שפות | עמודה נפרדת לכל שפה (`name_he`, `name_en`) |
-| 2 | מזהה שורה | UUID |
-| 3 | מנהלות | טבלת `admins` נפרדת |
-| 4 | מיקום היעד | בתוך שורת התחנה. חודש ריק = תחנה בלי יעד |
-| 5 | תנאי היעד | רשימת קודים + עמודת מספר הקהל |
-| 6 | "יעד זהה" | עמודת מפתח שמחושבת אוטומטית מכל חלקי היעד |
-| 7 | אכיפת הנעילה | טריגר במסד הנתונים שחל על כולם, גם על מנהלות |
-| 8 | חסימות חזרה | מחושבות מההיסטוריה בכל בדיקה, בלי טבלה |
-| 9 | איחור וטון | נשמרים בתחנה, מתעדכנים בכל תיעוד ופעם ביום |
-| 10 | אזור זמן | פעיל וממתין בפרופיל, הממתין נכנס לתוקף ב-1 לחודש הבא |
-| 11 | מחזור | נגזר אוטומטית מחודש התחלת המסע, מחושב בכל פתיחת הדף, אחוזים רק מ-5 משתתפות ומעלה |
-| 12 | פרטיות הפרופיל | בחירה בתוך הסיור והגדרת הפרופיל. "פרטי" מסומן מראש |
-| 13 | מחיקת חשבון | סימון "נסגר" ומחיקה סופית אוטומטית אחרי 14 ימים, שנמחקת בשרשור |
-| 14 | תמונות והקלטות | לא בגרסה הראשונה |
+| 1 | Bilingual text | A separate column per language (`name_he`, `name_en`) |
+| 2 | Row ID | UUID |
+| 3 | Admins | Separate `admins` table |
+| 4 | Goal location | Inside the station row. Empty month = station without a goal |
+| 5 | Goal conditions | List of codes + an audience size column |
+| 6 | "Same goal" | A key column computed automatically from every part of the goal |
+| 7 | Lock enforcement | A database trigger that applies to everyone, admins included |
+| 8 | Repeat blocks | Computed from history on every check, no table |
+| 9 | Gap and tone | Stored on the station, updated on every log and once a day |
+| 10 | Time zone | Active and pending in the profile, pending takes effect on the 1st of next month |
+| 11 | Cohort | Derived automatically from the journey start month, computed when the page opens, percentages only from 5 participants up |
+| 12 | Profile privacy | Chosen during the tour and profile setup. "Private" preselected |
+| 13 | Account deletion | "Closed" flag and automatic permanent deletion after 14 days, cascading |
+| 14 | Photos and recordings | Not in the first version |
 
-**שאלות שנסגרו:**
+**Closed questions:**
 
-- **יעד שלא אושר עד ה-1 לחודש:** החודש נשאר ריק.
-- **תוצאה:** אוטומטית מהתיעוד, עם יום אחד להשלמת תיעוד ותזכורות בשלושת הימים האחרונים (סעיף 2, כללים 4 ו-7). בכל תיעוד יש סימון לכל תנאי של היעד.
-- **שם משתמש ייחודי:** כבר בגרסה הראשונה.
-- **דיווח וחסימה:** לא נדרש. אין תוכן חופשי בין משתמשות, וכל אחת בוחרת את פרטיות הפרופיל שלה.
-- **יומן חודשי:** יידון בשלב העיצוב.
+- **Goal not confirmed by the 1st:** the month stays empty.
+- **Result:** automatic from the logs, with one day to complete logging and reminders in the last three days (section 2, rules 4 and 7). Each log has a tick for every goal condition.
+- **Unique username:** already in the first version.
+- **Report and block:** not needed. There is no free-form content between users, and each user chooses her profile's privacy.
+- **Monthly journal:** to be discussed in the design phase.
 
-## 13. קישורים (גרסאות אחרונות)
+## 13. Links (latest versions)
 
-| מסמך | קישור |
+| Document | Link |
 | --- | --- |
-| אפיון Twelve (מסמך) | https://claude.ai/code/artifact/27e37036-5af2-406c-bcc7-49ef052a88a6 |
-| מוקאפים רספונסיביים, 27 מסכים | https://claude.ai/artifact/LzYXKhx2PwC3ga3mbbRyST |
-| מערכת העיצוב | https://claude.ai/artifact/56yX8kgqGNYteCkh4pBohB |
-| זרימות משתמש, 17 זרימות | https://claude.ai/artifact/1h3JPnopFBu3fvzcZCgLro |
-| תשתית טכנית | https://claude.ai/artifact/2Z3r8wX1VYuAsMXdF7xHjz |
-| מוקאפי נייד ראשונים | https://claude.ai/artifact/HDseht3WUDa8Ej6PwQAzsw |
-| מוקאפי הרשמה והגדרת מסע בנייד | https://claude.ai/artifact/U9CZCbAV3hEVn8D8PSpt2K |
-| מדריך הארכיטקטורה (למה בחרנו כל החלטה) | https://claude.ai/artifact/WY4zHrPcVKX2gmEEuqvBKc |
-| מסמך הסכמה (ההצעה והאפשרויות, לפני ההחלטות) | https://claude.ai/artifact/EX1cPB6j9YcViYZYE8M4yC |
+| Twelve spec (document) | https://claude.ai/code/artifact/27e37036-5af2-406c-bcc7-49ef052a88a6 |
+| Responsive mockups, 27 screens | https://claude.ai/artifact/LzYXKhx2PwC3ga3mbbRyST |
+| Design system | https://claude.ai/artifact/56yX8kgqGNYteCkh4pBohB |
+| User flows, 17 flows | https://claude.ai/artifact/1h3JPnopFBu3fvzcZCgLro |
+| Technical infrastructure | https://claude.ai/artifact/2Z3r8wX1VYuAsMXdF7xHjz |
+| First mobile mockups | https://claude.ai/artifact/HDseht3WUDa8Ej6PwQAzsw |
+| Mobile sign-up and journey setup mockups | https://claude.ai/artifact/U9CZCbAV3hEVn8D8PSpt2K |
+| Architecture guide (why we chose each decision) | https://claude.ai/artifact/WY4zHrPcVKX2gmEEuqvBKc |
+| Schema document (proposal and options, before the decisions) | https://claude.ai/artifact/EX1cPB6j9YcViYZYE8M4yC |
 
-קובץ Word של האפיון: `twelve-spec.docx` בתיקייה הזאת (גרסה לפני הורדת החלקים החברתיים).
+Word file of the spec: `twelve-spec.docx` in this folder (version before the social parts were removed).
