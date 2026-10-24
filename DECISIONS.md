@@ -181,7 +181,6 @@ One-week sprints, Sunday to Saturday. Availability: each partner one to three ho
 - Monthly journal: to be discussed in the design phase (photos and recordings removed from the first version).
 - Privacy choice screen in the tour: exact wording and placement, in the design phase.
 - Success metrics: not defined, to discuss. The decision sets which events we measure.
-- Division of work and content between the partners (availability: one to three hours a day each).
 - How to test database rules (sprint 1, consultation, #10).
 - Permission from Max Deutsch to tell his story.
 - Domain and the name Twelve, favicon, legal check.
@@ -219,6 +218,7 @@ One-week sprints, Sunday to Saturday. Availability: each partner one to three ho
 3. TDD for product rules in `src/domain/` (lock, blocks, gap, tone, time zone).
 4. Definition of done: tests pass, Hebrew and English, RTL, three screen widths, approval from the other partner, deployed to staging.
 5. Each sprint marks what is deferred if we fall behind, to protect the launch date.
+6. **Equal split (24.10):** the partners alternate days as driver and reviewer (see `CLAUDE.md`). A PR opened on one partner's day is approved by the other on the next day. Manual setup tasks are split evenly.
 
 ## 12. Database schema (decided 24.10.2026)
 

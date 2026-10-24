@@ -58,7 +58,8 @@ A community platform for the "12 skills in 12 months" challenge, inspired by Max
 - Spec, mockups, design system, flows and infrastructure are ready (links in `DECISIONS.md`).
 - **The code skeleton exists in `develop` (19-20.10):** Vite + React 19 + TypeScript 6 (not 7: typescript-eslint supports up to 6.0), React Router 8, TanStack Query, design tokens (`src/styles/tokens.css`), self-hosted fonts (@fontsource), i18n with a parity check, CI on GitHub Actions, Supabase client (`src/shared/lib/supabase.ts`).
 - **Supabase:** `twelve-staging` and `twelve-prod`, both in `eu-central-1`. Schema changes only through `supabase/migrations`. New tables are not exposed automatically (explicit GRANT needed) and RLS is enabled automatically (first migration).
-- **PRs:** PRs are opened from Odelya's account, so she cannot formally approve them. Add MiriYaakobi as reviewer. Merge only with "Create a merge commit".
+- **Driver rotation (24.10):** work is split equally. The partners alternate days: one drives Claude (answers, decides, does manual setup, runs commands), the other reviews and approves. Odelya drives Sunday, Tuesday, Thursday; Miri drives Monday, Wednesday, Friday. Saturday off. Sprint review, retro and planning together on Sunday morning.
+- **PRs:** a PR is opened from the driver's account, and the other partner is added as reviewer (`OdelyaGil` or `MiriYaakobi`; check with `gh api user`). An author cannot approve her own PR. Every PR body includes `Closes #N`. Merge only with "Create a merge commit".
 - **Target date:** launch by 31.12.2026, and the first real cohort starts on 1.1.2027.
 - **Repo:** private on GitHub in the `TwelveGoals` org (`TwelveGoals/TWELVE`). Both partners are owners.
 - **Architecture and way of working approved on 18.10** (section 11 in `DECISIONS.md`): folder structure, branches, tests, and Scrum-lite with XP in one-week sprints. No branch protection (free private repo): Claude never merges a PR itself.
