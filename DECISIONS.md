@@ -256,6 +256,6 @@
 | מוקאפי נייד ראשונים | https://claude.ai/artifact/HDseht3WUDa8Ej6PwQAzsw |
 | מוקאפי הרשמה והגדרת מסע בנייד | https://claude.ai/artifact/U9CZCbAV3hEVn8D8PSpt2K |
 | מדריך הארכיטקטורה (למה בחרנו כל החלטה) | https://claude.ai/artifact/WY4zHrPcVKX2gmEEuqvBKc |
-| מסמך הסכמה (ההצעה והאפשרויות, לפני ההחלטות) | https://claude.ai/artifact/CiBgAGCPAdctEW3NJyEEKN |
+| מסמך הסכמה (ההצעה והאפשרויות, לפני ההחלטות) | https://claude.ai/artifact/EX1cPB6j9YcViYZYE8M4yC |
 
 קובץ Word של האפיון: `twelve-spec.docx` בתיקייה הזאת (גרסה לפני הורדת החלקים החברתיים).
