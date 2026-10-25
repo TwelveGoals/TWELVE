@@ -1,0 +1,13 @@
+.card {
+  display: grid;
+  gap: var(--sp-6);
+  justify-items: start;
+  padding: var(--card-padding);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.text {
+  color: var(--muted);
+}

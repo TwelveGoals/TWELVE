@@ -1,0 +1,64 @@
+.bar {
+  position: fixed;
+  inset-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
+  inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 62px;
+  border-radius: var(--r-tab);
+  background: var(--glass);
+  backdrop-filter: var(--glass-bar-filter);
+  -webkit-backdrop-filter: var(--glass-bar-filter);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow);
+}
+
+.tab {
+  display: grid;
+  place-items: center;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  border-radius: 15px;
+  color: var(--muted);
+}
+
+.tab[aria-current='page'] {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.logButton {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-block-start: -20px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 8px 18px color-mix(in srgb, var(--brand) 38%, transparent);
+}
+
+.logButton:hover {
+  filter: var(--hover-filter);
+}
+
+.logButton:active {
+  transform: var(--pressed-shift);
+}
+
+.plusIcon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+
+@container app (min-width: 640px) {
+  .bar {
+    display: none;
+  }
+}
