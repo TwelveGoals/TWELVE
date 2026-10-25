@@ -2,6 +2,18 @@
   "app": {
     "name": "Twelve"
   },
+  "nav": {
+    "main": "ניווט ראשי",
+    "home": "בית",
+    "journey": "המסע",
+    "milestones": "אבני דרך",
+    "profile": "פרופיל",
+    "settings": "הגדרות",
+    "logPractice": "תיעוד אימון"
+  },
+  "placeholder": {
+    "comingSoon": "המסך הזה ייבנה בקרוב."
+  },
   "language": {
     "label": "שפה",
     "en": "English",

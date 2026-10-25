@@ -2,6 +2,18 @@
   "app": {
     "name": "Twelve"
   },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "journey": "Journey",
+    "milestones": "Milestones",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logPractice": "Log practice"
+  },
+  "placeholder": {
+    "comingSoon": "This screen is coming soon."
+  },
   "language": {
     "label": "Language",
     "en": "English",
