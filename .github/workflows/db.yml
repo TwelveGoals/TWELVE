@@ -1,0 +1,35 @@
+name: Database
+
+# Database rules (RLS, triggers, functions) are tested with pgTAP against a local Supabase (decision in #10).
+# Runs only when something under supabase/ changes.
+on:
+  pull_request:
+    branches: [develop, main]
+    paths: ['supabase/**', '.github/workflows/db.yml']
+  push:
+    branches: [develop, main]
+    paths: ['supabase/**', '.github/workflows/db.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Database tests (pgTAP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Database only: applies every migration to a fresh local Postgres.
+      - run: npx supabase db start
+      - run: npx supabase test db
