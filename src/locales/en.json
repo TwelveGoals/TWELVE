@@ -14,6 +14,11 @@
   "placeholder": {
     "comingSoon": "This screen is coming soon."
   },
+  "auth": {
+    "signIn": "Sign in",
+    "verifyEmail": "Verify your email",
+    "signOut": "Sign out"
+  },
   "language": {
     "label": "Language",
     "en": "English",
