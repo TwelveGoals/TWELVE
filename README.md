@@ -27,6 +27,7 @@ npm run dev                  # the site runs at the address printed in the termi
 | `npm run supabase:check` | Check that .env.local connects to a Supabase project                         |
 | `npm run db:types`       | Generate TypeScript types from the database schema (staging)                 |
 | `npm run db:push`        | Apply new migrations to the linked project                                   |
+| `npm run db:test`        | Database tests (pgTAP) against the local Supabase                            |
 
 ## Supabase
 
@@ -40,6 +41,25 @@ npm run db:types                                           # then regenerate the
 ```
 
 Never create or change tables in the Supabase dashboard.
+
+**Database tests:** every rule in the database (RLS, triggers, functions) has a pgTAP test in `supabase/tests/database`, written before the migration. They run against a local Supabase in Docker, never against staging:
+
+```bash
+npx supabase start     # Docker Desktop must be running. The first run downloads a few GB
+npm run db:test
+npx supabase stop      # when done, frees the memory
+```
+
+CI runs the same tests on every PR that changes `supabase/`.
+
+**Adding an admin:** admins are added by hand in each environment (staging and production), never in a migration, so no emails are committed. In the Supabase dashboard, SQL Editor:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'name@example.com';
+```
+
+The user must have signed up first.
 
 **Network:** commands that connect to the database (`db push`, `migration list`, `link`) need ports 5432 and 6543. The university guest Wi-Fi (HUJI-guest) blocks them. Run them from home or a phone hotspot.
 
