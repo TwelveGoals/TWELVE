@@ -76,7 +76,7 @@ describe('access', () => {
     const router = renderAt(paths.journey);
     expect(await findTitle('Sign in')).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.signIn);
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
   });
 
   it('sends a user with an unverified email to the verify screen', async () => {

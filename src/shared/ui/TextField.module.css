@@ -1,0 +1,40 @@
+.field {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-label);
+}
+
+.input {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-6);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--fs-body-strong);
+}
+
+.input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--warn-ink);
+}
+
+.hint,
+.error {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--warn-ink);
+}

@@ -1,0 +1,120 @@
+/* Shared by the sign-up, sign-in and verify screens. */
+.form {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: var(--target-secondary);
+  color: var(--text);
+  line-height: var(--lh-label);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.checkField {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.checkError {
+  color: var(--warn-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.link {
+  color: var(--brand-ink);
+}
+
+/* No disabled state (design rules): the button stays active and repeated clicks are ignored. */
+.primary {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.secondary {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.primary:hover,
+.secondary:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active,
+.secondary:active {
+  transform: var(--pressed-shift);
+}
+
+.alert {
+  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--r-ctl);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.success {
+  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-6);
+  padding: var(--card-padding);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.title {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* An email address inside Hebrew text keeps its own direction. */
+.email {
+  font-weight: var(--fw-medium);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary:active,
+  .secondary:active {
+    transform: none;
+  }
+}

@@ -2,6 +2,8 @@ import type { RouteObject } from 'react-router';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { PublicOnly, RequireAuth } from '@/features/auth/guards';
 import { SignInPage } from '@/features/auth/SignInPage';
+import { SignUpPage } from '@/features/auth/SignUpPage';
+import { TermsPage } from '@/features/auth/TermsPage';
 import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
@@ -27,10 +29,16 @@ export const routes: RouteObject[] = [
             element: <AuthLayout />,
             children: [
               { path: paths.signIn, element: <SignInPage /> },
+              { path: paths.signUp, element: <SignUpPage /> },
               { path: paths.verifyEmail, element: <VerifyEmailPage /> },
             ],
           },
         ],
+      },
+      // Open to everyone, signed in or not (linked from the sign-up consent).
+      {
+        element: <AuthLayout />,
+        children: [{ path: paths.terms, element: <TermsPage /> }],
       },
       {
         element: <RequireAuth />,

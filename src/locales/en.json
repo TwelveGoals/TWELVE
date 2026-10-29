@@ -16,8 +16,45 @@
   },
   "auth": {
     "signIn": "Sign in",
+    "signUp": "Sign up",
     "verifyEmail": "Verify your email",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "modes": "Sign up or sign in",
+    "tagline": "Twelve skills. Twelve months. A community that keeps you going.",
+    "createAccount": "Create account",
+    "submitting": "One moment…",
+    "termsConsent": "I agree to the <terms>Terms of Use and Privacy Policy</terms>",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Maya Cohen",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least 8 characters"
+    },
+    "errors": {
+      "nameRequired": "Enter your name",
+      "nameTooLong": "Up to 50 characters",
+      "emailInvalid": "Enter a valid email address",
+      "passwordTooShort": "The password needs at least 8 characters",
+      "passwordRequired": "Enter your password",
+      "termsRequired": "Agree to the terms to continue",
+      "invalidCredentials": "The email or password is wrong",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "weakPassword": "This password is too weak. Try a longer one.",
+      "generic": "Something went wrong. Try again."
+    },
+    "verify": {
+      "sentTo": "We sent a link to <email>{{email}}</email>. Opening it finishes signing up.",
+      "sent": "We sent you a link by email. Opening it finishes signing up.",
+      "notArrived": "Not there? Check the spam folder, or send it again.",
+      "resend": "Send again",
+      "resent": "Sent. Check your inbox.",
+      "backToSignIn": "Back to sign in"
+    },
+    "terms": {
+      "title": "Terms of Use and Privacy Policy",
+      "draft": "The terms are being written and will be published before launch."
+    }
   },
   "language": {
     "label": "Language",

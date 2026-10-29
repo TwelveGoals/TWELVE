@@ -1,12 +1,14 @@
 import { Navigate, Outlet } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from './session';
+import { useRecordTermsAcceptance } from './terms';
 
 // Route guards are for navigation only. The data itself is protected by RLS in the database.
 
 // App screens: signed-in users with a verified email.
 export function RequireAuth() {
   const { data: session, isPending } = useSession();
+  useRecordTermsAcceptance(session);
 
   if (isPending) return null;
   if (!session) return <Navigate to={paths.signIn} replace />;

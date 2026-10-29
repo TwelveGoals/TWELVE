@@ -11,7 +11,7 @@ test('a signed-out visitor lands on sign-in', async ({ page }) => {
 test('app screens are not reachable signed out', async ({ page }) => {
   await page.goto('/journey');
   await expect(page).toHaveURL(/\/sign-in$/);
-  await expect(page.getByRole('navigation')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
 });
 
 test('the verify-email screen is reachable signed out', async ({ page }) => {

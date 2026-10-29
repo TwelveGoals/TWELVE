@@ -205,6 +205,8 @@ One-week sprints, Sunday to Saturday. Availability: each partner one to three ho
 | Routes | One central routes file, React Router |
 | Design tokens | Hand-written `src/styles/tokens.css`, role names, dark mode via `data-theme` |
 | UI translation | `src/locales/en.json` and `he.json`, keys nested by feature. Split above about 1,000 keys. Parity script in `scripts/` |
+| Hebrew UI wording (28.10, #13) | Gender-neutral: infinitives, nouns or plural ("יצירת חשבון", "יש להזין שם", "אפשר לנסות שוב"). No slashes like "מבין/ה". The mockups mix forms; the code follows this rule |
+| Auth screens (28.10, #13) | Sign-up and sign-in on one screen with a switch, each its own URL (`/sign-up`, `/sign-in`). Name required (1 to 50). Password at least 8 characters, no composition rules, also enforced in Supabase. A required terms checkbox: the version travels in the sign-up metadata and is written to `terms_acceptances` on the first verified sign-in. Google and password reset come in #17 |
 | Bilingual content in the database | A column per language (section 12) |
 | Database schema | Migrations in the repo via the Supabase CLI. Applied manually now, automatically (GitHub Action) before launch |
 | Secrets | `.env.example` in the repo, `.env.local` local and ignored. Secrets in GitHub and Cloudflare |
