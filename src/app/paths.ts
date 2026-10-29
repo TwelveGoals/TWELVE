@@ -7,5 +7,7 @@ export const paths = {
   settings: '/settings',
   logPractice: '/log',
   signIn: '/sign-in',
+  signUp: '/sign-up',
   verifyEmail: '/verify-email',
+  terms: '/terms',
 } as const;
