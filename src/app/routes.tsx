@@ -1,4 +1,8 @@
 import type { RouteObject } from 'react-router';
+import { AuthLayout } from '@/features/auth/AuthLayout';
+import { PublicOnly, RequireAuth } from '@/features/auth/guards';
+import { SignInPage } from '@/features/auth/SignInPage';
+import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
@@ -17,15 +21,32 @@ export const routes: RouteObject[] = [
     element: <RootLayout />,
     children: [
       {
-        element: <AppShell />,
+        element: <PublicOnly />,
         children: [
-          { index: true, element: <HomePage /> },
-          { path: paths.journey, element: <JourneyPage /> },
-          { path: paths.milestones, element: <MilestonesPage /> },
-          { path: paths.profile, element: <ProfilePage /> },
-          { path: paths.settings, element: <SettingsPage /> },
-          { path: paths.logPractice, element: <LogPracticePage /> },
-          { path: '*', element: <NotFoundPage /> },
+          {
+            element: <AuthLayout />,
+            children: [
+              { path: paths.signIn, element: <SignInPage /> },
+              { path: paths.verifyEmail, element: <VerifyEmailPage /> },
+            ],
+          },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            element: <AppShell />,
+            children: [
+              { index: true, element: <HomePage /> },
+              { path: paths.journey, element: <JourneyPage /> },
+              { path: paths.milestones, element: <MilestonesPage /> },
+              { path: paths.profile, element: <ProfilePage /> },
+              { path: paths.settings, element: <SettingsPage /> },
+              { path: paths.logPractice, element: <LogPracticePage /> },
+              { path: '*', element: <NotFoundPage /> },
+            ],
+          },
         ],
       },
     ],

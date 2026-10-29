@@ -14,6 +14,11 @@
   "placeholder": {
     "comingSoon": "המסך הזה ייבנה בקרוב."
   },
+  "auth": {
+    "signIn": "כניסה",
+    "verifyEmail": "אימות כתובת המייל",
+    "signOut": "התנתקות"
+  },
   "language": {
     "label": "שפה",
     "en": "English",

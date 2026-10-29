@@ -1,0 +1,16 @@
+.main {
+  min-height: 100dvh;
+  padding-block: var(--sp-8);
+  padding-inline: var(--gutter);
+}
+
+.content {
+  max-width: var(--content-tablet);
+  margin-inline: auto;
+}
+
+@container app (min-width: 640px) {
+  .main {
+    padding-block: var(--sp-11);
+  }
+}
