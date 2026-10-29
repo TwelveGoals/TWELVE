@@ -14,13 +14,90 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          closed_at: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          is_private: boolean
+          language: string
+          pending_time_zone: string | null
+          theme: string
+          time_zone: string
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          closed_at?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          is_private?: boolean
+          language?: string
+          pending_time_zone?: string | null
+          theme?: string
+          time_zone?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          closed_at?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          is_private?: boolean
+          language?: string
+          pending_time_zone?: string | null
+          theme?: string
+          time_zone?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      terms_acceptances: {
+        Row: {
+          accepted_at: string
+          id: string
+          terms_version: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string
+          id?: string
+          terms_version: string
+          user_id?: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          terms_version?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
