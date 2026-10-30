@@ -2,7 +2,7 @@
 # so connect-src lists both Supabase projects by name (decision in #25: no *.supabase.co).
 # Add wss:// for each project when Realtime arrives (sprint 5).
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://dwzzubsghxkvvnwgzslf.supabase.co https://mrlpowtonimojqtcbehg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://dwzzubsghxkvvnwgzslf.supabase.co https://mrlpowtonimojqtcbehg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
