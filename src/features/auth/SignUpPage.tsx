@@ -10,6 +10,7 @@ import { AuthHero } from './AuthHero';
 import { authErrorKey, browserTimeZone, emailRedirectUrl, type AuthErrorKey } from './authErrors';
 import { signUpSchema, type AuthMessage, type SignUpValues } from './authSchemas';
 import styles from './AuthForm.module.css';
+import { GoogleButton } from './GoogleButton';
 import { TERMS_VERSION } from './terms';
 
 export function SignUpPage() {
@@ -52,6 +53,7 @@ export function SignUpPage() {
   return (
     <>
       <AuthHero title={t('auth.signUp')} />
+      <GoogleButton />
       <form
         className={styles.form}
         noValidate

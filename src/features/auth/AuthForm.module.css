@@ -34,6 +34,7 @@
 }
 
 .link {
+  justify-self: start;
   color: var(--brand-ink);
 }
 
@@ -61,13 +62,50 @@
   cursor: pointer;
 }
 
+/* Continue with Google: a secondary button with Google's logo (their branding guidelines). */
+.google {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+/* "or" between the Google button and the email form, with a line on each side. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin-block: var(--sp-6);
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--line);
+}
+
 .primary:hover,
-.secondary:hover {
+.secondary:hover,
+.google:hover {
   filter: var(--hover-filter);
 }
 
 .primary:active,
-.secondary:active {
+.secondary:active,
+.google:active {
   transform: var(--pressed-shift);
 }
 
@@ -114,7 +152,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .primary:active,
-  .secondary:active {
+  .secondary:active,
+  .google:active {
     transform: none;
   }
 }

@@ -9,6 +9,8 @@ import { supabase } from '@/shared/lib/supabase';
 import { TERMS_VERSION } from './terms';
 
 const insert = vi.fn();
+const selectTerms = vi.fn();
+const updateProfile = vi.fn();
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -19,8 +21,17 @@ vi.mock('@/shared/lib/supabase', () => ({
       signInWithPassword: vi.fn(),
       resend: vi.fn(),
       signOut: vi.fn(),
+      signInWithOAuth: vi.fn(),
+      resetPasswordForEmail: vi.fn(),
+      updateUser: vi.fn(),
     },
-    from: vi.fn(() => ({ insert })),
+    from: vi.fn(() => ({
+      insert,
+      select: () => ({ eq: selectTerms }),
+      update: (values: unknown) => ({
+        eq: (column: string, value: unknown) => updateProfile(values, column, value),
+      }),
+    })),
   },
 }));
 
@@ -49,9 +60,17 @@ function type(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 }
 
+function verifiedSession(metadata: Record<string, unknown> = {}) {
+  return {
+    user: { id: 'user-1', email_confirmed_at: '2026-10-29T00:00:00Z', user_metadata: metadata },
+  } as unknown as Session;
+}
+
 beforeEach(() => {
   signedInAs(null);
   insert.mockResolvedValue({ error: null });
+  selectTerms.mockResolvedValue({ data: [], error: null });
+  updateProfile.mockResolvedValue({ error: null });
 });
 
 describe('sign-up', () => {
@@ -203,12 +222,6 @@ describe('verify email', () => {
 });
 
 describe('terms acceptance', () => {
-  function verifiedSession(metadata: Record<string, unknown>) {
-    return {
-      user: { id: 'user-1', email_confirmed_at: '2026-10-29T00:00:00Z', user_metadata: metadata },
-    } as unknown as Session;
-  }
-
   it('is recorded on the first verified sign-in', async () => {
     signedInAs(verifiedSession({ terms_version: TERMS_VERSION }));
     renderAt(paths.home);
@@ -217,10 +230,12 @@ describe('terms acceptance', () => {
     expect(supabase.from).toHaveBeenCalledWith('terms_acceptances');
   });
 
-  it('is not recorded when sign-up did not carry a version', async () => {
-    signedInAs(verifiedSession({}));
+  it('is not asked again once recorded', async () => {
+    selectTerms.mockResolvedValue({ data: [{ terms_version: TERMS_VERSION }], error: null });
+    signedInAs(verifiedSession());
     renderAt(paths.home);
     await screen.findByRole('heading', { level: 1, name: 'Home' });
+    expect(selectTerms).toHaveBeenCalledWith('user_id', 'user-1');
     expect(insert).not.toHaveBeenCalled();
   });
 
@@ -229,5 +244,182 @@ describe('terms acceptance', () => {
     expect(
       await screen.findByRole('heading', { name: 'Terms of Use and Privacy Policy' }),
     ).toBeInTheDocument();
+  });
+});
+
+describe('Google', () => {
+  it.each([paths.signIn, paths.signUp])('continues with Google from %s', async (path) => {
+    vi.mocked(supabase.auth.signInWithOAuth).mockResolvedValue({ data: {}, error: null } as never);
+    renderAt(path);
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue with Google' }));
+    expect(supabase.auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/` },
+    });
+  });
+
+  it('shows an error when Google cannot be reached', async () => {
+    vi.mocked(supabase.auth.signInWithOAuth).mockResolvedValue(authError('unexpected'));
+    renderAt(paths.signIn);
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue with Google' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+  });
+});
+
+describe('complete account', () => {
+  it('sends a new Google user to accept the terms before the app', async () => {
+    signedInAs(verifiedSession({ full_name: 'Maya Cohen' }));
+    const router = renderAt(paths.home);
+    expect(await screen.findByRole('heading', { name: 'One last step' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.completeAccount);
+    expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
+  });
+
+  it('requires the terms checkbox', async () => {
+    signedInAs(verifiedSession());
+    renderAt(paths.completeAccount);
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    expect(await screen.findByText('Agree to the terms to continue')).toBeInTheDocument();
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('records the terms and the browser language and time zone for a new account', async () => {
+    signedInAs(verifiedSession());
+    renderAt(paths.completeAccount);
+    fireEvent.click(await screen.findByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
+    expect(insert).toHaveBeenCalledWith({ terms_version: TERMS_VERSION });
+    expect(updateProfile).toHaveBeenCalledWith(
+      { language: 'en', time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+      'id',
+      'user-1',
+    );
+  });
+
+  it('keeps the time zone of an existing account when the terms change', async () => {
+    selectTerms.mockResolvedValue({ data: [{ terms_version: 'older' }], error: null });
+    signedInAs(verifiedSession());
+    renderAt(paths.completeAccount);
+    fireEvent.click(await screen.findByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
+    expect(insert).toHaveBeenCalledWith({ terms_version: TERMS_VERSION });
+    expect(updateProfile).not.toHaveBeenCalled();
+  });
+
+  it('shows an error and stays when saving fails', async () => {
+    insert.mockResolvedValue({ error: { code: '500' } });
+    signedInAs(verifiedSession());
+    renderAt(paths.completeAccount);
+    fireEvent.click(await screen.findByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+  });
+
+  it('is skipped once the terms are accepted', async () => {
+    selectTerms.mockResolvedValue({ data: [{ terms_version: TERMS_VERSION }], error: null });
+    signedInAs(verifiedSession());
+    const router = renderAt(paths.completeAccount);
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
+    expect(router.state.location.pathname).toBe(paths.home);
+  });
+});
+
+describe('forgot password', () => {
+  it('is linked from sign-in', async () => {
+    renderAt(paths.signIn);
+    expect(await screen.findByRole('link', { name: 'Forgot your password?' })).toHaveAttribute(
+      'href',
+      paths.forgotPassword,
+    );
+  });
+
+  it('checks the address before calling Supabase', async () => {
+    renderAt(paths.forgotPassword);
+    fireEvent.click(await screen.findByRole('button', { name: 'Send link' }));
+    expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument();
+    expect(supabase.auth.resetPasswordForEmail).not.toHaveBeenCalled();
+  });
+
+  it('sends the link and says so without revealing whether the account exists', async () => {
+    vi.mocked(supabase.auth.resetPasswordForEmail).mockResolvedValue({
+      data: {},
+      error: null,
+    } as never);
+    renderAt(paths.forgotPassword);
+    await screen.findByRole('button', { name: 'Send link' });
+    type('Email', 'Maya@Example.com');
+    fireEvent.click(screen.getByRole('button', { name: 'Send link' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'If there is an account for maya@example.com',
+    );
+    expect(supabase.auth.resetPasswordForEmail).toHaveBeenCalledWith('maya@example.com', {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+  });
+
+  it('explains a rate limit', async () => {
+    vi.mocked(supabase.auth.resetPasswordForEmail).mockResolvedValue(
+      authError('over_email_send_rate_limit'),
+    );
+    renderAt(paths.forgotPassword);
+    await screen.findByRole('button', { name: 'Send link' });
+    type('Email', 'maya@example.com');
+    fireEvent.click(screen.getByRole('button', { name: 'Send link' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Too many attempts');
+  });
+});
+
+describe('reset password', () => {
+  it('without a session, says the link expired and offers a new one', async () => {
+    renderAt(paths.resetPassword);
+    expect(
+      await screen.findByText('This link has expired or was already used.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Send a new link' })).toHaveAttribute(
+      'href',
+      paths.forgotPassword,
+    );
+  });
+
+  it('stays on the screen when the reset link signed the user in', async () => {
+    signedInAs(verifiedSession());
+    const router = renderAt(paths.resetPassword);
+    expect(await screen.findByLabelText('New password')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.resetPassword);
+  });
+
+  it('checks the length, saves the new password and goes home', async () => {
+    selectTerms.mockResolvedValue({ data: [{ terms_version: TERMS_VERSION }], error: null });
+    vi.mocked(supabase.auth.updateUser).mockResolvedValue({ data: {}, error: null } as never);
+    signedInAs(verifiedSession());
+    renderAt(paths.resetPassword);
+    await screen.findByLabelText('New password');
+
+    type('New password', 'short');
+    fireEvent.click(screen.getByRole('button', { name: 'Save password' }));
+    expect(await screen.findByText('The password needs at least 8 characters')).toBeInTheDocument();
+    expect(supabase.auth.updateUser).not.toHaveBeenCalled();
+
+    type('New password', 'long enough');
+    fireEvent.click(screen.getByRole('button', { name: 'Save password' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
+    expect(supabase.auth.updateUser).toHaveBeenCalledWith({ password: 'long enough' });
+  });
+
+  it('asks for a different password when it did not change', async () => {
+    vi.mocked(supabase.auth.updateUser).mockResolvedValue(authError('same_password'));
+    signedInAs(verifiedSession());
+    renderAt(paths.resetPassword);
+    await screen.findByLabelText('New password');
+    type('New password', 'long enough');
+    fireEvent.click(screen.getByRole('button', { name: 'Save password' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Choose a password different from the old one.',
+    );
   });
 });

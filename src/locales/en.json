@@ -41,7 +41,8 @@
       "invalidCredentials": "The email or password is wrong",
       "rateLimited": "Too many attempts. Try again in a few minutes.",
       "weakPassword": "This password is too weak. Try a longer one.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "samePassword": "Choose a password different from the old one."
     },
     "verify": {
       "sentTo": "We sent a link to <email>{{email}}</email>. Opening it finishes signing up.",
@@ -54,6 +55,27 @@
     "terms": {
       "title": "Terms of Use and Privacy Policy",
       "draft": "The terms are being written and will be published before launch."
+    },
+    "google": "Continue with Google",
+    "or": "or",
+    "forgotPassword": "Forgot your password?",
+    "forgot": {
+      "title": "Reset your password",
+      "intro": "Enter the email of your account and we'll send a link to choose a new password.",
+      "submit": "Send link",
+      "sent": "If there is an account for <email>{{email}}</email>, a link to reset the password is on its way."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "newPassword": "New password",
+      "submit": "Save password",
+      "expired": "This link has expired or was already used.",
+      "requestNew": "Send a new link"
+    },
+    "complete": {
+      "title": "One last step",
+      "intro": "Agree to the terms to start using Twelve.",
+      "submit": "Continue"
     }
   },
   "language": {

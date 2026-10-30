@@ -1,6 +1,7 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import { TERMS_VERSION } from '@/features/auth/terms';
 import { supabase } from '@/shared/lib/supabase';
 import { paths } from './paths';
 import { AppProviders } from './providers';
@@ -8,6 +9,8 @@ import { routes } from './routes';
 
 type AuthListener = (event: AuthChangeEvent, session: Session | null) => void;
 let emitAuthChange: AuthListener = () => {};
+// Versions of the terms the signed-in user accepted (read by the RequireAuth guard).
+let acceptedTerms: { terms_version: string }[] = [];
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -19,6 +22,9 @@ vi.mock('@/shared/lib/supabase', () => ({
       }),
       signOut: vi.fn(),
     },
+    from: vi.fn(() => ({
+      select: () => ({ eq: () => Promise.resolve({ data: acceptedTerms, error: null }) }),
+    })),
   },
 }));
 
@@ -49,7 +55,10 @@ function findTitle(name: string) {
   return screen.findByRole('heading', { level: 1, name });
 }
 
-beforeEach(() => signedInAs(fakeSession()));
+beforeEach(() => {
+  signedInAs(fakeSession());
+  acceptedTerms = [{ terms_version: TERMS_VERSION }];
+});
 
 describe('routes', () => {
   it.each([
