@@ -1,6 +1,9 @@
 import type { RouteObject } from 'react-router';
 import { AuthLayout } from '@/features/auth/AuthLayout';
-import { PublicOnly, RequireAuth } from '@/features/auth/guards';
+import { CompleteAccountPage } from '@/features/auth/CompleteAccountPage';
+import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
+import { PublicOnly, RequireAuth, RequireTermsPending } from '@/features/auth/guards';
+import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { SignInPage } from '@/features/auth/SignInPage';
 import { SignUpPage } from '@/features/auth/SignUpPage';
 import { TermsPage } from '@/features/auth/TermsPage';
@@ -31,14 +34,28 @@ export const routes: RouteObject[] = [
               { path: paths.signIn, element: <SignInPage /> },
               { path: paths.signUp, element: <SignUpPage /> },
               { path: paths.verifyEmail, element: <VerifyEmailPage /> },
+              { path: paths.forgotPassword, element: <ForgotPasswordPage /> },
             ],
           },
         ],
       },
-      // Open to everyone, signed in or not (linked from the sign-up consent).
+      // Open to everyone, signed in or not: the terms (linked from the consent), and the new
+      // password screen, which the reset link reaches already signed in.
       {
         element: <AuthLayout />,
-        children: [{ path: paths.terms, element: <TermsPage /> }],
+        children: [
+          { path: paths.terms, element: <TermsPage /> },
+          { path: paths.resetPassword, element: <ResetPasswordPage /> },
+        ],
+      },
+      {
+        element: <RequireTermsPending />,
+        children: [
+          {
+            element: <AuthLayout />,
+            children: [{ path: paths.completeAccount, element: <CompleteAccountPage /> }],
+          },
+        ],
       },
       {
         element: <RequireAuth />,

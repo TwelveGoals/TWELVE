@@ -9,5 +9,8 @@ export const paths = {
   signIn: '/sign-in',
   signUp: '/sign-up',
   verifyEmail: '/verify-email',
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+  completeAccount: '/complete-account',
   terms: '/terms',
 } as const;

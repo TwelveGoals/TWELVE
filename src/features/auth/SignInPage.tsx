@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import { supabase } from '@/shared/lib/supabase';
 import { TextField } from '@/shared/ui/TextField';
@@ -10,8 +10,8 @@ import { AuthHero } from './AuthHero';
 import { authErrorKey, type AuthErrorKey } from './authErrors';
 import { signInSchema, type AuthMessage, type SignInValues } from './authSchemas';
 import styles from './AuthForm.module.css';
+import { GoogleButton } from './GoogleButton';
 
-// "Forgot password" and "Continue with Google" are added in #17.
 export function SignInPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -39,6 +39,7 @@ export function SignInPage() {
   return (
     <>
       <AuthHero title={t('auth.signIn')} />
+      <GoogleButton />
       <form
         className={styles.form}
         noValidate
@@ -64,6 +65,9 @@ export function SignInPage() {
           error={errors.password?.message && t(errors.password.message as AuthMessage)}
           {...register('password')}
         />
+        <Link to={paths.forgotPassword} className={styles.link}>
+          {t('auth.forgotPassword')}
+        </Link>
         {formError && (
           <p role="alert" className={styles.alert}>
             {t(formError)}
