@@ -1,3 +1,4 @@
+import '@/shared/lib/zod';
 import '@/styles/fonts';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
