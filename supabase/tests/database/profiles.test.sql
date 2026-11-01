@@ -1,7 +1,7 @@
 -- Profiles: created on sign-up, private to their owner, validated by the database.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(32);
+select plan(51);
 
 -- Two users signing up. Ana passes metadata (as email sign-up does), Ben passes none (as Google may).
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -37,6 +37,10 @@ select is((select time_zone from public.profiles where id = '00000000-0000-0000-
   'UTC', 'time zone defaults to UTC until the browser reports it');
 select is((select is_private from public.profiles where id = '00000000-0000-0000-0000-00000000000b'),
   true, 'profiles are private by default');
+select is((select story_seen_at from public.profiles where id = '00000000-0000-0000-0000-00000000000b'),
+  null, 'a new user has not seen the story');
+select is((select tour_done_at from public.profiles where id = '00000000-0000-0000-0000-00000000000b'),
+  null, 'a new user has not done the tour');
 select is((select closed_at from public.profiles where id = '00000000-0000-0000-0000-00000000000b'),
   null, 'a new account is not closed');
 
@@ -56,9 +60,11 @@ select results_eq('select id from public.profiles',
 
 -- The owner edits her own profile
 select lives_ok($$update public.profiles set display_name = 'Ana', username = 'ana.levi_1', theme = 'dark',
-  is_private = false, pending_time_zone = 'Europe/London'
+  is_private = false, pending_time_zone = 'Europe/London', story_seen_at = now(), tour_done_at = now()
   where id = '00000000-0000-0000-0000-00000000000a'$$, 'the owner can edit her profile');
 select is((select username from public.profiles), 'ana.levi_1', 'the edit is saved');
+select isnt((select story_seen_at from public.profiles), null, 'the owner marks the story as seen');
+select isnt((select tour_done_at from public.profiles), null, 'the owner marks the tour as done');
 
 -- Columns the owner may not touch
 select throws_ok($$update public.profiles set closed_at = now()
@@ -70,7 +76,8 @@ select throws_ok($$insert into public.profiles (id) values ('00000000-0000-0000-
 select throws_ok($$delete from public.profiles where id = '00000000-0000-0000-0000-00000000000a'$$,
   '42501', null, 'profiles are not deleted by users');
 
--- Username rules: English letters, digits, dot and underscore, 3 to 20, lowercase only
+-- Username rules (#30): English letters, digits, dot and underscore, 3 to 20, lowercase only,
+-- starts and ends with a letter or digit, no two dots in a row, not a reserved name
 select throws_ok($$update public.profiles set username = 'Ana' where id = '00000000-0000-0000-0000-00000000000a'$$,
   '23514', null, 'username with capitals is rejected (the site lowercases it)');
 select throws_ok($$update public.profiles set username = 'ab' where id = '00000000-0000-0000-0000-00000000000a'$$,
@@ -81,6 +88,20 @@ select throws_ok($$update public.profiles set username = 'אנה' where id = '00
   '23514', null, 'username in Hebrew is rejected');
 select throws_ok($$update public.profiles set username = 'ana levi' where id = '00000000-0000-0000-0000-00000000000a'$$,
   '23514', null, 'username with a space is rejected');
+select throws_ok($$update public.profiles set username = '.ana' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'username starting with a dot is rejected');
+select throws_ok($$update public.profiles set username = 'ana.' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'username ending with a dot is rejected');
+select throws_ok($$update public.profiles set username = '_ana' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'username starting with an underscore is rejected');
+select throws_ok($$update public.profiles set username = 'ana_' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'username ending with an underscore is rejected');
+select throws_ok($$update public.profiles set username = 'ana..levi' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'username with two dots in a row is rejected');
+select throws_ok($$update public.profiles set username = 'admin' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'a reserved username is rejected');
+select throws_ok($$update public.profiles set username = 'twelve' where id = '00000000-0000-0000-0000-00000000000a'$$,
+  '23514', null, 'the product name is reserved');
 
 -- Other value rules
 select throws_ok($$update public.profiles set language = 'fr' where id = '00000000-0000-0000-0000-00000000000a'$$,
@@ -95,6 +116,17 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000b", 
 select throws_ok($$update public.profiles set username = 'ana.levi_1' where id = '00000000-0000-0000-0000-00000000000b'$$,
   '23505', null, 'a username that is taken is rejected');
 
+-- Availability check (#30): answers only true or false, for signed-in users
+select is(public.username_available('ana.levi_1'), false, 'a taken username is not available');
+select is(public.username_available('ana.levi_2'), true, 'a free username is available');
+select is(public.username_available('Ana.levi_2'), false, 'a username with capitals is not available');
+select is(public.username_available('.ana'), false, 'a username that breaks the rules is not available');
+select is(public.username_available('support'), false, 'a reserved username is not available');
+select is(public.username_available(null), false, 'an empty username is not available');
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000a", "role": "authenticated"}';
+select is(public.username_available('ana.levi_1'), true, 'a user''s own username counts as available to her');
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000b", "role": "authenticated"}';
+
 -- Editing someone else's profile changes nothing
 update public.profiles set display_name = 'hacked' where id = '00000000-0000-0000-0000-00000000000a';
 reset role;
@@ -104,6 +136,8 @@ select is((select display_name from public.profiles where id = '00000000-0000-00
 -- Signed-out visitors have no access at all
 set local role anon;
 select throws_ok('select * from public.profiles', '42501', null, 'signed-out visitors cannot read profiles');
+select throws_ok($$select public.username_available('ana.levi_2')$$, '42501', null,
+  'signed-out visitors cannot check usernames');
 
 select * from finish();
 rollback;
