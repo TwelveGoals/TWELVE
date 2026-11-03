@@ -51,47 +51,52 @@ Removed for now: **challenge partners, mentors, and free-form communication betw
 
 **Optional conditions:** in one go, no mistakes, no help or notes, in front of a witness, in front of an audience (at least N people).
 
-**Categories (11):** body, language, creative, thinking, music, cooking and food, tech and code, health and mind, outdoors and nature, crafts, free.
+**Categories (9, decided 3.11, in everyday words):** strength and flexibility, outdoor sports, languages, music, art and crafts, cooking and baking, brain training, coding, good habits. They replace the original 11 (body, language, creative, thinking, music, cooking and food, tech and code, health and mind, outdoors and nature, crafts, free), which did not match how people think about skills.
 
-## 4. Initial skill library (from the demo, 33)
+## 4. Initial skill library (34 skills, decided 3.11)
 
-The HE column is app content and stays in Hebrew.
+The HE column is app content and stays in Hebrew. The name is the general skill and the description is the specific goal, in both languages (decided 3.11). Every row also has a fixed code, the same in every environment. Seeded by migration `20261103090000_skill_library.sql` (issue #31).
 
 | Category | EN | HE | Metric and default |
 | --- | --- | --- | --- |
-| Body | Handstand | עמידת ידיים | Duration, 30 seconds |
-| Body | Pull-ups | מתח | Count, 40 reps |
-| Body | 5K run | ריצת 5 ק״מ | Time, under 25 minutes |
-| Language | Conversation | שיחה (בספרדית) | Duration, 30 minutes |
-| Language | Vocabulary | אוצר מילים | Score, 90% |
-| Language | Listening | האזנה | Score, 90% |
-| Creative | Guitar chords | אקורדים בגיטרה | Count, 40 times |
-| Creative | Freestyle rap | ראפ פריסטייל | Duration, 3 minutes |
-| Creative | Portraits | דיוקנאות | Time, under 30 minutes |
-| Thinking | Speed cubing | קובייה הונגרית | Time, under 60 seconds |
-| Thinking | Memory | זיכרון | Time, under 3 minutes |
-| Thinking | Mental math | חשבון בראש | Time, under 15 seconds |
+| Strength and flexibility | Handstand | עמידת ידיים | Duration, 30 seconds |
+| Strength and flexibility | Pull-ups | מתחים | Count, 40 reps |
+| Strength and flexibility | Splits | שפגט | Done or not |
+| Strength and flexibility | Stretching (light) | מתיחות | Days in total, 25 |
+| Outdoor sports | Running | ריצה | Time, under 25 minutes |
+| Outdoor sports | Swimming | שחייה | Distance, 1000 meters |
+| Outdoor sports | Cycling | רכיבה על אופניים | Distance, 100 km |
+| Outdoor sports | Hiking | טיול רגלי | Distance, 20 km |
+| Outdoor sports | Walking (light) | הליכה | Days in total, 25 |
+| Languages | Speaking a new language | דיבור בשפה חדשה | Duration, 30 minutes |
+| Languages | Vocabulary | אוצר מילים | Score, 90% |
+| Languages | Listening | הבנת הנשמע | Score, 90% |
+| Music | Guitar | גיטרה | Count, 40 times |
 | Music | Piano | פסנתר | Duration, 3 minutes |
 | Music | Singing | שירה | Score, 90% |
-| Music | Ear training | אימון שמיעה | Count, 20 items |
-| Cooking and food | Sourdough | לחם שאור | Done or not |
-| Cooking and food | Knife skills | עבודת סכין | Time, under 60 seconds |
-| Cooking and food | Dinner party | ארוחה לאורחים | Done or not |
-| Tech and code | First app | אפליקציה ראשונה | Done or not |
-| Tech and code | Algorithms | אלגוריתמים | Count, 30 exercises |
-| Tech and code | SQL | SQL | Score, 90% |
-| Health and mind | Meditation | מדיטציה | Streak days, 30 |
-| Health and mind | Early rising | קימה מוקדמת | Days in total, 25 |
-| Health and mind | Splits | פיצולים | Done or not |
-| Outdoors and nature | Hiking | טיולים | Distance, 20 km |
-| Outdoors and nature | Swimming | שחייה | Distance, 1000 meters |
-| Outdoors and nature | Cycling | רכיבה | Distance, 100 km |
-| Crafts | Knitting | סריגה | Done or not |
-| Crafts | Woodworking | נגרות | Done or not |
-| Crafts | Pottery | קדרות | Count, 6 items |
-| Free | Your own challenge | אתגר אישי | User chooses |
+| Music | Ear training | שמיעה מוזיקלית | Count, 20 items |
+| Music | Freestyle rap | ראפ מאולתר | Duration, 3 minutes |
+| Art and crafts | Drawing faces | ציור פנים | Time, under 30 minutes |
+| Art and crafts | Knitting | סריגה | Done or not |
+| Art and crafts | Woodworking | נגרות | Done or not |
+| Art and crafts | Pottery | קדרות | Count, 6 items |
+| Cooking and baking | Baking bread | אפיית לחם | Done or not |
+| Cooking and baking | Chopping vegetables | חיתוך ירקות | Time, under 60 seconds |
+| Cooking and baking | Hosting a dinner | ארוחה לאורחים | Done or not |
+| Brain training | Rubik's cube | קובייה הונגרית | Time, under 60 seconds |
+| Brain training | Memory training | אימון זיכרון | Time, under 3 minutes |
+| Brain training | Mental math | חשבון בראש | Time, under 15 seconds |
+| Coding | Building an app | בניית אפליקציה | Done or not |
+| Coding | Coding exercises | תרגילי תכנות | Count, 30 exercises |
+| Coding | Studying for a test | לימוד למבחן | Score, 90% |
+| Good habits | Meditation (light) | מדיטציה | Days in a row, 30 |
+| Good habits | Early rising | קימה מוקדמת | Days in total, 25 |
+| Good habits | Reading (light) | קריאה | Days in total, 25 |
+| Good habits | Journal writing (light) | כתיבת יומן | Days in a row, 30 |
 
-**Light, everyday challenges** (a library tag): meditation 5 minutes (30 days in a row), stretching 10 minutes (25), reading 10 pages (25), writing 3 journal lines (30), walking 20 minutes (25).
+**Light, everyday challenges** (a library tag): meditation, stretching, reading, journal writing, walking. Meditation is a single row, since the light version matched the regular one.
+
+**Your own challenge** is not a library row. It is the path where a user suggests a skill of her own (rule 9), built with journey setup.
 
 ## 5. Max Deutsch's story: animation data
 
