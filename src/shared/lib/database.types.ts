@@ -38,8 +38,10 @@ export type Database = {
           is_private: boolean
           language: string
           pending_time_zone: string | null
+          story_seen_at: string | null
           theme: string
           time_zone: string
+          tour_done_at: string | null
           updated_at: string
           username: string | null
         }
@@ -51,8 +53,10 @@ export type Database = {
           is_private?: boolean
           language?: string
           pending_time_zone?: string | null
+          story_seen_at?: string | null
           theme?: string
           time_zone?: string
+          tour_done_at?: string | null
           updated_at?: string
           username?: string | null
         }
@@ -64,12 +68,110 @@ export type Database = {
           is_private?: boolean
           language?: string
           pending_time_zone?: string | null
+          story_seen_at?: string | null
           theme?: string
           time_zone?: string
+          tour_done_at?: string | null
           updated_at?: string
           username?: string | null
         }
         Relationships: []
+      }
+      skill_categories: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          name_en?: string
+          name_he?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      skills: {
+        Row: {
+          category_id: string
+          code: string | null
+          created_at: string
+          default_metric_type: string
+          default_target: number | null
+          default_unit_id: string | null
+          description_en: string | null
+          description_he: string | null
+          id: string
+          is_light: boolean
+          name_en: string | null
+          name_he: string | null
+          status: string
+          suggested_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          category_id: string
+          code?: string | null
+          created_at?: string
+          default_metric_type: string
+          default_target?: number | null
+          default_unit_id?: string | null
+          description_en?: string | null
+          description_he?: string | null
+          id?: string
+          is_light?: boolean
+          name_en?: string | null
+          name_he?: string | null
+          status?: string
+          suggested_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string
+          code?: string | null
+          created_at?: string
+          default_metric_type?: string
+          default_target?: number | null
+          default_unit_id?: string | null
+          description_en?: string | null
+          description_he?: string | null
+          id?: string
+          is_light?: boolean
+          name_en?: string | null
+          name_he?: string | null
+          status?: string
+          suggested_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skills_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "skills_default_unit_id_default_metric_type_fkey"
+            columns: ["default_unit_id", "default_metric_type"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id", "metric_type"]
+          },
+        ]
       }
       terms_acceptances: {
         Row: {
@@ -92,12 +194,46 @@ export type Database = {
         }
         Relationships: []
       }
+      units: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          lower_is_harder: boolean
+          metric_type: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          lower_is_harder?: boolean
+          metric_type: string
+          name_en: string
+          name_he: string
+          sort_order?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          lower_is_harder?: boolean
+          metric_type?: string
+          name_en?: string
+          name_he?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       is_admin: { Args: never; Returns: boolean }
+      username_available: { Args: { candidate: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
