@@ -78,6 +78,39 @@
       "submit": "Continue"
     }
   },
+  "story": {
+    "kicker": "Where it all started",
+    "title": "What can you learn in one year? Way more than you'd think.",
+    "intro": "Max Deutsch picked 12 things he couldn't do, and gave each one exactly one month. Here's how it went:",
+    "stations": "One year, 12 skills",
+    "score": "{{reached}} / {{total}}",
+    "start": "November 1, 2016. Twelve months, twelve skills.",
+    "reveal": "Reveal {{month}}",
+    "stationLabel": "{{month}}: {{challenge}}. {{result}}",
+    "achieved": "Reached",
+    "notAchieved": "Not reached",
+    "months": {
+      "m1": "Memorize the order of a shuffled deck, all 52 cards, in under 2 minutes",
+      "m2": "Draw a self-portrait that looks real",
+      "m3": "Solve a Rubik's cube in under 20 seconds",
+      "m4": "Land a standing backflip",
+      "m5": "A 5-minute improvised blues solo on guitar",
+      "m6": "A 30-minute conversation in Hebrew about the future of tech",
+      "m7": "Build a self-driving car",
+      "m8": "Perfect pitch: name 20 random notes in a row",
+      "m9": "Finish the Saturday New York Times crossword, the hardest of the week, start to finish without a break",
+      "m10": "40 pull-ups in a row",
+      "m11": "3 minutes of freestyle rap, nonstop",
+      "m12": "Beat Magnus Carlsen, the world chess champion. He didn't, but what courage!"
+    },
+    "ending": {
+      "title": "11 out of 12",
+      "body": "And the only loss? Against the world chess champion, after just one month of training. Even that month taught him things he never knew before. The goal shows the way, but the journey is what changes you."
+    },
+    "cta": "Want to find out what you can learn in one year?",
+    "continue": "Now it's your turn",
+    "disclaimer": "Based on Max Deutsch's Month to Master. Twelve is independent and is not affiliated with or endorsed by him."
+  },
   "language": {
     "label": "Language",
     "en": "English",

@@ -11,6 +11,8 @@ type AuthListener = (event: AuthChangeEvent, session: Session | null) => void;
 let emitAuthChange: AuthListener = () => {};
 // Versions of the terms the signed-in user accepted (read by the RequireAuth guard).
 let acceptedTerms: { terms_version: string }[] = [];
+// When the signed-in user finished the inspiration story (read by the same guard).
+let storySeenAt: string | null = '2026-11-01T00:00:00Z';
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -24,8 +26,14 @@ vi.mock('@/shared/lib/supabase', () => ({
       }),
       signOut: vi.fn(),
     },
-    from: vi.fn(() => ({
-      select: () => ({ eq: () => Promise.resolve({ data: acceptedTerms, error: null }) }),
+    from: vi.fn((table: string) => ({
+      select: () => ({
+        eq: () =>
+          Promise.resolve({
+            data: table === 'profiles' ? [{ story_seen_at: storySeenAt }] : acceptedTerms,
+            error: null,
+          }),
+      }),
     })),
   },
 }));
@@ -60,6 +68,7 @@ function findTitle(name: string) {
 beforeEach(() => {
   signedInAs(fakeSession());
   acceptedTerms = [{ terms_version: TERMS_VERSION }];
+  storySeenAt = '2026-11-01T00:00:00Z';
 });
 
 describe('routes', () => {
@@ -107,6 +116,25 @@ describe('access', () => {
     const router = renderAt(paths.signIn);
     expect(await findTitle('Home')).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.home);
+  });
+
+  it('sends a new user to the inspiration story first', async () => {
+    storySeenAt = null;
+    const router = renderAt(paths.journey);
+    expect(await screen.findByRole('button', { name: 'Reveal November 2016' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.story);
+  });
+
+  it('lets a user who saw the story watch it again', async () => {
+    const router = renderAt(paths.story);
+    expect(await screen.findByRole('button', { name: 'Reveal November 2016' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.story);
+  });
+
+  it('does not send a user who saw the story back to it', async () => {
+    const router = renderAt(paths.journey);
+    expect(await findTitle('Journey')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.journey);
   });
 
   it('signs out from settings and returns to sign-in', async () => {

@@ -11,6 +11,10 @@ import { TERMS_VERSION } from './terms';
 const insert = vi.fn();
 const selectTerms = vi.fn();
 const updateProfile = vi.fn();
+// The onboarding step. These tests are about sign-up and sign-in, so the story is already seen.
+const selectOnboarding = vi.fn(() =>
+  Promise.resolve({ data: [{ story_seen_at: '2026-11-01T00:00:00Z' }], error: null }),
+);
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -27,9 +31,9 @@ vi.mock('@/shared/lib/supabase', () => ({
       resetPasswordForEmail: vi.fn(),
       updateUser: vi.fn(),
     },
-    from: vi.fn(() => ({
+    from: vi.fn((table: string) => ({
       insert,
-      select: () => ({ eq: selectTerms }),
+      select: () => ({ eq: table === 'profiles' ? selectOnboarding : selectTerms }),
       update: (values: unknown) => ({
         eq: (column: string, value: unknown) => updateProfile(values, column, value),
       }),

@@ -1,0 +1,30 @@
+/* The full text and the typed part share one cell: the full text sets the size. */
+.type {
+  display: grid;
+}
+
+.ghost,
+.typed {
+  grid-area: 1 / 1;
+}
+
+/* Invisible but still read by screen readers (opacity, not visibility). */
+.ghost {
+  opacity: 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  background: var(--brand);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -2,7 +2,12 @@ import type { RouteObject } from 'react-router';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { CompleteAccountPage } from '@/features/auth/CompleteAccountPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
-import { PublicOnly, RequireAuth, RequireTermsPending } from '@/features/auth/guards';
+import {
+  PublicOnly,
+  RequireAuth,
+  RequireStoryAccess,
+  RequireTermsPending,
+} from '@/features/auth/guards';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { SignInPage } from '@/features/auth/SignInPage';
 import { SignUpPage } from '@/features/auth/SignUpPage';
@@ -11,6 +16,7 @@ import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
+import { StoryPage } from '@/features/onboarding/StoryPage';
 import { LogPracticePage } from '@/features/practice/LogPracticePage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
@@ -54,6 +60,15 @@ export const routes: RouteObject[] = [
           {
             element: <AuthLayout />,
             children: [{ path: paths.completeAccount, element: <CompleteAccountPage /> }],
+          },
+        ],
+      },
+      {
+        element: <RequireStoryAccess />,
+        children: [
+          {
+            element: <AuthLayout wide />,
+            children: [{ path: paths.story, element: <StoryPage /> }],
           },
         ],
       },

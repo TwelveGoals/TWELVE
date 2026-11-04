@@ -12,5 +12,6 @@ export const paths = {
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   completeAccount: '/complete-account',
+  story: '/story',
   terms: '/terms',
 } as const;
