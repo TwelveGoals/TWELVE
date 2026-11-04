@@ -14,6 +14,8 @@ const updateProfile = vi.fn();
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
+    // The test clock is off, as everywhere but staging.
+    rpc: vi.fn(() => Promise.resolve({ data: { enabled: false, offset_seconds: 0 }, error: null })),
     auth: {
       getSession: vi.fn(),
       onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),

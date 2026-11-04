@@ -61,6 +61,15 @@ select id from auth.users where email = 'name@example.com';
 
 The user must have signed up first.
 
+**Test clock (staging only):** product rules read the time from `app_now()`, never from `now()` or the browser clock. On staging the clock can jump forward to test the lock on the 1st, month end, reminders and results. Ready-made lines are in `supabase/snippets/test-clock.sql`; paste them into the SQL Editor of `twelve-staging`:
+
+```sql
+select private.set_test_clock('2026-11-30 23:50 Asia/Jerusalem');  -- jump there, time keeps running
+select private.reset_test_clock();                                 -- back to the real time
+```
+
+The clock moves all of staging for everyone, and the site shows a banner while it is moved. It works only where `private.environment` holds `staging`, a row added by hand on staging once and never in production. The "Production test clock" GitHub Action checks every day that production reports it off (repository variables `PROD_SUPABASE_URL` and `PROD_SUPABASE_PUBLISHABLE_KEY`).
+
 **Network:** commands that connect to the database (`db push`, `migration list`, `link`) need ports 5432 and 6543. The university guest Wi-Fi (HUJI-guest) blocks them. Run them from home or a phone hotspot.
 
 ## Sites

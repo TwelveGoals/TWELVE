@@ -1,0 +1,13 @@
+.banner {
+  padding-block: var(--sp-2);
+  padding-inline: var(--gutter);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  text-align: center;
+}
+
+.time {
+  font-family: var(--font-mono);
+}
