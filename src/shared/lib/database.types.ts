@@ -232,7 +232,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      app_now: { Args: never; Returns: string }
       is_admin: { Args: never; Returns: boolean }
+      test_clock_status: { Args: never; Returns: Json }
       username_available: { Args: { candidate: string }; Returns: boolean }
     }
     Enums: {
