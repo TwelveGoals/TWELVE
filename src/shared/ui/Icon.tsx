@@ -22,6 +22,8 @@ const ICONS = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  x: <path d="m6 6 12 12M18 6 6 18" />,
   sliders: (
     <>
       <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
