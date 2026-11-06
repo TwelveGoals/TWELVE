@@ -98,10 +98,10 @@ export function StoryPage() {
     setFailed(false);
     try {
       await markStorySeen(session.user.id, appNow());
-      queryClient.setQueryData<OnboardingStatus>(onboardingKey(session.user.id), (status) => ({
-        ...status,
-        storySeen: true,
-      }));
+      queryClient.setQueryData<OnboardingStatus>(
+        onboardingKey(session.user.id),
+        (status) => status && { ...status, storySeen: true },
+      );
       void navigate(paths.home);
     } catch {
       setFailed(true);

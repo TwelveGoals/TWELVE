@@ -13,5 +13,7 @@ export const paths = {
   resetPassword: '/reset-password',
   completeAccount: '/complete-account',
   story: '/story',
+  tour: '/tour',
+  profileSetup: '/profile-setup',
   terms: '/terms',
 } as const;
