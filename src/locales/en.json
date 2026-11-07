@@ -122,5 +122,63 @@
   },
   "testClock": {
     "banner": "Test clock:"
+  },
+  "tour": {
+    "progress": "{{step}} / {{total}}",
+    "progressLabel": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "failed": "Saving failed. Try again.",
+    "watchStory": "Watch the story again",
+    "steps": {
+      "journey": {
+        "title": "Your journey",
+        "text": "12 stations, one skill each month. The journey always starts on the 1st of next month."
+      },
+      "lock": {
+        "title": "A measurable goal, locked on the 1st",
+        "text": "Pick a number you can check: a time, a count, a distance. You confirm it before the 1st, and from the 1st nobody can change it, not even us. A month without a confirmed goal stays empty."
+      },
+      "log": {
+        "title": "Log practice, check in weekly",
+        "text": "Log every session and tick the goal's conditions. Once a week, a short check-in shows whether you're keeping to the plan."
+      },
+      "result": {
+        "title": "The result comes from your logs",
+        "text": "One session that meets the number and every condition is enough, and \"Reached\" shows right away. You can finish logging until one day after the month ends."
+      },
+      "follow": {
+        "title": "Follow and cheer",
+        "text": "Follow people on the same path, see their milestones and cheer them on."
+      }
+    }
+  },
+  "profileSetup": {
+    "title": "Set up your profile",
+    "intro": "Your username is how others find you on Twelve.",
+    "username": "Username",
+    "usernameHint": "3 to 20 characters: English letters, digits, dot or underscore",
+    "checking": "Checking…",
+    "available": "Available",
+    "taken": "Taken. Try another one.",
+    "checkFailed": "Couldn't check right now. It will be checked again when you continue.",
+    "errors": {
+      "required": "Choose a username",
+      "tooShort": "At least 3 characters",
+      "tooLong": "Up to 20 characters",
+      "characters": "Only English letters, digits, dot and underscore",
+      "edges": "Start and end with a letter or digit",
+      "dots": "No two dots in a row",
+      "notAvailable": "This username is not available"
+    },
+    "privacy": "Who can see your profile?",
+    "private": "Private",
+    "privateHint": "Your name is shown, but your milestones are visible only to followers you approve.",
+    "public": "Public",
+    "publicHint": "Anyone signed in can follow you and see your milestones.",
+    "privacyNote": "You can change this any time in settings.",
+    "submit": "Start my journey",
+    "failed": "Saving failed. Try again."
   }
 }

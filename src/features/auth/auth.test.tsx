@@ -13,7 +13,16 @@ const selectTerms = vi.fn();
 const updateProfile = vi.fn();
 // The onboarding step. These tests are about sign-up and sign-in, so the story is already seen.
 const selectOnboarding = vi.fn(() =>
-  Promise.resolve({ data: [{ story_seen_at: '2026-11-01T00:00:00Z' }], error: null }),
+  Promise.resolve({
+    data: [
+      {
+        story_seen_at: '2026-11-01T00:00:00Z',
+        tour_done_at: '2026-11-01T00:00:00Z',
+        username: 'ana',
+      },
+    ],
+    error: null,
+  }),
 );
 
 vi.mock('@/shared/lib/supabase', () => ({

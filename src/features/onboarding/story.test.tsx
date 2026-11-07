@@ -11,6 +11,8 @@ import { supabase } from '@/shared/lib/supabase';
 const updateProfile = vi.fn();
 // Null: a new user. A date: watching the story again.
 let storySeenAt: string | null = null;
+// The later steps (tour and profile): open for a new user, done for someone watching again.
+let laterStepsDone = false;
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -26,7 +28,13 @@ vi.mock('@/shared/lib/supabase', () => ({
           Promise.resolve({
             data:
               table === 'profiles'
-                ? [{ story_seen_at: storySeenAt }]
+                ? [
+                    {
+                      story_seen_at: storySeenAt,
+                      tour_done_at: laterStepsDone ? '2026-11-01T00:00:00Z' : null,
+                      username: laterStepsDone ? 'ana' : null,
+                    },
+                  ]
                 : [{ terms_version: TERMS_VERSION }],
             error: null,
           }),
@@ -77,6 +85,7 @@ class FakeIntersectionObserver {
 beforeEach(() => {
   updateProfile.mockResolvedValue({ error: null });
   storySeenAt = null;
+  laterStepsDone = false;
   reducedMotion(false);
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
 });
@@ -160,8 +169,11 @@ describe('inspiration story', () => {
         'user-1',
       ),
     );
-    expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe(paths.home);
+    // On to the next onboarding step.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Your journey' }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.tour);
   });
 
   it('stays on the story and shows an error when saving fails', async () => {
@@ -174,6 +186,7 @@ describe('inspiration story', () => {
 
   it('can be watched again, and then "continue" saves nothing', async () => {
     storySeenAt = '2026-11-01T00:00:00Z';
+    laterStepsDone = true;
     reducedMotion(true);
     const router = renderStory();
     fireEvent.click(await screen.findByRole('button', { name: "Now it's your turn" }));

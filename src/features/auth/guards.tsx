@@ -7,7 +7,7 @@ import { useTermsStatus } from './terms';
 // Route guards are for navigation only. The data itself is protected by RLS in the database.
 
 // Signed in, email verified, where the terms stand, and the next onboarding step.
-// Undefined while loading. Flow order: complete account, story, tour and profile (#36), home.
+// Undefined while loading. Flow order: complete account, story, tour, profile, home (#30, #36).
 function useAccess() {
   const { data: session, isPending } = useSession();
   const terms = useTermsStatus(session);
@@ -21,8 +21,10 @@ function useAccess() {
   // If the check fails, the complete-account screen shows the error when the user tries again.
   if (!terms.data?.accepted) return 'needs-terms';
   if (onboarding.isPending) return undefined;
-  // If the check fails the app opens anyway: the story is not worth blocking the account over.
+  // If the check fails the app opens anyway: onboarding is not worth blocking the account over.
   if (onboarding.data && !onboarding.data.storySeen) return 'needs-story';
+  if (onboarding.data && !onboarding.data.tourDone) return 'needs-tour';
+  if (onboarding.data && !onboarding.data.profileDone) return 'needs-profile';
   return 'ready';
 }
 
@@ -36,6 +38,8 @@ export function RequireAuth() {
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   if (access === 'needs-story') return <Navigate to={paths.story} replace />;
+  if (access === 'needs-tour') return <Navigate to={paths.tour} replace />;
+  if (access === 'needs-profile') return <Navigate to={paths.profileSetup} replace />;
   return <Outlet />;
 }
 
@@ -59,6 +63,32 @@ export function RequireStoryAccess() {
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
+  return <Outlet />;
+}
+
+// The tour: after the story, and open again later to go through it again.
+export function RequireTourAccess() {
+  const access = useAccess();
+
+  if (access === undefined) return null;
+  if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
+  if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
+  if (access === 'needs-story') return <Navigate to={paths.story} replace />;
+  return <Outlet />;
+}
+
+// Username and privacy: once, after the tour. Later changes belong in settings.
+export function RequireProfilePending() {
+  const access = useAccess();
+
+  if (access === undefined) return null;
+  if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
+  if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
+  if (access === 'needs-story') return <Navigate to={paths.story} replace />;
+  if (access === 'needs-tour') return <Navigate to={paths.tour} replace />;
+  if (access === 'ready') return <Navigate to={paths.home} replace />;
   return <Outlet />;
 }
 

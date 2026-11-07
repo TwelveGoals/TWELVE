@@ -13,6 +13,9 @@ let emitAuthChange: AuthListener = () => {};
 let acceptedTerms: { terms_version: string }[] = [];
 // When the signed-in user finished the inspiration story (read by the same guard).
 let storySeenAt: string | null = '2026-11-01T00:00:00Z';
+// When the tour was finished, and the username chosen on the profile step.
+let tourDoneAt: string | null = '2026-11-01T00:00:00Z';
+let username: string | null = 'ana';
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -30,7 +33,10 @@ vi.mock('@/shared/lib/supabase', () => ({
       select: () => ({
         eq: () =>
           Promise.resolve({
-            data: table === 'profiles' ? [{ story_seen_at: storySeenAt }] : acceptedTerms,
+            data:
+              table === 'profiles'
+                ? [{ story_seen_at: storySeenAt, tour_done_at: tourDoneAt, username }]
+                : acceptedTerms,
             error: null,
           }),
       }),
@@ -69,6 +75,8 @@ beforeEach(() => {
   signedInAs(fakeSession());
   acceptedTerms = [{ terms_version: TERMS_VERSION }];
   storySeenAt = '2026-11-01T00:00:00Z';
+  tourDoneAt = '2026-11-01T00:00:00Z';
+  username = 'ana';
 });
 
 describe('routes', () => {
@@ -135,6 +143,41 @@ describe('access', () => {
     const router = renderAt(paths.journey);
     expect(await findTitle('Journey')).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.journey);
+  });
+
+  it('sends a user who saw the story to the tour', async () => {
+    tourDoneAt = null;
+    username = null;
+    const router = renderAt(paths.journey);
+    expect(await findTitle('Your journey')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.tour);
+  });
+
+  it('keeps the tour before the profile step', async () => {
+    tourDoneAt = null;
+    username = null;
+    const router = renderAt(paths.profileSetup);
+    expect(await findTitle('Your journey')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.tour);
+  });
+
+  it('sends a user who finished the tour to the profile step', async () => {
+    username = null;
+    const router = renderAt(paths.journey);
+    expect(await findTitle('Set up your profile')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.profileSetup);
+  });
+
+  it('does not show the profile step again once a username is set', async () => {
+    const router = renderAt(paths.profileSetup);
+    expect(await findTitle('Home')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.home);
+  });
+
+  it('lets a user who finished onboarding go through the tour again', async () => {
+    const router = renderAt(paths.tour);
+    expect(await findTitle('Your journey')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(paths.tour);
   });
 
   it('signs out from settings and returns to sign-in', async () => {

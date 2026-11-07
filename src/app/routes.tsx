@@ -5,8 +5,10 @@ import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import {
   PublicOnly,
   RequireAuth,
+  RequireProfilePending,
   RequireStoryAccess,
   RequireTermsPending,
+  RequireTourAccess,
 } from '@/features/auth/guards';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { SignInPage } from '@/features/auth/SignInPage';
@@ -16,7 +18,9 @@ import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
+import { ProfileSetupPage } from '@/features/onboarding/ProfileSetupPage';
 import { StoryPage } from '@/features/onboarding/StoryPage';
+import { TourPage } from '@/features/onboarding/TourPage';
 import { LogPracticePage } from '@/features/practice/LogPracticePage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
@@ -69,6 +73,24 @@ export const routes: RouteObject[] = [
           {
             element: <AuthLayout wide />,
             children: [{ path: paths.story, element: <StoryPage /> }],
+          },
+        ],
+      },
+      {
+        element: <RequireTourAccess />,
+        children: [
+          {
+            element: <AuthLayout />,
+            children: [{ path: paths.tour, element: <TourPage /> }],
+          },
+        ],
+      },
+      {
+        element: <RequireProfilePending />,
+        children: [
+          {
+            element: <AuthLayout />,
+            children: [{ path: paths.profileSetup, element: <ProfileSetupPage /> }],
           },
         ],
       },
