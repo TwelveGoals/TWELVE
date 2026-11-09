@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, setLanguage } from '@/shared/lib/i18n';
+import { LiquidIndicator } from './LiquidIndicator';
 import styles from './LanguageSwitch.module.css';
 
 export function LanguageSwitch() {
@@ -7,6 +8,10 @@ export function LanguageSwitch() {
 
   return (
     <div className={styles.group} role="group" aria-label={t('language.label')}>
+      <LiquidIndicator
+        index={LANGUAGES.indexOf(i18n.language as (typeof LANGUAGES)[number])}
+        count={LANGUAGES.length}
+      />
       {LANGUAGES.map((lang) => (
         <button
           key={lang}

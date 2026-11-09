@@ -134,13 +134,18 @@
 
   /* States */
   --hover-filter: brightness(1.06);
-  --pressed-shift: translateY(1px);
+  /* Pressed: glass squeezes a little and springs back on release (liquid feel, 9.11). */
+  --pressed-shift: scale(0.96);
 
   /* Motion */
   --dur-toggle: 150ms;
   --dur-pop: 500ms;
   --dur-story-step: 1200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1); /* overshoots a little, then settles */
+  --dur-press: 320ms;
+  --dur-liquid-lead: 280ms; /* the leading edge of a moving selection */
+  --dur-liquid-trail: 460ms; /* the trailing edge: the gap between them is the stretch */
 
   /* Layout */
   --sidebar-tablet: 76px;

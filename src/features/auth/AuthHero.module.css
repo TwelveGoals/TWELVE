@@ -37,6 +37,8 @@
   border: 1px solid var(--glass-line);
   backdrop-filter: var(--glass-filter);
   -webkit-backdrop-filter: var(--glass-filter);
+  position: relative;
+  overflow: hidden;
 }
 
 .tab {
@@ -48,10 +50,10 @@
   color: var(--muted);
   font-weight: var(--fw-medium);
   text-decoration: none;
+  position: relative;
+  z-index: 1;
 }
 
 .tab[aria-current='page'] {
-  background: var(--glass-strong);
   color: var(--text);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
 }

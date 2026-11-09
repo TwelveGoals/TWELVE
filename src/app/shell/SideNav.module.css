@@ -33,6 +33,11 @@
     flex-direction: column;
     gap: var(--sp-1);
     width: 100%;
+    position: relative;
+    --liquid-pad: 0px;
+    --liquid-gap: var(--sp-1);
+    --liquid-size: var(--target-primary);
+    --liquid-radius: var(--r-ctl);
   }
 
   .item {
@@ -46,6 +51,9 @@
     color: var(--muted);
     font-weight: var(--fw-medium);
     text-decoration: none;
+    position: relative;
+    z-index: 1;
+    height: var(--target-primary);
   }
 
   .item:hover {
@@ -54,7 +62,7 @@
   }
 
   .item[aria-current='page'] {
-    background: var(--glass-strong);
+    background: transparent;
     color: var(--brand-ink);
   }
 
@@ -99,6 +107,11 @@
     gap: var(--sp-2);
     width: 100%;
     margin-block-start: auto;
+  }
+
+  /* Settings sits outside the main group, so it has no moving indicator of its own. */
+  .footer .item[aria-current='page'] {
+    background: var(--glass-strong);
   }
 }
 
