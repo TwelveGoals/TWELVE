@@ -218,6 +218,7 @@ One-week sprints, Sunday to Saturday. Availability: each partner one to three ho
 | Tour and profile setup (6.11, #36) | Tour of five steps: the journey, a measurable goal locked on the 1st, logging and weekly check-in, the result decided from the logs, follow and cheer. No skip, back from the second step, a link to watch the story again on the first. Then a separate profile screen: username with a live check, and privacy with "Private" preselected. Wording: Private, "your name is shown, but your milestones are visible only to followers you approve"; Public, "anyone signed in can follow you and see your milestones"; changeable in settings. The profile step is shown once; later changes belong in settings |
 | Deferred items from sprint 1 (7.11, Odelya) | Google OAuth consent screen to production (#21) stays before the beta on 26.11, together with the domain, auth emails, terms draft and Supabase plan (#46), all in sprint 5. Splitting the JavaScript bundle (#47) waits for the performance sprints (8 to 9); the 500 kB build warning is not raised. Account housekeeping in sprint 3 by both partners (#48): a Bitwarden organization, GitHub two-factor authentication required in the org, and the leftover Cloudflare Worker. From sprint 3 the driver days swap: Miri drives Sunday, Tuesday, Thursday; Odelya Monday, Wednesday, Friday (`CLAUDE.md`) |
 | Journeys and stations (8.11, #49) | A journey's 12 stations are created with it; an empty month is a station without a goal. The database sets the start (1st of next month in the user's time zone, by `app_now()`), one journey at a time. The goal is in the station row, conditions as sorted codes plus an audience size. Goal key: readable text from skill, metric, number (30 = 30.0), unit, conditions and audience size, built by the database. Before the 1st a confirmed goal can change, and a change cancels the confirmation; the confirmation time comes from `app_now()`. From the 1st of the month in the user's time zone the goal and its confirmation are locked for everyone, the database owner included; the practice plan stays editable. A goal not confirmed by then stays as a draft and the month counts as empty |
+| Visual identity, design system 2.0 (9.11, #42) | Option 6 of the proposals with glassmorphism: purple brand and gradient, teal for success, orange for a gap, gold for moments; cards, bars and inputs in glass over three color blobs, with a solid fallback (reduced transparency, no blur support); Plus Jakarta Sans for English and Rubik for Hebrew, weights up to 800; numbers in the text font; radius 18 to 26; line icons for navigation and filled "moment" icons; the 12-station ring as the recurring motif; no points, streaks or emoji. The responsive mockups were updated to it and to the current scope (no partners, cohort totals only, 5-step tour, profile setup, 9 categories); the mobile sign-up mockups are replaced. Open: Hebrew font, dropping DM Mono, contrast on glass, blur performance on weak phones (to verify) |
 | Bilingual content in the database | A column per language (section 12) |
 | Database schema | Migrations in the repo via the Supabase CLI. Applied manually now, automatically (GitHub Action) before launch |
 | Secrets | `.env.example` in the repo, `.env.local` local and ignored. Secrets in GitHub and Cloudflare |
@@ -279,12 +280,12 @@ The full proposal, with the options considered: the schema document (link in sec
 | Document | Link |
 | --- | --- |
 | Twelve spec (document) | https://claude.ai/code/artifact/27e37036-5af2-406c-bcc7-49ef052a88a6 |
-| Responsive mockups, 27 screens | https://claude.ai/artifact/LzYXKhx2PwC3ga3mbbRyST |
-| Design system | https://claude.ai/artifact/56yX8kgqGNYteCkh4pBohB |
+| Responsive mockups, 26 screens (design 2.0 and current scope, 9.11) | https://claude.ai/artifact/LzYXKhx2PwC3ga3mbbRyST |
+| Design system 2.0 (9.11) | https://claude.ai/artifact/56yX8kgqGNYteCkh4pBohB |
 | User flows, 17 flows | https://claude.ai/artifact/1h3JPnopFBu3fvzcZCgLro |
 | Technical infrastructure | https://claude.ai/artifact/2Z3r8wX1VYuAsMXdF7xHjz |
 | First mobile mockups | https://claude.ai/artifact/HDseht3WUDa8Ej6PwQAzsw |
-| Mobile sign-up and journey setup mockups | https://claude.ai/artifact/U9CZCbAV3hEVn8D8PSpt2K |
+| Mobile sign-up and journey setup mockups (replaced on 9.11 by the responsive mockups, kept for history) | https://claude.ai/artifact/U9CZCbAV3hEVn8D8PSpt2K |
 | Architecture guide (why we chose each decision) | https://claude.ai/artifact/WY4zHrPcVKX2gmEEuqvBKc |
 | Schema document (proposal and options, before the decisions) | https://claude.ai/artifact/EX1cPB6j9YcViYZYE8M4yC |
 
