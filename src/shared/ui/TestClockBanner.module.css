@@ -9,5 +9,6 @@
 }
 
 .time {
-  font-family: var(--font-mono);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
 }

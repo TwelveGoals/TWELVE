@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  height: 62px;
+  height: 68px;
   border-radius: var(--r-tab);
   background: var(--glass);
   backdrop-filter: var(--glass-bar-filter);
@@ -20,27 +20,25 @@
   place-items: center;
   width: var(--target-primary);
   height: var(--target-primary);
-  border-radius: 15px;
+  border-radius: var(--r-icon);
   color: var(--muted);
 }
 
 .tab[aria-current='page'] {
-  background: var(--brand-soft);
+  background: var(--glass-strong);
   color: var(--brand-ink);
 }
 
 .logButton {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  margin-block-start: -20px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: var(--brand);
+  background: var(--grad-brand);
   color: var(--on-brand);
-  box-shadow:
-    0 0 0 5px var(--bg),
-    0 8px 18px color-mix(in srgb, var(--brand) 38%, transparent);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .logButton:hover {

@@ -29,7 +29,7 @@
     overflow: visible;
     clip-path: none;
     font-size: var(--fs-title);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-heavy);
     line-height: var(--lh-heading);
     letter-spacing: var(--ls-heading);
   }
