@@ -14,8 +14,10 @@
     height: 100dvh;
     padding-block: var(--sp-8);
     padding-inline: var(--sp-4);
-    background: var(--surface);
-    border-inline-end: 1px solid var(--line);
+    background: var(--glass);
+    border-inline-end: 1px solid var(--glass-line);
+    backdrop-filter: var(--glass-bar-filter);
+    -webkit-backdrop-filter: var(--glass-bar-filter);
   }
 
   .logoLink {
@@ -31,6 +33,11 @@
     flex-direction: column;
     gap: var(--sp-1);
     width: 100%;
+    position: relative;
+    --liquid-pad: 0px;
+    --liquid-gap: var(--sp-1);
+    --liquid-size: var(--target-primary);
+    --liquid-radius: var(--r-ctl);
   }
 
   .item {
@@ -44,15 +51,18 @@
     color: var(--muted);
     font-weight: var(--fw-medium);
     text-decoration: none;
+    position: relative;
+    z-index: 1;
+    height: var(--target-primary);
   }
 
   .item:hover {
     color: var(--text);
-    background: var(--surface2);
+    background: var(--glass);
   }
 
   .item[aria-current='page'] {
-    background: var(--brand-soft);
+    background: transparent;
     color: var(--brand-ink);
   }
 
@@ -75,10 +85,12 @@
     height: 46px;
     margin-block-start: var(--sp-5);
     border-radius: 50%;
-    background: var(--brand);
+    background: var(--grad-brand);
     color: var(--on-brand);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-bold);
     text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--glow-brand), var(--btn-highlight);
   }
 
   .logButton:hover {
@@ -95,6 +107,11 @@
     gap: var(--sp-2);
     width: 100%;
     margin-block-start: auto;
+  }
+
+  /* Settings sits outside the main group, so it has no moving indicator of its own. */
+  .footer .item[aria-current='page'] {
+    background: var(--glass-strong);
   }
 }
 
@@ -125,7 +142,7 @@
 
   .logButton {
     width: 100%;
-    border-radius: var(--r-ctl);
+    border-radius: var(--r-btn);
     padding-block: 11px;
     padding-inline: var(--sp-6);
   }

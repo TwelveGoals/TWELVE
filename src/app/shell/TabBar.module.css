@@ -3,16 +3,21 @@
   inset-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
   inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  height: 62px;
+  display: grid;
+  height: 68px;
   border-radius: var(--r-tab);
   background: var(--glass);
   backdrop-filter: var(--glass-bar-filter);
   -webkit-backdrop-filter: var(--glass-bar-filter);
   border: 1px solid var(--glass-line);
   box-shadow: var(--shadow);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  --liquid-pad: 0px;
+  --liquid-gap: 0px;
+  --liquid-inner: calc((100% / 5 - var(--target-primary)) / 2);
+  --liquid-pad-block: calc(50% - var(--target-primary) / 2);
+  --liquid-radius: var(--r-icon);
 }
 
 .tab {
@@ -20,27 +25,28 @@
   place-items: center;
   width: var(--target-primary);
   height: var(--target-primary);
-  border-radius: 15px;
+  border-radius: var(--r-icon);
   color: var(--muted);
+  position: relative;
+  z-index: 1;
 }
 
 .tab[aria-current='page'] {
-  background: var(--brand-soft);
   color: var(--brand-ink);
 }
 
 .logButton {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  margin-block-start: -20px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: var(--brand);
+  background: var(--grad-brand);
   color: var(--on-brand);
-  box-shadow:
-    0 0 0 5px var(--bg),
-    0 8px 18px color-mix(in srgb, var(--brand) 38%, transparent);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 1;
 }
 
 .logButton:hover {

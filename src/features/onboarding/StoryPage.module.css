@@ -22,7 +22,7 @@
 
 .title {
   font-size: var(--fs-heading);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-heavy);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
@@ -40,8 +40,11 @@
   gap: var(--sp-5);
   padding: var(--card-padding);
   border-radius: var(--r-card);
-  background: var(--surface);
+  background: var(--glass);
   box-shadow: var(--shadow);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
 }
 
 .cardTop,
@@ -66,8 +69,8 @@
 }
 
 .number {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-heavy);
 }
 
 /* Four stations per row, joined by a line that fills as the months light up (mockup 2). */
@@ -102,7 +105,7 @@
 }
 
 .station:has(.achieved, .missed)::before {
-  background: var(--brand);
+  background: var(--grad-brand);
 }
 
 .dot {
@@ -114,9 +117,9 @@
   height: var(--target-primary);
   border: 0;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--glass);
   color: var(--muted);
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
   font-size: var(--fs-label);
   cursor: pointer;
 }
@@ -139,10 +142,11 @@
 .achieved,
 .missed {
   animation: pop var(--dur-pop) var(--ease-out);
+  box-shadow: inset 0 0 0 1.5px var(--warn);
 }
 
 .achieved {
-  background: var(--brand);
+  background: var(--grad-brand);
   color: var(--on-brand);
   box-shadow: none;
 }
@@ -211,7 +215,7 @@
 
 .endingTitle {
   font-size: var(--fs-subheading);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-heavy);
   line-height: var(--lh-subheading);
 }
 
@@ -225,13 +229,13 @@
 .primary {
   justify-self: center;
   min-width: 12rem;
-  min-height: var(--target-primary);
+  min-height: var(--btn-primary-height);
   padding-inline: var(--sp-9);
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--r-pill);
-  background: var(--brand);
+  background: var(--grad-brand);
   color: var(--on-brand);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   cursor: pointer;
   animation:
     pop-in 600ms var(--ease-out) 300ms backwards,

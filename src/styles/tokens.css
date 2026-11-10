@@ -1,61 +1,84 @@
 /*
- * Design tokens, from the Twelve design system v1.2 (palette A).
- * Components use role names only (var(--brand), var(--surface)...), never raw values.
+ * Design tokens, from the Twelve design system 2.0 (9.11.2026): option 6 with glassmorphism.
+ * Components use role names only (var(--brand), var(--glass)...), never raw values.
  * Theme: no attribute = follow the OS; data-theme="light" | "dark" on <html> = user choice.
  */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg: #eaf0fa;
+  /* Surfaces. --surface is the solid surface: icon backgrounds, and the fallback for glass. */
+  --bg: #f1ecff;
   --surface: #ffffff;
-  --surface2: #f2f5fb;
-  --line: #e0e6f1;
+  --surface2: #f6f3ff;
+  --line: #e4dff5;
+
+  /* Background blobs: three static color fields behind every screen */
+  --blob-1: rgba(123, 92, 245, 0.55);
+  --blob-2: rgba(45, 212, 191, 0.45);
+  --blob-3: rgba(255, 154, 98, 0.45);
+
+  /* Glass: cards, bars, inputs, secondary buttons. The tints change per theme;
+     --glass and --glass-strong turn solid for reduced transparency (below). */
+  --glass-tint: rgba(255, 255, 255, 0.45);
+  --glass-strong-tint: rgba(255, 255, 255, 0.6);
+  --glass-line: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass: var(--glass-tint);
+  --glass-strong: var(--glass-strong-tint);
+  --glass-filter: blur(20px) saturate(170%);
+  --glass-bar-filter: blur(24px) saturate(170%);
+  --glass-sheet-filter: blur(24px) saturate(170%);
 
   /* Text */
-  --text: #0b1220;
-  --muted: #586379;
-  --faint: #a3aec2; /* decorative only, never for readable text */
+  --text: #15132b;
+  --muted: #3e3a5c;
+  --faint: #a49fc4; /* decorative only, never for readable text */
 
   /* Brand */
-  --brand: #1b76ff;
-  --brand-ink: #1255bf;
-  --brand-soft: #e1edff;
+  --brand: #5b3fd9;
+  --brand-ink: #4528b8;
+  --brand-soft: #ede7ff;
   --on-brand: #ffffff;
+  --grad-brand: linear-gradient(90deg, #4f2fd6, #7b5cf5 70%, #a98bfa);
+  --grad-goal: linear-gradient(120deg, #4f2fd6, #7b5cf5 60%, #14b8a6);
 
-  /* Accent: today, success, progress */
-  --accent: #0dcdb7;
-  --accent-soft: #d3f5f0;
-  --accent-ink: #096e62;
+  /* Success: reached, today, saved */
+  --accent: #2dd4bf;
+  --accent-soft: #d5f7f1;
+  --accent-ink: #0b5550;
   --on-accent: #04201b;
 
-  /* Warning: delay, not reached, blocked (never red) */
-  --warn-soft: #ffebdc;
-  --warn-ink: #b4420b;
+  /* Gap: behind, not reached, blocked (orange, never red) */
+  --warn: #ff7a2f;
+  --warn-soft: #ffe9dd;
+  --warn-glass: rgba(255, 237, 224, 0.55);
+  --warn-ink: #9a3a08;
 
-  /* Glass: bottom bar and notifications sheet only */
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass-line: rgba(255, 255, 255, 0.7);
-  --glass-bar-filter: blur(16px) saturate(1.5);
-  --glass-sheet-filter: blur(20px) saturate(1.6);
+  /* Moments: sparkle, trophy. Decorative only */
+  --gold: #ffc53d;
 
-  --shadow: 0 1px 2px rgba(20, 40, 90, 0.06), 0 10px 26px rgba(40, 80, 160, 0.1);
+  --shadow: 0 10px 32px rgba(76, 52, 180, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glow-brand: 0 12px 28px color-mix(in srgb, var(--brand) 35%, transparent);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
-  /* Typography */
-  --font-sans: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* Typography: Plus Jakarta Sans for English, Rubik for Hebrew (set by the page language below) */
+  --font-sans:
+    'Plus Jakarta Sans', 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
 
   --fs-display: 34px;
-  --fs-title: 22px;
-  --fs-heading: 21px;
+  --fs-title: 26px;
+  --fs-heading: 22px;
   --fs-subheading: 15px;
-  --fs-body: 13px;
-  --fs-body-strong: 13.5px;
+  --fs-body: 14px;
+  --fs-body-strong: 15px;
+  --fs-goal: 17px;
   --fs-label: 12px;
   --fs-caption: 12px; /* 12px is the minimum for any text */
   --fs-number: 30px;
@@ -68,7 +91,7 @@
   --lh-caption: 1.5;
 
   --ls-display: -0.02em;
-  --ls-heading: -0.015em;
+  --ls-heading: -0.02em;
   --ls-subheading: -0.01em;
 
   /* Spacing (4px base) */
@@ -84,23 +107,26 @@
   --sp-10: 32px;
   --sp-11: 40px;
 
-  --gutter: var(--sp-7); /* 16 on mobile, 32 from tablet (set in global.css) */
-  --card-gap: var(--sp-4); /* 10 on mobile, 14 from tablet */
-  --card-padding: var(--sp-6);
+  --gutter: var(--sp-8); /* 20 on mobile, 32 from tablet (set in global.css) */
+  --card-gap: var(--sp-5); /* 12 on mobile, 16 from tablet */
+  --card-padding: var(--sp-7);
 
   /* Radii */
   --r-xs: 10px; /* calendar day */
-  --r-icon: 13px; /* icon button */
-  --r-ctl: 14px; /* button, input */
-  --r-md: 16px; /* option row, goal preview */
-  --r-card: 20px;
-  --r-tab: 25px; /* bottom bar */
+  --r-icon: 14px; /* icon button, icon in a square */
+  --r-ctl: 16px; /* input, segmented control */
+  --r-btn: 18px; /* button, option row */
+  --r-md: 18px; /* option row, goal preview */
+  --r-tile: 22px; /* small card, regular card */
+  --r-card: 26px; /* main card */
+  --r-tab: 26px; /* bottom bar */
   --r-sheet: 28px; /* notifications sheet */
   --r-pill: 99px;
 
   /* Touch targets */
   --target-primary: 44px;
   --target-secondary: 36px;
+  --btn-primary-height: 54px;
 
   /* Focus */
   --focus-ring: 2px solid var(--brand);
@@ -108,13 +134,18 @@
 
   /* States */
   --hover-filter: brightness(1.06);
-  --pressed-shift: translateY(1px);
+  /* Pressed: glass squeezes a little and springs back on release (liquid feel, 9.11). */
+  --pressed-shift: scale(0.96);
 
   /* Motion */
   --dur-toggle: 150ms;
   --dur-pop: 500ms;
   --dur-story-step: 1200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1); /* overshoots a little, then settles */
+  --dur-press: 320ms;
+  --dur-liquid-lead: 280ms; /* the leading edge of a moving selection */
+  --dur-liquid-trail: 460ms; /* the trailing edge: the gap between them is the stretch */
 
   /* Layout */
   --sidebar-tablet: 76px;
@@ -124,52 +155,81 @@
   --content-desktop: 760px;
 }
 
+/* Hebrew: Plus Jakarta Sans has no Hebrew, so the whole page switches to Rubik. */
+:root:lang(he) {
+  --font-sans: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #030712;
-    --surface: #0e1524;
-    --surface2: #131c2f;
-    --line: #1e283b;
-    --text: #f3f4f6;
-    --muted: #9aa4b6;
-    --faint: #566279;
-    --brand: #2f82ff;
-    --brand-ink: #7db1ff;
-    --brand-soft: #10244a;
-    --on-brand: #ffffff;
-    --accent: #0dcdb7;
-    --accent-soft: #0b3a38;
-    --accent-ink: #4fe3d0;
-    --on-accent: #04201b;
-    --warn-soft: #3a2212;
-    --warn-ink: #fdba74;
-    --glass: rgba(17, 24, 39, 0.55);
-    --glass-line: rgba(255, 255, 255, 0.09);
-    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px rgba(0, 0, 0, 0.5);
+    --bg: #0d0a1f;
+    --surface: #1e1840;
+    --surface2: #241d4d;
+    --line: #2e2758;
+    --blob-1: rgba(109, 74, 255, 0.65);
+    --blob-2: rgba(20, 184, 166, 0.45);
+    --blob-3: rgba(217, 70, 239, 0.4);
+    --glass-tint: rgba(255, 255, 255, 0.08);
+    --glass-strong-tint: rgba(255, 255, 255, 0.12);
+    --glass-line: rgba(255, 255, 255, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+    --text: #f4f2ff;
+    --muted: #c3bde6;
+    --faint: #5e5888;
+    --brand-ink: #c9b8ff;
+    --brand-soft: #2e2566;
+    --accent: #14b8a6;
+    --accent-soft: #0f3b37;
+    --accent-ink: #8ff0e2;
+    --warn-soft: #3a2214;
+    --warn-glass: rgba(255, 122, 47, 0.16);
+    --warn-ink: #ffc09a;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #030712;
-  --surface: #0e1524;
-  --surface2: #131c2f;
-  --line: #1e283b;
-  --text: #f3f4f6;
-  --muted: #9aa4b6;
-  --faint: #566279;
-  --brand: #2f82ff;
-  --brand-ink: #7db1ff;
-  --brand-soft: #10244a;
-  --on-brand: #ffffff;
-  --accent: #0dcdb7;
-  --accent-soft: #0b3a38;
-  --accent-ink: #4fe3d0;
-  --on-accent: #04201b;
-  --warn-soft: #3a2212;
-  --warn-ink: #fdba74;
-  --glass: rgba(17, 24, 39, 0.55);
-  --glass-line: rgba(255, 255, 255, 0.09);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px rgba(0, 0, 0, 0.5);
+  --bg: #0d0a1f;
+  --surface: #1e1840;
+  --surface2: #241d4d;
+  --line: #2e2758;
+  --blob-1: rgba(109, 74, 255, 0.65);
+  --blob-2: rgba(20, 184, 166, 0.45);
+  --blob-3: rgba(217, 70, 239, 0.4);
+  --glass-tint: rgba(255, 255, 255, 0.08);
+  --glass-strong-tint: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --text: #f4f2ff;
+  --muted: #c3bde6;
+  --faint: #5e5888;
+  --brand-ink: #c9b8ff;
+  --brand-soft: #2e2566;
+  --accent: #14b8a6;
+  --accent-soft: #0f3b37;
+  --accent-ink: #8ff0e2;
+  --warn-soft: #3a2214;
+  --warn-glass: rgba(255, 122, 47, 0.16);
+  --warn-ink: #ffc09a;
+  --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Solid surfaces for people who ask for less transparency, and for browsers without blur. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+    --glass-filter: none;
+    --glass-bar-filter: none;
+    --glass-sheet-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+  }
 }

@@ -4,8 +4,11 @@
   justify-items: start;
   padding: var(--card-padding);
   border-radius: var(--r-card);
-  background: var(--surface);
+  background: var(--glass);
   box-shadow: var(--shadow);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
 }
 
 .text {

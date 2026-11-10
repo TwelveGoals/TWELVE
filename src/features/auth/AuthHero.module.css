@@ -33,8 +33,12 @@
   padding: var(--sp-1);
   margin-block-end: var(--sp-7);
   border-radius: var(--r-ctl);
-  background: var(--surface2);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  position: relative;
+  overflow: hidden;
 }
 
 .tab {
@@ -42,14 +46,14 @@
   display: grid;
   place-items: center;
   min-height: var(--target-secondary);
-  border-radius: 11px;
+  border-radius: 12px;
   color: var(--muted);
   font-weight: var(--fw-medium);
   text-decoration: none;
+  position: relative;
+  z-index: 1;
 }
 
 .tab[aria-current='page'] {
-  background: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow);
 }
