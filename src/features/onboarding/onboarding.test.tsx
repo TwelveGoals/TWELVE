@@ -170,7 +170,7 @@ describe('profile setup', () => {
     expect(updateProfile).not.toHaveBeenCalled();
   });
 
-  it('saves the username and privacy, then opens home', async () => {
+  it('saves the username and privacy, then opens journey setup', async () => {
     const router = renderAt(paths.profileSetup);
     await title('Set up your profile');
     fireEvent.change(usernameField(), { target: { value: 'ana.levi' } });
@@ -183,8 +183,7 @@ describe('profile setup', () => {
         'user-1',
       ),
     );
-    expect(await title('Home')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe(paths.home);
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.journeySetup));
   });
 
   it.each([['23505'], ['23514']])(

@@ -88,7 +88,9 @@ export function RequireProfilePending() {
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   if (access === 'needs-story') return <Navigate to={paths.story} replace />;
   if (access === 'needs-tour') return <Navigate to={paths.tour} replace />;
-  if (access === 'ready') return <Navigate to={paths.home} replace />;
+  // Done: on to journey setup, the next step after the profile (decision of 10.11). Setup itself
+  // sends a user whose journey has begun to the journey page.
+  if (access === 'ready') return <Navigate to={paths.journeySetup} replace />;
   return <Outlet />;
 }
 

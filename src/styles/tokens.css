@@ -43,17 +43,28 @@
   --grad-brand: linear-gradient(90deg, #4f2fd6, #7b5cf5 70%, #a98bfa);
   --grad-goal: linear-gradient(120deg, #4f2fd6, #7b5cf5 60%, #14b8a6);
 
-  /* Success: reached, today, saved */
-  --accent: #2dd4bf;
-  --accent-soft: #d5f7f1;
-  --accent-ink: #0b5550;
-  --on-accent: #04201b;
+  /* Success: reached, today, saved. Sea blue (Miri and Odelya, 10.11) */
+  --accent: #22d3ee;
+  --accent-soft: #d8f7fc;
+  --accent-ink: #0b5566;
+  --on-accent: #03262e;
 
-  /* Gap: behind, not reached, blocked (orange, never red) */
-  --warn: #ff7a2f;
-  --warn-soft: #ffe9dd;
-  --warn-glass: rgba(255, 237, 224, 0.55);
-  --warn-ink: #9a3a08;
+  /* Gap: behind, not reached, blocked. Amber gold, never red (Miri and Odelya, 10.11) */
+  --warn: #f5a524;
+  --warn-soft: #fff1d6;
+  --warn-glass: rgba(255, 241, 214, 0.6);
+  --warn-ink: #7a4a00;
+
+  /* Skill categories (#51): one gradient per category for its tile. Decorative, the same in both themes */
+  --grad-cat-strength: linear-gradient(135deg, #7b5cf5, #4f2fd6);
+  --grad-cat-outdoor_sports: linear-gradient(135deg, #22d3ee, #0e7c8a);
+  --grad-cat-languages: linear-gradient(135deg, #a98bfa, #6d4aff);
+  --grad-cat-music: linear-gradient(135deg, #d946ef, #7b5cf5);
+  --grad-cat-art_crafts: linear-gradient(135deg, #f472b6, #a855f7);
+  --grad-cat-cooking: linear-gradient(135deg, #f5a524, #e0559a);
+  --grad-cat-brain: linear-gradient(135deg, #6366f1, #22d3ee);
+  --grad-cat-coding: linear-gradient(135deg, #4f2fd6, #06b6d4);
+  --grad-cat-habits: linear-gradient(135deg, #22d3ee, #7b5cf5);
 
   /* Moments: sparkle, trophy. Decorative only */
   --gold: #ffc53d;
@@ -179,12 +190,12 @@
     --faint: #5e5888;
     --brand-ink: #c9b8ff;
     --brand-soft: #2e2566;
-    --accent: #14b8a6;
-    --accent-soft: #0f3b37;
-    --accent-ink: #8ff0e2;
-    --warn-soft: #3a2214;
-    --warn-glass: rgba(255, 122, 47, 0.16);
-    --warn-ink: #ffc09a;
+    --accent: #06b6d4;
+    --accent-soft: #0c3640;
+    --accent-ink: #a5f0fb;
+    --warn-soft: #3a2b0c;
+    --warn-glass: rgba(245, 165, 36, 0.16);
+    --warn-ink: #ffd68a;
     --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 }
@@ -207,12 +218,12 @@
   --faint: #5e5888;
   --brand-ink: #c9b8ff;
   --brand-soft: #2e2566;
-  --accent: #14b8a6;
-  --accent-soft: #0f3b37;
-  --accent-ink: #8ff0e2;
-  --warn-soft: #3a2214;
-  --warn-glass: rgba(255, 122, 47, 0.16);
-  --warn-ink: #ffc09a;
+  --accent: #06b6d4;
+  --accent-soft: #0c3640;
+  --accent-ink: #a5f0fb;
+  --warn-soft: #3a2b0c;
+  --warn-glass: rgba(245, 165, 36, 0.16);
+  --warn-ink: #ffd68a;
   --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 

@@ -1,0 +1,399 @@
+/* Journey setup steps (mockups 4 and 5), in design system 2.0. Step 1 is layout a (10.11):
+   category tiles, the chosen category's skills as chips, and a card with the suggested goal.
+   Phone and tablet: one column. Computer: tiles and card side by side. */
+.page {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.later {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  color: var(--brand-ink);
+  font-weight: var(--fw-semibold);
+}
+
+.step {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dot,
+.dotOn {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+
+.dotOn {
+  width: 22px;
+  background: var(--grad-brand);
+}
+
+.header {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.title {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.start svg {
+  width: 16px;
+  height: 16px;
+}
+
+.columns {
+  display: grid;
+  gap: var(--card-gap);
+  align-items: start;
+}
+
+/* Category tiles: three across, an icon on its gradient, the name and how many skills. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-2);
+  min-height: var(--target-primary);
+  padding: var(--sp-5) var(--sp-2);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  transition: transform var(--dur-press) var(--ease-spring);
+}
+
+.tile[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px var(--brand),
+    0 10px 24px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-icon);
+  color: var(--on-brand);
+}
+
+.tileName {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-label);
+}
+
+.tileCount {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+/* The chosen skill's category keeps a dot, so it can be found again. */
+.tileChosen .tileName::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: var(--sp-2);
+  border-radius: 50%;
+  background: var(--brand);
+  vertical-align: middle;
+}
+
+.side {
+  display: grid;
+  gap: var(--card-gap);
+  min-width: 0;
+}
+
+.skillSet {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  animation: rise var(--dur-pop) var(--ease-out);
+}
+
+.label {
+  padding: 0;
+  margin-block-end: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+/* A skill: a chip that is a radio button. The input stays focusable for the keyboard. */
+.skillChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: var(--fs-body);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-spring);
+}
+
+.skillChip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.skillChip:has(input:checked) {
+  border-color: transparent;
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--glow-brand);
+}
+
+.skillChip:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.ownChip {
+  border-style: dashed;
+  background: transparent;
+  color: var(--brand-ink);
+  font-weight: var(--fw-semibold);
+}
+
+/* The chosen skill: its suggested goal, which the pencil turns into the user's own wording. */
+.detail {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  animation: rise var(--dur-pop) var(--ease-out);
+}
+
+.detailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.detailName {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+}
+
+.tag {
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.goalLine {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+
+.goalLine > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.goalText {
+  align-self: center;
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-icon);
+  background: var(--glass);
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+
+.optionGoal {
+  color: var(--brand-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* "Your own challenge": the category choice. */
+.chip {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--text);
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+
+.chip[aria-checked='true'] {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+  font-weight: var(--fw-semibold);
+}
+
+.tile:hover,
+.skillChip:hover,
+.chip:hover,
+.iconButton:hover,
+.primary:hover {
+  filter: var(--hover-filter);
+}
+
+.tile:active,
+.skillChip:active,
+.chip:active,
+.iconButton:active,
+.primary:active {
+  transform: var(--pressed-shift);
+}
+
+.error {
+  color: var(--warn-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.alert {
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--warn-glass);
+  color: var(--warn-ink);
+}
+
+/* No disabled state (design rules): the button stays active and explains what is missing. */
+.primary {
+  min-height: var(--btn-primary-height);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@container app (min-width: 640px) {
+  .tile {
+    padding-block: var(--sp-7);
+  }
+
+  .tileIcon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Computer: the tiles on one side, the skills and the card on the other, kept in view. */
+@container app (min-width: 1024px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-9);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--sp-8);
+  }
+}

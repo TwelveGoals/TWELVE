@@ -16,7 +16,9 @@
 
 .top {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--sp-4);
   margin-block-end: var(--sp-5);
 }
 

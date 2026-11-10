@@ -1,0 +1,35 @@
+/* A glass segmented control, like the language switch, with three options. */
+.group {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.option {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.option[aria-pressed='true'] {
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.option:hover {
+  filter: var(--hover-filter);
+}

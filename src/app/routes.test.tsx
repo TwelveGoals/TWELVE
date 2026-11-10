@@ -1,5 +1,5 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { TERMS_VERSION } from '@/features/auth/terms';
 import { supabase } from '@/shared/lib/supabase';
@@ -168,10 +168,10 @@ describe('access', () => {
     expect(router.state.location.pathname).toBe(paths.profileSetup);
   });
 
-  it('does not show the profile step again once a username is set', async () => {
+  it('does not show the profile step again once a username is set, and moves on to journey setup', async () => {
     const router = renderAt(paths.profileSetup);
-    expect(await findTitle('Home')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe(paths.home);
+    await waitFor(() => expect(router.state.location.pathname).not.toBe(paths.profileSetup));
+    expect(router.state.location.pathname).toBe(paths.journeySetup);
   });
 
   it('lets a user who finished onboarding go through the tour again', async () => {

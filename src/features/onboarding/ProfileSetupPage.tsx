@@ -99,7 +99,8 @@ export function ProfileSetupPage() {
       onboardingKey(session.user.id),
       (status) => status && { ...status, profileDone: true },
     );
-    void navigate(paths.home);
+    // Straight on to journey setup, which can also be left for later (decision of 10.11).
+    void navigate(paths.journeySetup);
   });
 
   const formError = errors.username?.message as ProfileMessage | undefined;
