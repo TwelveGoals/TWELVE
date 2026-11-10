@@ -29,6 +29,27 @@ export type Database = {
         }
         Relationships: []
       }
+      journeys: {
+        Row: {
+          created_at: string
+          id: string
+          starts_on: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          starts_on: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          starts_on?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           closed_at: string | null
@@ -173,6 +194,94 @@ export type Database = {
           },
         ]
       }
+      stations: {
+        Row: {
+          audience_size: number | null
+          challenge: string | null
+          conditions: string[]
+          confirmed_at: string | null
+          created_at: string
+          goal_key: string | null
+          id: string
+          journey_id: string
+          metric_type: string | null
+          minutes_per_session: number | null
+          month_index: number
+          result: string | null
+          sessions_per_week: number | null
+          skill_id: string | null
+          starts_on: string
+          target: number | null
+          unit_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audience_size?: number | null
+          challenge?: string | null
+          conditions?: string[]
+          confirmed_at?: string | null
+          created_at?: string
+          goal_key?: string | null
+          id?: string
+          journey_id: string
+          metric_type?: string | null
+          minutes_per_session?: number | null
+          month_index: number
+          result?: string | null
+          sessions_per_week?: number | null
+          skill_id?: string | null
+          starts_on: string
+          target?: number | null
+          unit_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audience_size?: number | null
+          challenge?: string | null
+          conditions?: string[]
+          confirmed_at?: string | null
+          created_at?: string
+          goal_key?: string | null
+          id?: string
+          journey_id?: string
+          metric_type?: string | null
+          minutes_per_session?: number | null
+          month_index?: number
+          result?: string | null
+          sessions_per_week?: number | null
+          skill_id?: string | null
+          starts_on?: string
+          target?: number | null
+          unit_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stations_journey_id_fkey"
+            columns: ["journey_id"]
+            isOneToOne: false
+            referencedRelation: "journeys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stations_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stations_unit_id_metric_type_fkey"
+            columns: ["unit_id", "metric_type"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id", "metric_type"]
+          },
+        ]
+      }
       terms_acceptances: {
         Row: {
           accepted_at: string
@@ -233,6 +342,18 @@ export type Database = {
     }
     Functions: {
       app_now: { Args: never; Returns: string }
+      goal_availability: {
+        Args: {
+          audience_size: number
+          conditions: string[]
+          metric_type: string
+          skill_id: string
+          station_id: string
+          target: number
+          unit_id: string
+        }
+        Returns: Json
+      }
       is_admin: { Args: never; Returns: boolean }
       test_clock_status: { Args: never; Returns: Json }
       username_available: { Args: { candidate: string }; Returns: boolean }
