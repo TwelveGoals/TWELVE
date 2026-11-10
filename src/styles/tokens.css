@@ -40,6 +40,8 @@
   --brand-ink: #4528b8;
   --brand-soft: #ede7ff;
   --on-brand: #ffffff;
+  /* Gradients: always "background: var(--grad-...) border-box". Without border-box a gradient
+     starts inside the border and repeats under it, showing a strip of its other end at the edges. */
   --grad-brand: linear-gradient(90deg, #4f2fd6, #7b5cf5 70%, #a98bfa);
   --grad-goal: linear-gradient(120deg, #4f2fd6, #7b5cf5 60%, #14b8a6);
 

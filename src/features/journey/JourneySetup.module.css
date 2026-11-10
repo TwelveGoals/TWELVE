@@ -45,7 +45,7 @@
 
 .dotOn {
   width: 22px;
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
 }
 
 .header {
@@ -208,7 +208,7 @@
 
 .skillChip:has(input:checked) {
   border-color: transparent;
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
   color: var(--on-brand);
   font-weight: var(--fw-semibold);
   box-shadow: var(--glow-brand);
@@ -360,7 +360,7 @@
   padding-inline: var(--sp-7);
   border: 1px solid var(--glass-line);
   border-radius: var(--r-btn);
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
   color: var(--on-brand);
   font-weight: var(--fw-bold);
   cursor: pointer;

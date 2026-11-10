@@ -4,7 +4,7 @@
   gap: var(--sp-4);
   padding: var(--card-padding);
   border-radius: var(--r-card);
-  background: var(--grad-goal);
+  background: var(--grad-goal) border-box;
   color: var(--on-brand);
   box-shadow: var(--glow-brand);
 }

@@ -4,9 +4,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  /* A gradient fills the border too. By default it starts inside the border and repeats under it,
-     which shows a thin strip of its other end at the edges of glass pills and buttons. */
-  background-origin: border-box;
 }
 
 html {
