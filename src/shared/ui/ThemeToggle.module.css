@@ -17,6 +17,25 @@
   transition: transform var(--dur-press) var(--ease-spring);
 }
 
+/* The two icons share one cell. The leaving one turns a quarter and shrinks away while the other
+   turns in and settles with a small overshoot. Reduced motion: an instant swap (global rule). */
+.toggle > svg {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--dur-press) var(--ease-spring),
+    opacity calc(var(--dur-press) * 0.6) ease;
+}
+
+.shown {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.hidden {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
 .toggle:hover {
   filter: var(--hover-filter);
 }

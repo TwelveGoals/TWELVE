@@ -48,7 +48,7 @@ A community platform for the "12 skills in 12 months" challenge, inspired by Max
 
 ## Design and accessibility
 
-- Source of truth: the design system 2.0 (link in `DECISIONS.md`), decided 9.11: option 6 with glassmorphism. Purple brand `#5B3FD9` with a gradient for the primary action and progress, teal for success, orange for a gap. In code use role names (`--brand`, `--grad-brand`, `--glass`...), never raw values.
+- Source of truth: the design system 2.0 (link in `DECISIONS.md`), decided 9.11: option 6 with glassmorphism. Purple brand `#5B3FD9` with a gradient for the primary action and progress, sea blue for success, amber gold for a gap (never red; colors changed 10.11 by both partners). In code use role names (`--brand`, `--grad-brand`, `--glass`...), never raw values.
 - Plus Jakarta Sans for English, Rubik for Hebrew (Plus Jakarta Sans has no Hebrew, to verify). Numbers in the text font, weight 800, tabular. Minimum 12px. Glass surfaces (cards, bars, inputs) over a background of three color blobs, radius 18 to 26, with a solid fallback for reduced transparency. The 12-station ring is the recurring motif. No points, streaks or emoji.
 - Touch targets: 44px for primary actions, 36px for secondary. Visible 2px focus. No disabled state: keep it active and show the reason. Hover and pressed states are defined in the design system. Reduced motion for those who ask.
 - Layout by container queries: below 640, 640 to 1023, 1024 and up. RTL: logical properties only (`inset-inline`, `margin-inline`), arrows flip, numbers and times direction-isolated.
