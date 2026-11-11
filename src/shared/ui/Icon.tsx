@@ -41,6 +41,62 @@ const ICONS = {
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   x: <path d="m6 6 12 12M18 6 6 18" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
+  pencil: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="m13.5 6.5 4 4" />
+    </>
+  ),
+  // Skill categories (#51)
+  dumbbell: <path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" />,
+  mountain: (
+    <>
+      <path d="m3 19 6-9 4 5 3-4 5 8z" />
+      <circle cx="17" cy="6" r="2" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M4 6h10v8H8l-4 3z" />
+      <path d="M14 10h6v8l-3-2h-5v-2" />
+    </>
+  ),
+  music: (
+    <>
+      <path d="M9 18V6l10-2v12" />
+      <circle cx="7" cy="18" r="2" />
+      <circle cx="17" cy="16" r="2" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 4a8 8 0 1 0 0 16c1 0 1.5-.8 1.2-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3c0-5-3.6-9-8-9z" />
+      <circle cx="8" cy="11" r="1" />
+      <circle cx="11" cy="8" r="1" />
+      <circle cx="15" cy="9" r="1" />
+    </>
+  ),
+  pot: (
+    <path d="M5 11h14v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM3 11h18M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4" />
+  ),
+  brain: (
+    <path d="M9 5a3 3 0 0 0-3 3 3 3 0 0 0-1 5 3 3 0 0 0 3 4 2 2 0 0 0 4 0V6a2 2 0 0 0-3-1zM15 5a3 3 0 0 1 3 3 3 3 0 0 1 1 5 3 3 0 0 1-3 4 2 2 0 0 1-4 0" />
+  ),
+  code: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />,
+  sparkle: (
+    <>
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
   sliders: (
     <>
       <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />

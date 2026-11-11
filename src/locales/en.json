@@ -180,5 +180,69 @@
     "privacyNote": "You can change this any time in settings.",
     "submit": "Start my journey",
     "failed": "Saving failed. Try again."
+  },
+  "journeySetup": {
+    "later": "Not now",
+    "back": "Back",
+    "step": "Step {{step}} of {{total}}",
+    "startsOn": "Your journey starts on {{date}}",
+    "continue": "Continue",
+    "skill": {
+      "title": "Choose a skill",
+      "intro": "One skill for your first month. Pick a category to see its skills.",
+      "count": "{{count}} skills",
+      "own": "Your own challenge",
+      "ownHint": "Not on the list? Give it a name and a category and carry on right away. How it is measured (time, distance, count...) is set in the next step.",
+      "ownName": "Name of the challenge",
+      "ownCategory": "Category",
+      "categories": "Categories",
+      "pickCategory": "Pick a category to see its skills.",
+      "suggested": "Suggestion",
+      "yourWording": "Your wording",
+      "wording": "The goal in your words",
+      "editWording": "Word the goal your way",
+      "saveWording": "Save the wording",
+      "nextStepHint": "In the next step you can change the number (such as 30 minutes), the unit and the conditions."
+    },
+    "goal": {
+      "title": "Make it measurable"
+    },
+    "errors": {
+      "chooseSkill": "Choose a skill to continue",
+      "ownName": "Give the challenge a name",
+      "ownCategory": "Choose a category"
+    }
+  },
+  "goal": {
+    "chooseLater": "Measure chosen in the next step",
+    "summary": "{{metric}} · {{target}}",
+    "under": "under {{value}} {{unit}}",
+    "atLeast": "at least {{value}} {{unit}}",
+    "metrics": {
+      "time": "Time to finish",
+      "count": "Count",
+      "duration": "Duration",
+      "distance": "Distance",
+      "score": "Score",
+      "weight": "Weight",
+      "pace": "Pace",
+      "streak": "Days",
+      "done": "Done or not"
+    }
+  },
+  "home": {
+    "setup": {
+      "text": "All that is left is choosing the challenge for your first month.",
+      "start": "Choose a challenge",
+      "continue": "Continue setting up"
+    }
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode",
+    "label": "Light or dark",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Follow the device"
   }
 }

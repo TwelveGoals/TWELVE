@@ -105,7 +105,7 @@
 }
 
 .station:has(.achieved, .missed)::before {
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
 }
 
 .dot {
@@ -146,7 +146,7 @@
 }
 
 .achieved {
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
   color: var(--on-brand);
   box-shadow: none;
 }
@@ -233,7 +233,7 @@
   padding-inline: var(--sp-9);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--r-pill);
-  background: var(--grad-brand);
+  background: var(--grad-brand) border-box;
   color: var(--on-brand);
   font-weight: var(--fw-bold);
   cursor: pointer;

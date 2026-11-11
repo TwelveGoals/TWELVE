@@ -130,7 +130,7 @@ export type Database = {
           category_id: string
           code: string | null
           created_at: string
-          default_metric_type: string
+          default_metric_type: string | null
           default_target: number | null
           default_unit_id: string | null
           description_en: string | null
@@ -147,7 +147,7 @@ export type Database = {
           category_id: string
           code?: string | null
           created_at?: string
-          default_metric_type: string
+          default_metric_type?: string | null
           default_target?: number | null
           default_unit_id?: string | null
           description_en?: string | null
@@ -164,7 +164,7 @@ export type Database = {
           category_id?: string
           code?: string | null
           created_at?: string
-          default_metric_type?: string
+          default_metric_type?: string | null
           default_target?: number | null
           default_unit_id?: string | null
           description_en?: string | null

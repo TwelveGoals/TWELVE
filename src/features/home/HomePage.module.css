@@ -1,0 +1,38 @@
+/* The invitation to set up the journey, until the first month's goal is confirmed. */
+.setup {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--card-padding);
+  border-radius: var(--r-card);
+  background: var(--grad-goal) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.title {
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-weight: var(--fw-bold);
+}
+
+.primary:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active {
+  transform: var(--pressed-shift);
+}

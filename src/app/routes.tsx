@@ -16,6 +16,8 @@ import { SignUpPage } from '@/features/auth/SignUpPage';
 import { TermsPage } from '@/features/auth/TermsPage';
 import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
+import { ChooseSkillPage } from '@/features/journey/ChooseSkillPage';
+import { GoalStepPage } from '@/features/journey/GoalStepPage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
 import { ProfileSetupPage } from '@/features/onboarding/ProfileSetupPage';
@@ -97,6 +99,14 @@ export const routes: RouteObject[] = [
       {
         element: <RequireAuth />,
         children: [
+          // Journey setup: full-screen steps without the app's navigation (mockups 4 and 5).
+          {
+            element: <AuthLayout wide />,
+            children: [
+              { path: paths.journeySetup, element: <ChooseSkillPage /> },
+              { path: paths.journeySetupGoal, element: <GoalStepPage /> },
+            ],
+          },
           {
             element: <AppShell />,
             children: [
