@@ -32,6 +32,22 @@ export type Unit = {
 
 export type Library = { categories: Category[]; skills: Skill[]; units: Unit[] };
 
+export type MetricType =
+  'time' | 'count' | 'duration' | 'distance' | 'score' | 'weight' | 'pace' | 'streak' | 'done';
+
+export type ConditionCode = 'one_go' | 'no_mistakes' | 'no_help' | 'witness' | 'audience';
+
+// The measurable part of the goal and the practice plan (step 2).
+export type GoalFields = {
+  metricType: MetricType | null;
+  target: number | null;
+  unitId: string | null;
+  conditions: ConditionCode[];
+  audienceSize: number | null;
+  sessionsPerWeek: number | null;
+  minutesPerSession: number | null;
+};
+
 export type SetupJourney = {
   id: string;
   startsOn: string;
@@ -41,7 +57,7 @@ export type SetupJourney = {
     // The user's own wording of the goal, when she changed the suggested one.
     challenge: string | null;
     confirmedAt: string | null;
-  };
+  } & GoalFields;
 };
 
 export type JourneyStatus = { timeZone: string; journey: SetupJourney | null };
@@ -96,7 +112,9 @@ export function useJourneyStatus(session: Session | null | undefined) {
         supabase.from('profiles').select('time_zone').eq('id', userId!),
         supabase
           .from('journeys')
-          .select('id, starts_on, stations(id, month_index, skill_id, challenge, confirmed_at)')
+          .select(
+            'id, starts_on, stations(id, month_index, skill_id, challenge, confirmed_at, metric_type, target, unit_id, conditions, audience_size, sessions_per_week, minutes_per_session)',
+          )
           .eq('stations.month_index', 1)
           .order('starts_on', { ascending: false })
           .limit(1),
@@ -117,6 +135,13 @@ export function useJourneyStatus(session: Session | null | undefined) {
                   skillId: station.skill_id,
                   challenge: station.challenge,
                   confirmedAt: station.confirmed_at,
+                  metricType: station.metric_type as MetricType | null,
+                  target: station.target,
+                  unitId: station.unit_id,
+                  conditions: (station.conditions ?? []) as ConditionCode[],
+                  audienceSize: station.audience_size,
+                  sessionsPerWeek: station.sessions_per_week,
+                  minutesPerSession: station.minutes_per_session,
                 },
               }
             : null,
@@ -194,5 +219,48 @@ export async function chooseSkill(
       audience_size: null,
     })
     .eq('id', stationId!);
+  if (error) throw error;
+}
+
+export type GoalAvailability =
+  | { allowed: true }
+  | { allowed: false; reason: 'in_progress' | 'reached' | 'not_reached'; opens_on: string | null };
+
+// Whether this exact goal may be set on the station (repeat and block rules, #50).
+export async function checkGoal(
+  stationId: string,
+  skillId: string,
+  goal: GoalFields,
+): Promise<GoalAvailability> {
+  const { data, error } = await supabase.rpc('goal_availability', {
+    station_id: stationId,
+    skill_id: skillId,
+    metric_type: goal.metricType!,
+    // The database takes null for a goal without a number or an audience.
+    target: goal.target as number,
+    unit_id: goal.unitId as string,
+    conditions: goal.conditions,
+    audience_size: goal.audienceSize as number,
+  });
+  if (error) throw error;
+  return data as GoalAvailability;
+}
+
+// Step 2: the measurable goal and the practice plan, saved into the first station. The database
+// refuses a blocked goal (23514), in case it was taken since the last check.
+export async function saveGoal(stationId: string, challenge: string | null, goal: GoalFields) {
+  const { error } = await supabase
+    .from('stations')
+    .update({
+      challenge,
+      metric_type: goal.metricType,
+      target: goal.metricType === 'done' ? null : goal.target,
+      unit_id: goal.metricType === 'done' ? null : goal.unitId,
+      conditions: goal.conditions,
+      audience_size: goal.conditions.includes('audience') ? goal.audienceSize : null,
+      sessions_per_week: goal.sessionsPerWeek,
+      minutes_per_session: goal.minutesPerSession,
+    })
+    .eq('id', stationId);
   if (error) throw error;
 }

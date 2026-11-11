@@ -4,6 +4,7 @@ export const paths = {
   journey: '/journey',
   journeySetup: '/journey/setup',
   journeySetupGoal: '/journey/setup/goal',
+  journeySetupConfirm: '/journey/setup/confirm',
   milestones: '/milestones',
   profile: '/profile',
   settings: '/settings',

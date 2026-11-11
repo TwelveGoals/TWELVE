@@ -205,12 +205,43 @@
       "nextStepHint": "In the next step you can change the number (such as 30 minutes), the unit and the conditions."
     },
     "goal": {
-      "title": "Make it measurable"
+      "title": "Make it measurable",
+      "intro": "Turn {{skill}} into a goal you can check at the end of the month.",
+      "challenge": "The challenge",
+      "measure": "How will you measure it?",
+      "under": "Under",
+      "atLeast": "At least",
+      "unit": "Unit",
+      "conditions": "Conditions (optional)",
+      "audienceSize": "Audience size, at least",
+      "preview": "Your goal",
+      "levelHint": "A different number or condition counts as a different level of the same skill.",
+      "plan": "Practice plan",
+      "sessions": "Sessions per week",
+      "minutes": "Minutes per session",
+      "hours": "About {{hours}} hours in {{month}}",
+      "blocked": {
+        "title": "This exact goal is not available yet",
+        "reached": "You reached it, so it is closed for 12 months. It opens again in {{month}}.",
+        "not_reached": "It was not reached last month, so it needs a one-month gap. It opens again in {{month}}.",
+        "in_progress": "It is already in another month of your journey. It opens once that month has a result.",
+        "fix": "Change the number or a condition to make it a new level."
+      },
+      "errors": {
+        "metric": "Choose how to measure it",
+        "target": "Enter a number above 0",
+        "whole": "Enter a whole number",
+        "audience": "At least 2 people",
+        "blocked": "This goal is not available yet. The reason is above."
+      }
     },
     "errors": {
       "chooseSkill": "Choose a skill to continue",
       "ownName": "Give the challenge a name",
       "ownCategory": "Choose a category"
+    },
+    "confirm": {
+      "title": "Confirm and lock"
     }
   },
   "goal": {
@@ -228,6 +259,21 @@
       "pace": "Pace",
       "streak": "Days",
       "done": "Done or not"
+    },
+    "conditions": {
+      "one_go": "In one go",
+      "no_mistakes": "No mistakes",
+      "no_help": "No help or notes",
+      "witness": "In front of a witness",
+      "audience": "In front of an audience"
+    },
+    "inSentence": {
+      "one_go": "in one go",
+      "no_mistakes": "with no mistakes",
+      "no_help": "with no help or notes",
+      "witness": "in front of a witness",
+      "audience_one": "in front of at least {{count}} person",
+      "audience_other": "in front of at least {{count}} people"
     }
   },
   "home": {

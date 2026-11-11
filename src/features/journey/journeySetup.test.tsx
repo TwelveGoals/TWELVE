@@ -11,12 +11,19 @@ import { supabase } from '@/shared/lib/supabase';
 // What each table returns, and what was written. A small chainable stand-in for the Supabase client.
 let rows: Record<string, unknown[]>;
 let singles: Record<string, unknown>;
+// What goal_availability answers (repeat and block rules, #50).
+let availability: unknown = { allowed: true };
 const writes: { table: string; kind: 'insert' | 'update'; values: unknown }[] = [];
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
     // The test clock is off, as everywhere but staging.
-    rpc: vi.fn(() => Promise.resolve({ data: { enabled: false, offset_seconds: 0 }, error: null })),
+    rpc: vi.fn((name: string) =>
+      Promise.resolve({
+        data: name === 'goal_availability' ? availability : { enabled: false, offset_seconds: 0 },
+        error: null,
+      }),
+    ),
     auth: {
       getSession: vi.fn(),
       onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
@@ -119,6 +126,34 @@ function seed() {
   };
   singles = { journeys: { id: 'j-1' }, stations: { id: 'st-1' }, skills: { id: 's-new' } };
   writes.length = 0;
+  availability = { allowed: true };
+}
+
+// A journey whose first month already has a skill (step 1 done), and maybe more of the goal.
+function withStation(station: object = {}) {
+  rows.journeys = [
+    {
+      id: 'j-1',
+      starts_on: '2026-12-01',
+      stations: [
+        {
+          id: 'st-1',
+          month_index: 1,
+          skill_id: 's-handstand',
+          challenge: null,
+          confirmed_at: null,
+          metric_type: null,
+          target: null,
+          unit_id: null,
+          conditions: [],
+          audience_size: null,
+          sessions_per_week: null,
+          minutes_per_session: null,
+          ...station,
+        },
+      ],
+    },
+  ];
 }
 
 function renderAt(path: string) {
@@ -335,5 +370,137 @@ describe('home before journey setup', () => {
       'href',
       paths.journeySetup,
     );
+  });
+});
+
+describe('journey setup, step 2', () => {
+  const goalTitle = () => screen.findByRole('heading', { level: 1, name: 'Make it measurable' });
+  const preview = () => screen.getByText('Your goal').nextElementSibling;
+
+  beforeEach(() => {
+    rows.units = [
+      ...(rows.units ?? []),
+      {
+        id: 'u-minutes-duration',
+        metric_type: 'duration',
+        name_en: 'minutes',
+        name_he: 'דקות',
+        lower_is_harder: false,
+      },
+    ];
+    withStation();
+  });
+
+  it('starts from the skill in the library', async () => {
+    renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    expect(screen.getByText('Step 2 of 3')).toBeInTheDocument();
+    expect(screen.getByLabelText('The challenge')).toHaveValue('About Handstand');
+    expect(screen.getByRole('radio', { name: 'Duration' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByLabelText('At least')).toHaveValue(30);
+    expect(screen.getByLabelText('Unit')).toHaveValue('u-seconds');
+    expect(preview()).toHaveTextContent('About Handstand · at least 30 seconds');
+    expect(screen.getByText('About 11 hours in December 2026')).toBeInTheDocument();
+  });
+
+  it('changes the measure, the number and the conditions', async () => {
+    renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    fireEvent.click(screen.getByRole('radio', { name: 'Time to finish' }));
+    expect(screen.getByLabelText('Under')).toHaveValue(null);
+    expect(screen.getByLabelText('Unit')).toHaveValue('u-minutes');
+    fireEvent.change(screen.getByLabelText('Under'), { target: { value: '20' } });
+    fireEvent.click(screen.getByRole('button', { name: 'In one go' }));
+    fireEvent.click(screen.getByRole('button', { name: 'In front of an audience' }));
+    expect(screen.getByLabelText('Audience size, at least')).toHaveValue(20);
+    expect(preview()).toHaveTextContent(
+      'About Handstand · under 20 minutes · in one go · in front of at least 20 people',
+    );
+  });
+
+  it('asks for a number above 0 before continuing', async () => {
+    renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    fireEvent.change(screen.getByLabelText('At least'), { target: { value: '0' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByText('Enter a number above 0')).toBeInTheDocument();
+    expect(writes).toEqual([]);
+  });
+
+  it('saves the goal and the plan, then moves to step 3', async () => {
+    const router = renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    fireEvent.click(screen.getByRole('button', { name: 'No mistakes' }));
+    fireEvent.change(screen.getByLabelText('Sessions per week'), { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.journeySetupConfirm));
+    expect(writes).toEqual([
+      {
+        table: 'stations',
+        kind: 'update',
+        values: {
+          challenge: null,
+          metric_type: 'duration',
+          target: 30,
+          unit_id: 'u-seconds',
+          conditions: ['no_mistakes'],
+          audience_size: null,
+          sessions_per_week: 3,
+          minutes_per_session: 30,
+        },
+      },
+    ]);
+  });
+
+  it('keeps what was saved when coming back', async () => {
+    withStation({
+      challenge: 'Handstand against the wall',
+      metric_type: 'duration',
+      target: 45,
+      unit_id: 'u-seconds',
+      conditions: ['witness'],
+      sessions_per_week: 4,
+      minutes_per_session: 20,
+    });
+    renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    expect(screen.getByLabelText('The challenge')).toHaveValue('Handstand against the wall');
+    expect(screen.getByLabelText('At least')).toHaveValue(45);
+    expect(screen.getByRole('button', { name: 'In front of a witness' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByLabelText('Sessions per week')).toHaveValue('4');
+  });
+
+  it('explains a blocked goal and does not save it', async () => {
+    availability = { allowed: false, reason: 'reached', opens_on: '2027-03-01' };
+    renderAt(paths.journeySetupGoal);
+    await goalTitle();
+    expect(
+      await screen.findByText(
+        'You reached it, so it is closed for 12 months. It opens again in March 2027.',
+        {},
+        { timeout: 2000 },
+      ),
+    ).toBeInTheDocument();
+    const button = screen.getByRole('button', { name: 'Continue' });
+    fireEvent.click(button);
+    expect(await screen.findByRole('alert')).toHaveTextContent('This goal is not available yet');
+    expect(writes).toEqual([]);
+  });
+
+  it('sends back to step 1 when there is no skill yet', async () => {
+    withStation({ skill_id: null });
+    const router = renderAt(paths.journeySetupGoal);
+    await title();
+    expect(router.state.location.pathname).toBe(paths.journeySetup);
+  });
+
+  it('is in Hebrew too', async () => {
+    await i18n.changeLanguage('he');
+    renderAt(paths.journeySetupGoal);
+    expect(await screen.findByRole('heading', { level: 1, name: 'יעד מדיד' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'משך' })).toHaveAttribute('aria-checked', 'true');
   });
 });

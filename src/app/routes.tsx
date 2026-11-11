@@ -17,6 +17,7 @@ import { TermsPage } from '@/features/auth/TermsPage';
 import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
 import { HomePage } from '@/features/home/HomePage';
 import { ChooseSkillPage } from '@/features/journey/ChooseSkillPage';
+import { ConfirmStepPage } from '@/features/journey/ConfirmStepPage';
 import { GoalStepPage } from '@/features/journey/GoalStepPage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
@@ -105,6 +106,7 @@ export const routes: RouteObject[] = [
             children: [
               { path: paths.journeySetup, element: <ChooseSkillPage /> },
               { path: paths.journeySetupGoal, element: <GoalStepPage /> },
+              { path: paths.journeySetupConfirm, element: <ConfirmStepPage /> },
             ],
           },
           {
