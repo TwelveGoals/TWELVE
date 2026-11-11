@@ -39,7 +39,7 @@ const CONDITIONS: ConditionCode[] = ['one_go', 'no_mistakes', 'no_help', 'witnes
 const WHOLE: MetricType[] = ['count', 'score', 'streak'];
 const CHALLENGE_MAX = 120;
 const AUDIENCE_DEFAULT = 20;
-// Mockup 5: 5 sessions of 30 minutes. Ranges within the database limits.
+// Mockup 5: 5 sessions of 30 minutes. Ranges within the database limits (minutes from 5, 12.11).
 const PLAN_DEFAULT = { sessions: 5, minutes: 30 };
 const CHECK_DELAY_MS = 400;
 
@@ -399,7 +399,7 @@ function GoalForm({ journey, skill, library }: GoalFormProps) {
               <input
                 id={`${baseId}-minutes`}
                 type="range"
-                min={15}
+                min={5}
                 max={90}
                 step={5}
                 value={goal.minutesPerSession ?? PLAN_DEFAULT.minutes}

@@ -338,6 +338,7 @@
 .selectField {
   display: grid;
   gap: var(--sp-2);
+  min-width: 0;
 }
 
 .selectField .label {
@@ -353,6 +354,9 @@
   color: var(--text);
   backdrop-filter: var(--glass-filter);
   -webkit-backdrop-filter: var(--glass-filter);
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
 }
 
 /* The goal as one sentence, on the goal gradient. */

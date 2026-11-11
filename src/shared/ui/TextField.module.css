@@ -1,6 +1,7 @@
 .field {
   display: grid;
   gap: var(--sp-2);
+  min-width: 0;
 }
 
 .label {
@@ -17,10 +18,12 @@
   border-radius: var(--r-ctl);
   background: var(--glass-strong);
   color: var(--text);
-  font-size: var(--fs-body-strong);
+  font-size: max(16px, var(--fs-body-strong));
   backdrop-filter: var(--glass-filter);
   -webkit-backdrop-filter: var(--glass-filter);
   height: 46px;
+  width: 100%;
+  min-width: 0;
 }
 
 .input[aria-invalid='true'] {
