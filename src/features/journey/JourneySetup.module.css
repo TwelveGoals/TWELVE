@@ -305,6 +305,123 @@
   line-height: var(--lh-caption);
 }
 
+/* Step 2: a choice among options (the measure) or an on/off condition, as a glass chip.
+   The chosen one takes the brand gradient (design system 2.0). */
+.choiceChip {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.choiceChip[aria-checked='true'],
+.choiceChip[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--btn-highlight);
+}
+
+/* The number and its unit, side by side. */
+.targetRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.selectField {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.selectField .label {
+  margin-block-end: 0;
+}
+
+.select {
+  height: 46px;
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass-strong);
+  color: var(--text);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+
+/* The goal as one sentence, on the goal gradient. */
+.preview {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--grad-goal) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+.previewLabel {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  opacity: 0.9;
+}
+
+.previewText {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+/* Why the goal is blocked and when it opens (repeat and block rules). */
+.block {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--warn-glass);
+  color: var(--text);
+}
+
+.blockTitle {
+  color: var(--warn-ink);
+  font-weight: var(--fw-bold);
+}
+
+/* A practice plan slider: label and value on one line, the range below. */
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.slider > :global(.num) {
+  color: var(--text);
+  font-size: var(--fs-subheading);
+}
+
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
 /* "Your own challenge": the category choice. */
 .chip {
   min-height: var(--target-secondary);
@@ -326,6 +443,7 @@
 
 .tile:hover,
 .skillChip:hover,
+.choiceChip:hover,
 .chip:hover,
 .iconButton:hover,
 .primary:hover {
@@ -334,6 +452,7 @@
 
 .tile:active,
 .skillChip:active,
+.choiceChip:active,
 .chip:active,
 .iconButton:active,
 .primary:active {

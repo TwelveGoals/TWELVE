@@ -10,7 +10,7 @@ select is(
   (select relrowsecurity from pg_class where oid = 'public.units'::regclass),
   true, 'RLS is enabled on units');
 select results_eq('select metric_type, count(*)::int from public.units group by metric_type order by metric_type',
-  $$values ('count', 5), ('distance', 2), ('duration', 2), ('pace', 3), ('score', 2), ('streak', 2),
+  $$values ('count', 5), ('distance', 2), ('duration', 3), ('pace', 3), ('score', 2), ('streak', 2),
     ('time', 3), ('weight', 1)$$,
   'every metric type has its units, and done or not has none');
 select results_eq('select distinct metric_type from public.units where lower_is_harder',
@@ -21,7 +21,7 @@ select throws_ok($$insert into public.units (metric_type, code, name_he, name_en
 -- A regular user
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000b", "role": "authenticated"}';
-select is((select count(*) from public.units), 20::bigint, 'a user reads all the units');
+select is((select count(*) from public.units), 21::bigint, 'a user reads all the units');
 select throws_ok($$insert into public.units (metric_type, code, name_he, name_en) values ('count', 'x', 'x', 'x')$$,
   '42501', null, 'a user cannot add a unit');
 

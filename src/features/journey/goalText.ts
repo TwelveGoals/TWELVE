@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { Skill, Unit } from './journeySetup';
+import type { GoalFields, Skill, Unit } from './journeySetup';
 
 // A skill's default goal in words, such as "Time to finish · under 25 minutes" (mockup 4).
 export function defaultGoalText(skill: Skill, units: Unit[], t: TFunction, language: string) {
@@ -22,4 +22,34 @@ export function localName(
   language: string,
 ) {
   return (language === 'he' ? (row.name_he ?? row.name_en) : (row.name_en ?? row.name_he)) ?? '';
+}
+
+// The whole goal as one sentence (mockup 5): the challenge, the number and every condition, such
+// as "Hold a handstand · at least 30 seconds · in one go".
+export function goalSentence(
+  challenge: string,
+  goal: GoalFields,
+  units: Unit[],
+  t: TFunction,
+  language: string,
+) {
+  const parts = [challenge];
+  if (goal.metricType && goal.metricType !== 'done' && goal.target && goal.target > 0) {
+    const unit = units.find((u) => u.id === goal.unitId);
+    const value = new Intl.NumberFormat(language).format(goal.target);
+    const unitName = unit ? (language === 'he' ? unit.name_he : unit.name_en) : '';
+    parts.push(
+      unit?.lower_is_harder
+        ? t('goal.under', { value, unit: unitName })
+        : t('goal.atLeast', { value, unit: unitName }),
+    );
+  }
+  for (const code of goal.conditions) {
+    parts.push(
+      code === 'audience'
+        ? t('goal.inSentence.audience', { count: goal.audienceSize ?? 0 })
+        : t(`goal.inSentence.${code}` as 'goal.inSentence.one_go'),
+    );
+  }
+  return parts.filter(Boolean).join(' · ');
 }
