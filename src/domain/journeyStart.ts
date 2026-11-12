@@ -24,3 +24,41 @@ export function nextJourneyStart(now: Date, timeZone: string) {
 export function hasJourneyStarted(startsOn: string, now: Date, timeZone: string) {
   return localDate(now, timeZone) >= startsOn;
 }
+
+// Whole days from today, in the user's time zone, until a date (YYYY-MM-DD). 1 = tomorrow.
+export function daysUntil(date: string, now: Date, timeZone: string) {
+  const today = Date.parse(`${localDate(now, timeZone)}T00:00:00Z`);
+  return Math.round((Date.parse(`${date}T00:00:00Z`) - today) / 86_400_000);
+}
+
+// The moment a day begins (00:00) in a time zone, such as the lock on the 1st of the month.
+export function startOfDay(date: string, timeZone: string) {
+  const [year, month, day] = date.split('-').map(Number) as [number, number, number];
+  const guess = Date.UTC(year, month - 1, day);
+  // How far the zone's clock is from UTC at that moment, then the same for the corrected moment
+  // (they differ only when the clocks change that night).
+  const offset = (at: number) => {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+    }).formatToParts(at);
+    const part = (type: string) => Number(parts.find((p) => p.type === type)!.value);
+    const asUtc = Date.UTC(
+      part('year'),
+      part('month') - 1,
+      part('day'),
+      part('hour'),
+      part('minute'),
+      part('second'),
+    );
+    return asUtc - at;
+  };
+  const first = guess - offset(guess);
+  return new Date(guess - offset(first));
+}

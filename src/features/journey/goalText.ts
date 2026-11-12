@@ -33,23 +33,27 @@ export function goalSentence(
   t: TFunction,
   language: string,
 ) {
-  const parts = [challenge];
-  if (goal.metricType && goal.metricType !== 'done' && goal.target && goal.target > 0) {
-    const unit = units.find((u) => u.id === goal.unitId);
-    const value = new Intl.NumberFormat(language).format(goal.target);
-    const unitName = unit ? (language === 'he' ? unit.name_he : unit.name_en) : '';
-    parts.push(
-      unit?.lower_is_harder
-        ? t('goal.under', { value, unit: unitName })
-        : t('goal.atLeast', { value, unit: unitName }),
-    );
-  }
-  for (const code of goal.conditions) {
-    parts.push(
-      code === 'audience'
-        ? t('goal.inSentence.audience', { count: goal.audienceSize ?? 0 })
-        : t(`goal.inSentence.${code}` as 'goal.inSentence.one_go'),
-    );
-  }
-  return parts.filter(Boolean).join(' · ');
+  return [challenge, goalTarget(goal, units, t, language), ...goalConditions(goal, t)]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+// The number of the goal, such as "at least 30 seconds"; empty for "done or not".
+export function goalTarget(goal: GoalFields, units: Unit[], t: TFunction, language: string) {
+  if (!goal.metricType || goal.metricType === 'done' || !goal.target || goal.target <= 0) return '';
+  const unit = units.find((u) => u.id === goal.unitId);
+  const value = new Intl.NumberFormat(language).format(goal.target);
+  const unitName = unit ? (language === 'he' ? unit.name_he : unit.name_en) : '';
+  return unit?.lower_is_harder
+    ? t('goal.under', { value, unit: unitName })
+    : t('goal.atLeast', { value, unit: unitName });
+}
+
+// Each condition of the goal in words, such as "in one go".
+export function goalConditions(goal: GoalFields, t: TFunction) {
+  return goal.conditions.map((code) =>
+    code === 'audience'
+      ? t('goal.inSentence.audience', { count: goal.audienceSize ?? 0 })
+      : t(`goal.inSentence.${code}` as 'goal.inSentence.one_go'),
+  );
 }

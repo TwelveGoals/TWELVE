@@ -42,6 +42,12 @@ const ICONS = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   x: <path d="m6 6 12 12M18 6 6 18" />,
   chevron: <path d="m6 9 6 6 6-6" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
   pencil: (
     <>
       <path d="M4 20h4L19 9l-4-4L4 16z" />

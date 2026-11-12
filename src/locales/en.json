@@ -138,7 +138,7 @@
       },
       "lock": {
         "title": "A measurable goal, locked on the 1st",
-        "text": "Pick a number you can check: a time, a count, a distance. You confirm it before the 1st, and from the 1st nobody can change it, not even us. A month without a confirmed goal stays empty."
+        "text": "Pick a number you can check: a time, a count, a distance. You confirm it before the 1st, and from the 1st nobody can change it, not even the app's admins. A month without a confirmed goal stays empty."
       },
       "log": {
         "title": "Log practice, check in weekly",
@@ -241,7 +241,29 @@
       "ownCategory": "Choose a category"
     },
     "confirm": {
-      "title": "Confirm and lock"
+      "title": "Ready for {{month}}?",
+      "intro": "The first station of your journey",
+      "sessions": "{{n}} sessions a week",
+      "minutes": "{{n}} minutes a session",
+      "lock": "Lock it and let's go",
+      "errors": {
+        "blocked": "This goal is not available any more.",
+        "backToGoal": "Back to the goal",
+        "inside": "Confirm \"I'm in\" first."
+      },
+      "done": {
+        "kicker": "{{month}} is ready",
+        "title": "You're on your way!",
+        "text": "Your goal is set. On {{date}} it locks and the month begins, and until then you can still change it.",
+        "home": "To the home screen",
+        "change": "Change the goal",
+        "announce": "Goal confirmed"
+      },
+      "countdown": "Starts in {{days}} days ·",
+      "inside": "From {{date}} the goal is locked, and there's no going back.",
+      "note": "Until {{date}} you can still change the goal. From then on nobody can change it, not even the app's admins.",
+      "insideTitle": "I'm in",
+      "hours": "In {{month}} that is about {{hours}} hours of practice. Enough to see real change."
     }
   },
   "goal": {
@@ -280,7 +302,13 @@
     "setup": {
       "text": "All that is left is choosing the challenge for your first month.",
       "start": "Choose a challenge",
-      "continue": "Continue setting up"
+      "continue": "Continue setting up",
+      "daysLeft": "Days left to confirm your goal for {{month}}: {{count}}",
+      "readyTitle": "Your goal is ready. We start on {{date}}",
+      "change": "Change the goal",
+      "lockedTitle": "Your goal for {{month}}",
+      "locked": "Locked on {{date}}",
+      "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st."
     }
   },
   "theme": {

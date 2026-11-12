@@ -2,43 +2,97 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
-import { useJourneyStatus } from '@/features/journey/journeySetup';
-import { nextJourneyStart } from '@/domain/journeyStart';
+import { goalSentence, localName } from '@/features/journey/goalText';
+import { useJourneyStatus, useSkillLibrary } from '@/features/journey/journeySetup';
+import { daysUntil, hasJourneyStarted, nextJourneyStart } from '@/domain/journeyStart';
 import { useAppNow } from '@/shared/lib/clock';
+import { Icon } from '@/shared/ui/Icon';
 import { PlaceholderPage } from '@/shared/ui/PlaceholderPage';
 import styles from './HomePage.module.css';
 
-// Placeholder: the real home screen is built in sprint 4. Until the first month's goal is confirmed,
-// it invites the user to set up her journey (decision of 10.11).
+// Placeholder: the real home screen is built in sprint 4. Until then one card shows where the first
+// month stands (decisions of 10.11 and 12.11):
+// - not confirmed yet: an invitation to set it up, with the days left to confirm it;
+// - confirmed, before the 1st: the goal, which can still change;
+// - from the 1st: the goal, locked; or an empty month if it was not confirmed in time.
 export function HomePage() {
   const { t, i18n } = useTranslation();
+  const language = i18n.language === 'he' ? 'he' : 'en';
   const { data: session } = useSession();
   const { data: status } = useJourneyStatus(session);
+  const { data: library } = useSkillLibrary(session?.user.id);
   const appNow = useAppNow();
 
-  const needsSetup = status && !status.journey?.station.confirmedAt;
-  const startsOn =
-    status && (status.journey?.startsOn ?? nextJourneyStart(appNow(), status.timeZone));
+  if (!status) return <PlaceholderPage title={t('nav.home')} />;
 
-  return (
-    <PlaceholderPage title={t('nav.home')}>
-      {needsSetup && startsOn && (
-        <div className={styles.setup}>
-          <h2 className={styles.title}>
-            {t('journeySetup.startsOn', {
-              date: new Intl.DateTimeFormat(i18n.language, {
-                day: 'numeric',
-                month: 'long',
-                timeZone: 'UTC',
-              }).format(new Date(`${startsOn}T00:00:00Z`)),
-            })}
-          </h2>
-          <p>{t('home.setup.text')}</p>
-          <Link to={paths.journeySetup} className={styles.primary}>
-            {status.journey ? t('home.setup.continue') : t('home.setup.start')}
-          </Link>
-        </div>
-      )}
-    </PlaceholderPage>
-  );
+  const { journey, timeZone } = status;
+  const now = appNow();
+  const startsOn = journey?.startsOn ?? nextJourneyStart(now, timeZone);
+  const date = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' }).format(
+      new Date(`${startsOn}T00:00:00Z`),
+    );
+  const dayMonth = date({ day: 'numeric', month: 'long' });
+  const month = date({ month: 'long' });
+  const started = journey ? hasJourneyStarted(journey.startsOn, now, timeZone) : false;
+  const station = journey?.station;
+  const confirmed = Boolean(station?.confirmedAt);
+
+  let sentence = '';
+  if (station && library) {
+    const skill = library.skills.find((s) => s.id === station.skillId);
+    const challenge =
+      station.challenge ??
+      (skill
+        ? ((language === 'he' ? skill.description_he : skill.description_en) ??
+          localName(skill, language))
+        : '');
+    sentence = goalSentence(challenge, station, library.units, t, language);
+  }
+
+  let card;
+  if (started && confirmed) {
+    card = (
+      <div className={styles.setup}>
+        <h2 className={styles.title}>{t('home.setup.lockedTitle', { month })}</h2>
+        <p className={styles.goal}>{sentence}</p>
+        <p className={styles.badge}>
+          <Icon name="lock" />
+          {t('home.setup.locked', { date: dayMonth })}
+        </p>
+      </div>
+    );
+  } else if (started) {
+    card = (
+      <div className={styles.empty}>
+        <p>{t('home.setup.empty', { month })}</p>
+      </div>
+    );
+  } else if (confirmed) {
+    card = (
+      <div className={styles.setup}>
+        <h2 className={styles.title}>{t('home.setup.readyTitle', { date: dayMonth })}</h2>
+        <p className={styles.goal}>{sentence}</p>
+        <Link to={paths.journeySetupGoal} className={styles.secondary}>
+          {t('home.setup.change')}
+        </Link>
+      </div>
+    );
+  } else {
+    card = (
+      <div className={styles.setup}>
+        <h2 className={styles.title}>{t('journeySetup.startsOn', { date: dayMonth })}</h2>
+        <p>{t('home.setup.text')}</p>
+        <p className={styles.badge}>
+          <Icon name="calendar" />
+          {t('home.setup.daysLeft', { month, count: daysUntil(startsOn, now, timeZone) })}
+        </p>
+        <Link to={paths.journeySetup} className={styles.primary}>
+          {journey ? t('home.setup.continue') : t('home.setup.start')}
+        </Link>
+      </div>
+    );
+  }
+
+  return <PlaceholderPage title={t('nav.home')}>{card}</PlaceholderPage>;
 }

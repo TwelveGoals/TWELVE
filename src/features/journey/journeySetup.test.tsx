@@ -14,6 +14,8 @@ let singles: Record<string, unknown>;
 // What goal_availability answers (repeat and block rules, #50).
 let availability: unknown = { allowed: true };
 const writes: { table: string; kind: 'insert' | 'update'; values: unknown }[] = [];
+// An error the next update gets back, such as 23514 (blocked) or P0001 (the month is locked).
+let updateError: { code: string } | null = null;
 
 vi.mock('@/shared/lib/supabase', () => ({
   supabase: {
@@ -38,11 +40,20 @@ vi.mock('@/shared/lib/supabase', () => ({
       };
       builder.update = (values: unknown) => {
         writes.push({ table, kind: 'update', values });
+        builder.updating = values;
         return builder;
       };
       builder.single = () => Promise.resolve({ data: singles[table], error: null });
-      builder.then = (resolve: (value: unknown) => unknown) =>
-        resolve({ data: rows[table] ?? [], error: null });
+      builder.then = (resolve: (value: unknown) => unknown) => {
+        if (builder.updating && updateError) return resolve({ data: null, error: updateError });
+        // Like the database: a confirmation is stamped on the first station.
+        const values = builder.updating as Record<string, unknown> | undefined;
+        if (table === 'stations' && values && 'confirmed_at' in values) {
+          const journey = rows.journeys?.[0] as { stations: Record<string, unknown>[] } | undefined;
+          if (journey) journey.stations[0]!.confirmed_at = '2026-11-15T12:00:00Z';
+        }
+        return resolve({ data: rows[table] ?? [], error: null });
+      };
       return builder;
     }),
   },
@@ -127,6 +138,7 @@ function seed() {
   singles = { journeys: { id: 'j-1' }, stations: { id: 'st-1' }, skills: { id: 's-new' } };
   writes.length = 0;
   availability = { allowed: true };
+  updateError = null;
 }
 
 // A journey whose first month already has a skill (step 1 done), and maybe more of the goal.
@@ -502,5 +514,199 @@ describe('journey setup, step 2', () => {
     renderAt(paths.journeySetupGoal);
     expect(await screen.findByRole('heading', { level: 1, name: 'יעד מדיד' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'משך' })).toHaveAttribute('aria-checked', 'true');
+  });
+});
+
+describe('journey setup, step 3', () => {
+  const confirmTitle = () =>
+    screen.findByRole('heading', { level: 1, name: 'Ready for December?' });
+  const understood = () =>
+    screen.getByRole('switch', { name: /I'm in.*From December 1 the goal is locked/ });
+
+  beforeEach(() => {
+    rows.units = [
+      ...(rows.units ?? []),
+      {
+        id: 'u-seconds',
+        metric_type: 'duration',
+        name_en: 'seconds',
+        name_he: 'שניות',
+        lower_is_harder: false,
+      },
+    ];
+    withStation({
+      metric_type: 'duration',
+      target: 30,
+      unit_id: 'u-seconds',
+      conditions: ['one_go'],
+      sessions_per_week: 5,
+      minutes_per_session: 30,
+    });
+  });
+
+  it('sums up the goal and the plan, and says what happens next', async () => {
+    renderAt(paths.journeySetupConfirm);
+    await confirmTitle();
+    expect(screen.getByText('Step 3 of 3')).toBeInTheDocument();
+    // The challenge in the middle of the ring; the number, conditions and plan as chips.
+    expect(screen.getByText('Handstand')).toBeInTheDocument();
+    expect(screen.getByText('About Handstand')).toBeInTheDocument();
+    for (const chip of [
+      'at least 30 seconds',
+      'in one go',
+      '5 sessions a week',
+      '30 minutes a session',
+    ])
+      expect(screen.getByText(chip)).toBeInTheDocument();
+    // 15 November, 14:00 in Jerusalem: 15 days and 10 hours to midnight on 1 December there.
+    expect(screen.getByText('Starts in 15 days ·')).toBeInTheDocument();
+    // 5 sessions of 30 minutes a week, over December's 31 days.
+    expect(
+      screen.getByText(
+        'In December that is about 11 hours of practice. Enough to see real change.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('10:00:00')).toBeInTheDocument();
+    expect(
+      screen.getByText(/From then on nobody can change it, not even the app's admins/),
+    ).toBeInTheDocument();
+  });
+
+  it('asks the user to say she understands before locking', async () => {
+    renderAt(paths.journeySetupConfirm);
+    await confirmTitle();
+    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    expect(await screen.findByText('Confirm "I\'m in" first.')).toBeInTheDocument();
+    expect(writes).toHaveLength(0);
+  });
+
+  it('locks the goal and celebrates', async () => {
+    renderAt(paths.journeySetupConfirm);
+    await confirmTitle();
+    fireEvent.click(understood());
+    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: "You're on your way!" }),
+    ).toBeInTheDocument();
+    expect(writes).toEqual([
+      { table: 'stations', kind: 'update', values: { confirmed_at: expect.any(String) } },
+    ]);
+    expect(screen.getByRole('status')).toHaveTextContent('Goal confirmed');
+    expect(
+      screen.getByText(/Your goal is set\. On December 1 it locks and the month begins/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'To the home screen' })).toHaveAttribute(
+      'href',
+      paths.home,
+    );
+  });
+
+  it('explains a goal that became blocked since step 2', async () => {
+    updateError = { code: '23514' };
+    renderAt(paths.journeySetupConfirm);
+    await confirmTitle();
+    fireEvent.click(understood());
+    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This goal is not available any more.',
+    );
+    expect(screen.getByRole('link', { name: 'Back to the goal' })).toHaveAttribute(
+      'href',
+      paths.journeySetupGoal,
+    );
+  });
+
+  it('moves to the journey page if the month began while the screen was open', async () => {
+    updateError = { code: 'P0001' };
+    const router = renderAt(paths.journeySetupConfirm);
+    await confirmTitle();
+    fireEvent.click(understood());
+    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.journey));
+  });
+
+  it('sends back to step 2 while the goal is not complete', async () => {
+    withStation({ metric_type: null });
+    const router = renderAt(paths.journeySetupConfirm);
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.journeySetupGoal));
+  });
+
+  it('shows a confirmed goal as ready, and it can still change before the 1st', async () => {
+    withStation({
+      metric_type: 'done',
+      sessions_per_week: 3,
+      minutes_per_session: 20,
+      confirmed_at: '2026-11-14T10:00:00Z',
+    });
+    renderAt(paths.journeySetupConfirm);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: "You're on your way!" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: "Lock it and let's go" })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Change the goal' })).toHaveAttribute(
+      'href',
+      paths.journeySetupGoal,
+    );
+  });
+
+  it('is in Hebrew too', async () => {
+    await i18n.changeLanguage('he');
+    renderAt(paths.journeySetupConfirm);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'מוכנים לדצמבר?' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('switch', { name: /אני בפנים.*מ-1 בדצמבר היעד נעול/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'נועלים ויוצאים לדרך' })).toBeInTheDocument();
+  });
+});
+
+describe('home, before and after the 1st', () => {
+  const confirmedGoal = {
+    metric_type: 'done',
+    sessions_per_week: 3,
+    minutes_per_session: 20,
+    confirmed_at: '2026-11-14T10:00:00Z',
+  };
+
+  it('counts the days left to confirm the goal', async () => {
+    renderAt(paths.home);
+    // 15 November in Jerusalem: 16 days until 1 December.
+    expect(
+      await screen.findByText('Days left to confirm your goal for December: 16'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows a confirmed goal, which can still change', async () => {
+    withStation(confirmedGoal);
+    renderAt(paths.home);
+    expect(
+      await screen.findByRole('heading', { name: 'Your goal is ready. We start on December 1' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Change the goal' })).toBeInTheDocument();
+  });
+
+  it('shows the goal as locked from the 1st', async () => {
+    vi.setSystemTime(new Date('2026-12-02T08:00:00Z'));
+    withStation(confirmedGoal);
+    renderAt(paths.home);
+    expect(
+      await screen.findByRole('heading', { name: 'Your goal for December' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Locked on December 1')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Change the goal' })).not.toBeInTheDocument();
+  });
+
+  it('says plainly that a month not confirmed by the 1st is empty', async () => {
+    vi.setSystemTime(new Date('2026-12-02T08:00:00Z'));
+    withStation({ metric_type: 'done', sessions_per_week: 3, minutes_per_session: 20 });
+    renderAt(paths.home);
+    expect(
+      await screen.findByText(
+        'December stays an empty month: the goal was not confirmed by the 1st.',
+      ),
+    ).toBeInTheDocument();
   });
 });

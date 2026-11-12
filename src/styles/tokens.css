@@ -57,16 +57,60 @@
   --warn-glass: rgba(255, 241, 214, 0.6);
   --warn-ink: #7a4a00;
 
-  /* Skill categories (#51): one gradient per category for its tile. Decorative, the same in both themes */
-  --grad-cat-strength: linear-gradient(135deg, #7b5cf5, #4f2fd6);
-  --grad-cat-outdoor_sports: linear-gradient(135deg, #22d3ee, #0e7c8a);
-  --grad-cat-languages: linear-gradient(135deg, #a98bfa, #6d4aff);
-  --grad-cat-music: linear-gradient(135deg, #d946ef, #7b5cf5);
-  --grad-cat-art_crafts: linear-gradient(135deg, #f472b6, #a855f7);
-  --grad-cat-cooking: linear-gradient(135deg, #f5a524, #e0559a);
-  --grad-cat-brain: linear-gradient(135deg, #6366f1, #22d3ee);
-  --grad-cat-coding: linear-gradient(135deg, #4f2fd6, #06b6d4);
-  --grad-cat-habits: linear-gradient(135deg, #22d3ee, #7b5cf5);
+  /* Skill categories (#51): two colors each, for its tile and icon. Decorative, same in both themes */
+  --cat-strength-from: #7b5cf5;
+  --cat-strength-to: #4f2fd6;
+  --cat-outdoor_sports-from: #22d3ee;
+  --cat-outdoor_sports-to: #0e7c8a;
+  --cat-languages-from: #a98bfa;
+  --cat-languages-to: #6d4aff;
+  --cat-music-from: #d946ef;
+  --cat-music-to: #7b5cf5;
+  --cat-art_crafts-from: #f472b6;
+  --cat-art_crafts-to: #a855f7;
+  --cat-cooking-from: #f5a524;
+  --cat-cooking-to: #e0559a;
+  --cat-brain-from: #6366f1;
+  --cat-brain-to: #22d3ee;
+  --cat-coding-from: #4f2fd6;
+  --cat-coding-to: #06b6d4;
+  --cat-habits-from: #22d3ee;
+  --cat-habits-to: #7b5cf5;
+
+  /* The tile and icon gradient of each category, from its two colors */
+  --grad-cat-strength: linear-gradient(135deg, var(--cat-strength-from), var(--cat-strength-to));
+  --grad-cat-outdoor_sports: linear-gradient(
+    135deg,
+    var(--cat-outdoor_sports-from),
+    var(--cat-outdoor_sports-to)
+  );
+  --grad-cat-languages: linear-gradient(135deg, var(--cat-languages-from), var(--cat-languages-to));
+  --grad-cat-music: linear-gradient(135deg, var(--cat-music-from), var(--cat-music-to));
+  --grad-cat-art_crafts: linear-gradient(
+    135deg,
+    var(--cat-art_crafts-from),
+    var(--cat-art_crafts-to)
+  );
+  --grad-cat-cooking: linear-gradient(135deg, var(--cat-cooking-from), var(--cat-cooking-to));
+  --grad-cat-brain: linear-gradient(135deg, var(--cat-brain-from), var(--cat-brain-to));
+  --grad-cat-coding: linear-gradient(135deg, var(--cat-coding-from), var(--cat-coding-to));
+  --grad-cat-habits: linear-gradient(135deg, var(--cat-habits-from), var(--cat-habits-to));
+
+  /* One color per category, between its two, for what belongs to a challenge (ring, glow, chip
+     icons). It always matches the icon because it is made of the same two colors. */
+  --cat-strength: color-mix(in oklab, var(--cat-strength-from) 55%, var(--cat-strength-to));
+  --cat-outdoor_sports: color-mix(
+    in oklab,
+    var(--cat-outdoor_sports-from) 55%,
+    var(--cat-outdoor_sports-to)
+  );
+  --cat-languages: color-mix(in oklab, var(--cat-languages-from) 55%, var(--cat-languages-to));
+  --cat-music: color-mix(in oklab, var(--cat-music-from) 55%, var(--cat-music-to));
+  --cat-art_crafts: color-mix(in oklab, var(--cat-art_crafts-from) 55%, var(--cat-art_crafts-to));
+  --cat-cooking: color-mix(in oklab, var(--cat-cooking-from) 55%, var(--cat-cooking-to));
+  --cat-brain: color-mix(in oklab, var(--cat-brain-from) 55%, var(--cat-brain-to));
+  --cat-coding: color-mix(in oklab, var(--cat-coding-from) 55%, var(--cat-coding-to));
+  --cat-habits: color-mix(in oklab, var(--cat-habits-from) 55%, var(--cat-habits-to));
 
   /* Moments: sparkle, trophy. Decorative only */
   --gold: #ffc53d;
