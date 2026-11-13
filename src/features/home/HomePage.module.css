@@ -36,3 +36,48 @@
 .primary:active {
   transform: var(--pressed-shift);
 }
+
+.goal {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+/* A small glass pill on the card: days left, or "locked on". */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.secondary {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  color: var(--on-brand);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+}
+
+/* An empty month: said plainly, in the gap color, never red. */
+.empty {
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--warn-glass);
+  color: var(--warn-ink);
+  font-weight: var(--fw-semibold);
+}

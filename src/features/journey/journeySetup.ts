@@ -264,3 +264,13 @@ export async function saveGoal(stationId: string, challenge: string | null, goal
     .eq('id', stationId);
   if (error) throw error;
 }
+
+// Step 3: the explicit confirmation (rule 3). The database stamps the time with app_now(), refuses
+// an incomplete or blocked goal (23514), and refuses everything from the 1st (P0001, the lock).
+export async function confirmGoal(stationId: string) {
+  const { error } = await supabase
+    .from('stations')
+    .update({ confirmed_at: new Date().toISOString() })
+    .eq('id', stationId);
+  if (error) throw error;
+}

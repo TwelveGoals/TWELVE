@@ -6,8 +6,9 @@ import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { hasJourneyStarted, nextJourneyStart } from '@/domain/journeyStart';
 import { useAppNow } from '@/shared/lib/clock';
-import { Icon, type IconName } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { TextField } from '@/shared/ui/TextField';
+import { CATEGORY_ICONS } from './categoryIcons';
 import { defaultGoalText, localName } from './goalText';
 import {
   chooseSkill,
@@ -24,18 +25,6 @@ import styles from './JourneySetup.module.css';
 const OWN = 'own';
 const NAME_MAX = 60;
 const CHALLENGE_MAX = 120;
-
-const CATEGORY_ICONS: Record<string, IconName> = {
-  strength: 'dumbbell',
-  outdoor_sports: 'mountain',
-  languages: 'chat',
-  music: 'music',
-  art_crafts: 'palette',
-  cooking: 'pot',
-  brain: 'brain',
-  coding: 'code',
-  habits: 'sparkle',
-};
 
 // Journey setup, step 1 of 3: the skill for the first month (mockup 4, issue #51).
 // Decisions of 10.11:
