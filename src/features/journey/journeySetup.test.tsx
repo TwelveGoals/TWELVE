@@ -575,7 +575,7 @@ describe('journey setup, step 3', () => {
   it('asks the user to say she understands before locking', async () => {
     renderAt(paths.journeySetupConfirm);
     await confirmTitle();
-    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm. It locks on December 1' }));
     expect(await screen.findByText('Confirm "I\'m in" first.')).toBeInTheDocument();
     expect(writes).toHaveLength(0);
   });
@@ -584,7 +584,7 @@ describe('journey setup, step 3', () => {
     renderAt(paths.journeySetupConfirm);
     await confirmTitle();
     fireEvent.click(understood());
-    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm. It locks on December 1' }));
 
     expect(
       await screen.findByRole('heading', { level: 1, name: "You're on your way!" }),
@@ -607,7 +607,7 @@ describe('journey setup, step 3', () => {
     renderAt(paths.journeySetupConfirm);
     await confirmTitle();
     fireEvent.click(understood());
-    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm. It locks on December 1' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'This goal is not available any more.',
     );
@@ -622,7 +622,7 @@ describe('journey setup, step 3', () => {
     const router = renderAt(paths.journeySetupConfirm);
     await confirmTitle();
     fireEvent.click(understood());
-    fireEvent.click(screen.getByRole('button', { name: "Lock it and let's go" }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm. It locks on December 1' }));
     await waitFor(() => expect(router.state.location.pathname).toBe(paths.journey));
   });
 
@@ -643,7 +643,9 @@ describe('journey setup, step 3', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: "You're on your way!" }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: "Lock it and let's go" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Confirm. It locks on December 1' }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Change the goal' })).toHaveAttribute(
       'href',
       paths.journeySetupGoal,
@@ -659,7 +661,7 @@ describe('journey setup, step 3', () => {
     expect(
       screen.getByRole('switch', { name: /אני בפנים.*מ-1 בדצמבר היעד נעול/ }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'נועלים ויוצאים לדרך' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'אישור. ננעל ב-1 בדצמבר' })).toBeInTheDocument();
   });
 });
 

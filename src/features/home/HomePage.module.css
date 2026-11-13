@@ -22,11 +22,13 @@
   justify-self: start;
   min-height: var(--target-primary);
   padding-inline: var(--sp-7);
-  border: 1px solid var(--glass-line);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--r-btn);
-  background: var(--glass-strong);
-  color: var(--brand-ink);
+  background: var(--on-brand);
+  color: var(--brand);
   font-weight: var(--fw-bold);
+  text-decoration: none;
+  box-shadow: var(--btn-highlight);
 }
 
 .primary:hover {
@@ -35,6 +37,12 @@
 
 .primary:active {
   transform: var(--pressed-shift);
+}
+
+/* Until when the confirmed goal can still change. */
+.note {
+  font-size: var(--fs-label);
+  opacity: 0.9;
 }
 
 .goal {

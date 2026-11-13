@@ -33,6 +33,12 @@ export function HomePage() {
       new Date(`${startsOn}T00:00:00Z`),
     );
   const dayMonth = date({ day: 'numeric', month: 'long' });
+  // The last day the goal can still change: the day before the 1st.
+  const lastDay = new Intl.DateTimeFormat(i18n.language, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(new Date(`${startsOn}T00:00:00Z`).getTime() - 86_400_000));
   const month = date({ month: 'long' });
   const started = journey ? hasJourneyStarted(journey.startsOn, now, timeZone) : false;
   const station = journey?.station;
@@ -73,6 +79,9 @@ export function HomePage() {
       <div className={styles.setup}>
         <h2 className={styles.title}>{t('home.setup.readyTitle', { date: dayMonth })}</h2>
         <p className={styles.goal}>{sentence}</p>
+        <p className={styles.note}>
+          {t('home.setup.changeUntil', { until: lastDay, date: dayMonth })}
+        </p>
         <Link to={paths.journeySetupGoal} className={styles.secondary}>
           {t('home.setup.change')}
         </Link>

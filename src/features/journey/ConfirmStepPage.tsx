@@ -31,7 +31,7 @@ import styles from './ConfirmStep.module.css';
 // - One sentence turns the plan into hours for the month.
 // - A gentle countdown to the lock. The note that the goal can change until then, and that nobody
 //   can change it after, not even the app's admins, sits right above the button.
-// - "I'm in" switch, then "Lock it and let's go". After it: a burst of color and "You're on your way".
+// - "I'm in" switch, then "Confirm. It locks on <date>" (wording of 13.11: the lock is on the 1st). After it: a burst of color and "You're on your way".
 // - Reduced motion: the same screens, still.
 export function ConfirmStepPage() {
   const { t } = useTranslation();
@@ -281,7 +281,7 @@ function Confirm({ journey, library, timeZone }: ConfirmProps) {
           onClick={() => void lock()}
         >
           <Icon name="lock" className={saving ? styles.clack : undefined} />
-          {t('journeySetup.confirm.lock')}
+          {t('journeySetup.confirm.lock', { date: dayMonth })}
         </button>
       </div>
     </section>

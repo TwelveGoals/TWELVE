@@ -245,7 +245,7 @@
       "intro": "The first station of your journey",
       "sessions": "{{n}} sessions a week",
       "minutes": "{{n}} minutes a session",
-      "lock": "Lock it and let's go",
+      "lock": "Confirm. It locks on {{date}}",
       "errors": {
         "blocked": "This goal is not available any more.",
         "backToGoal": "Back to the goal",
@@ -308,7 +308,8 @@
       "change": "Change the goal",
       "lockedTitle": "Your goal for {{month}}",
       "locked": "Locked on {{date}}",
-      "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st."
+      "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st.",
+      "changeUntil": "You can change it until {{until}}. On {{date}} it locks."
     }
   },
   "theme": {
