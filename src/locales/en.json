@@ -209,7 +209,7 @@
       "intro": "Turn {{skill}} into a goal you can check at the end of the month.",
       "challenge": "The challenge",
       "measure": "How will you measure it?",
-      "under": "Under",
+      "under": "Within",
       "atLeast": "At least",
       "unit": "Unit",
       "conditions": "Conditions (optional)",
@@ -269,7 +269,7 @@
   "goal": {
     "chooseLater": "Measure chosen in the next step",
     "summary": "{{metric}} · {{target}}",
-    "under": "under {{value}} {{unit}}",
+    "under": "within {{value}} {{unit}}",
     "atLeast": "at least {{value}} {{unit}}",
     "metrics": {
       "time": "Time to finish",
@@ -319,5 +319,106 @@
     "light": "Light",
     "dark": "Dark",
     "system": "Follow the device"
+  },
+  "log": {
+    "title": "Great session!",
+    "close": "Close",
+    "day": {
+      "label": "Which day?",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "other": "Another day",
+      "pick": "Day of the session"
+    },
+    "minutes": {
+      "question": "How long did you practise in total?",
+      "hint": "The whole session, warm-up included",
+      "unit": "min",
+      "plan": "plan",
+      "timer": "timer",
+      "other": "Other",
+      "custom": "Minutes"
+    },
+    "attempt": {
+      "title": "Did you try the challenge today?",
+      "hint": "Optional. If so, we'll note your result and see if you reached the goal."
+    },
+    "result": {
+      "time": "How long did it take?",
+      "duration": "How long did you hold it?",
+      "count": "How many?",
+      "distance": "How far?",
+      "score": "What was your score?",
+      "weight": "How much weight?",
+      "pace": "What pace?",
+      "done": "Did you do it?",
+      "hint": "Only the attempt itself, without the warm-up"
+    },
+    "wheel": {
+      "hours": "hours",
+      "minutes": "minutes",
+      "seconds": "seconds"
+    },
+    "condition": {
+      "one_go": "In one go, without stopping?",
+      "no_mistakes": "Without mistakes?",
+      "no_help": "Without help or hints?",
+      "witness": "In front of a witness?",
+      "audience_one": "In front of at least {{count}} person?",
+      "audience_other": "In front of at least {{count}} people?"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "feedback": {
+      "reached": "That's the goal!",
+      "numberOk": "This result meets the goal.",
+      "almost": "Your session is saved as usual. The result already meets the goal; what is left: {{missing}}. Next time!",
+      "gap": "Just {{gap}}, and you reach the goal.",
+      "recordGap": "A new best this month! Just {{gap}}, and you reach the goal.",
+      "notYet": "Saved as a practice session. Keep going!"
+    },
+    "gap": {
+      "faster": "{{amount}} faster",
+      "more": "{{amount}} more"
+    },
+    "parts": {
+      "hours_one": "an hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "a minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "a second",
+      "seconds_other": "{{count}} seconds",
+      "and": " and "
+    },
+    "note": {
+      "add": "Add a note",
+      "label": "Note",
+      "hint": "Private, only for you"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "errors": {
+      "closed": "Logging for this month has closed.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "none": {
+      "noJourney": "There's no journey yet, so there's nothing to log.",
+      "setup": "Set up your journey",
+      "beforeStart": "Your journey starts on {{date}}. From then you can log.",
+      "empty": "{{month}} has no goal, so there is nothing to log this month.",
+      "home": "Back home"
+    },
+    "moment": {
+      "weekKicker": "This week, on plan",
+      "weekTitle": "A full week!",
+      "weekText": "{{count}} sessions, just as you planned. That is how a habit is built.",
+      "recordKicker": "New personal best",
+      "recordTitle": "Your best this month!",
+      "recordText": "Just {{gap}}, and you reach the goal.",
+      "reachedKicker": "{{month}} · goal reached",
+      "reachedTitle": "You did it!",
+      "reachedText": "Your {{month}} goal is reached. Every session from now on is a bonus.",
+      "reachedButton": "So good"
+    }
   }
 }

@@ -24,6 +24,8 @@ export type Skill = {
 
 export type Unit = {
   id: string;
+  // seconds, minutes, hours, reps... Practice logging picks its wheels by it (#69).
+  code: string;
   metric_type: string;
   name_he: string;
   name_en: string;
@@ -84,7 +86,7 @@ export function useSkillLibrary(userId: string | undefined) {
             'id, category_id, name_he, name_en, description_he, description_en, default_metric_type, default_target, default_unit_id, status, suggested_by',
           )
           .in('status', ['published', 'pending']),
-        supabase.from('units').select('id, metric_type, name_he, name_en, lower_is_harder'),
+        supabase.from('units').select('id, code, metric_type, name_he, name_en, lower_is_harder'),
       ]);
       if (categories.error) throw categories.error;
       if (skills.error) throw skills.error;

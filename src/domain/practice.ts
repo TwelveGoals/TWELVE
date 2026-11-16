@@ -1,0 +1,126 @@
+// Practice logging (#69): the rules behind the log screen. The database decides the month's result
+// (#67); these mirror it so the screen can answer at once while the user is still typing.
+
+export type GoalNumber = {
+  metricType: string | null;
+  target: number | null;
+  conditions: string[];
+};
+
+export type LogInput = {
+  value: number | null;
+  done: boolean;
+  conditionsMet: string[];
+};
+
+// Whether a measured value reaches the goal's number. "Lower is harder" units, such as time to
+// finish, reach it at or under the target; every other unit at or over it.
+export function meetsNumber(value: number, target: number, lowerIsHarder: boolean) {
+  return lowerIsHarder ? value <= target : value >= target;
+}
+
+// Whether one session meets the whole goal: the number (or "I did it") and every condition.
+// A streak is counted by the database from the days, never from one session.
+export function meetsGoal(goal: GoalNumber, lowerIsHarder: boolean, log: LogInput) {
+  if (!goal.conditions.every((code) => log.conditionsMet.includes(code))) return false;
+  if (goal.metricType === 'done') return log.done;
+  if (goal.metricType === 'streak' || goal.target == null || log.value == null) return false;
+  return meetsNumber(log.value, goal.target, lowerIsHarder);
+}
+
+// How far a value is from the goal's number, always positive; 0 once it is reached.
+export function gapToTarget(value: number, target: number, lowerIsHarder: boolean) {
+  return Math.max(0, lowerIsHarder ? value - target : target - value);
+}
+
+// The better of two values for the goal, or the only one there is.
+export function better(a: number | null, b: number | null, lowerIsHarder: boolean) {
+  if (a == null) return b;
+  if (b == null) return a;
+  return lowerIsHarder ? Math.min(a, b) : Math.max(a, b);
+}
+
+// The best measured value among the month's logs, or null before the first measurement.
+export function bestValue(values: (number | null)[], lowerIsHarder: boolean) {
+  return values.reduce<number | null>((best, value) => better(best, value, lowerIsHarder), null);
+}
+
+// Dates as YYYY-MM-DD, counted in whole days (UTC arithmetic, so no clock change can shift them).
+export function addDays(date: string, days: number) {
+  const next = new Date(`${date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + days);
+  return next.toISOString().slice(0, 10);
+}
+
+// The Sunday that starts a date's week (weeks run Sunday to Saturday, decision of 16.11).
+export function weekStart(date: string) {
+  return addDays(date, -new Date(`${date}T00:00:00Z`).getUTCDay());
+}
+
+// Sessions logged in the week of a given day. Each log is a session, even two on the same day.
+export function sessionsInWeek(days: string[], today: string) {
+  const start = weekStart(today);
+  const end = addDays(start, 6);
+  return days.filter((day) => day >= start && day <= end).length;
+}
+
+// The last day of a station's month.
+export function monthEnd(startsOn: string) {
+  const start = new Date(`${startsOn}T00:00:00Z`);
+  return new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0))
+    .toISOString()
+    .slice(0, 10);
+}
+
+// The days a session can still be logged for: from the 1st of the station's month up to today,
+// while the window is open (until the end of the day after the month ends, rule 4). Newest first.
+export function loggableDays(startsOn: string, today: string) {
+  const end = monthEnd(startsOn);
+  if (today < startsOn || today > addDays(end, 1)) return [];
+  const last = today < end ? today : end;
+  const days: string[] = [];
+  for (let day = last; day >= startsOn; day = addDays(day, -1)) days.push(day);
+  return days;
+}
+
+export type Moment = 'reached' | 'record' | 'week' | null;
+
+// What to celebrate after a save, the biggest first: the goal reached for the first time, a new
+// best for the month, or the week's plan just completed. Everything else gets the quiet moment.
+export function momentAfterLog(input: {
+  reachedBefore: boolean;
+  meetsGoal: boolean;
+  value: number | null;
+  previousBest: number | null;
+  lowerIsHarder: boolean;
+  sessionsBefore: number;
+  sessionsPerWeek: number | null;
+}): Moment {
+  const { value, previousBest, lowerIsHarder } = input;
+  if (input.meetsGoal && !input.reachedBefore) return 'reached';
+  if (
+    !input.reachedBefore &&
+    value != null &&
+    previousBest != null &&
+    better(value, previousBest, lowerIsHarder) === value &&
+    value !== previousBest
+  )
+    return 'record';
+  if (input.sessionsPerWeek && input.sessionsBefore + 1 === input.sessionsPerWeek) return 'week';
+  return null;
+}
+
+// Time and duration goals are entered as two parts on wheels: minutes and seconds, or hours and
+// minutes for an hours unit. The value is stored in the goal's own unit.
+export type ClockUnit = 'seconds' | 'minutes' | 'hours';
+
+export function toClock(value: number, unit: ClockUnit): [number, number] {
+  const total = Math.round(unit === 'seconds' ? value : value * 60);
+  // seconds and minutes units: [minutes, seconds]; hours: [hours, minutes]
+  return [Math.floor(total / 60), total % 60];
+}
+
+export function fromClock(major: number, minor: number, unit: ClockUnit) {
+  const total = major * 60 + minor;
+  return unit === 'seconds' ? total : Math.round((total / 60) * 10000) / 10000;
+}

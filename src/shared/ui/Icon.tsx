@@ -103,6 +103,20 @@ const ICONS = {
     </>
   ),
   moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
+  // Practice logging (#69): log a session, a new best, a full week.
+  plusSpark: (
+    <>
+      <path d="M10 6v12M4 12h12" />
+      <path d="M19 2.5v4M17 4.5h4" />
+    </>
+  ),
+  bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  calendarCheck: (
+    <>
+      <rect x="4" y="5" width="16" height="15" rx="3" />
+      <path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5" />
+    </>
+  ),
   sliders: (
     <>
       <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
