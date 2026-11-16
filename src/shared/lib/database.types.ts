@@ -449,6 +449,15 @@ export type Database = {
         Returns: Json
       }
       is_admin: { Args: never; Returns: boolean }
+      station_pace: {
+        Args: { station_id: string }
+        Returns: {
+          done: number
+          gap: number
+          planned: number
+          tone: string
+        }[]
+      }
       test_clock_status: { Args: never; Returns: Json }
       username_available: { Args: { candidate: string }; Returns: boolean }
     }
