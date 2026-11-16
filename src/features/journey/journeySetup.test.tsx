@@ -233,7 +233,7 @@ describe('journey setup, step 1', () => {
     expect(tile(/Outdoor sports/)).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('radio', { name: 'Running' }));
     expect(screen.getByText('About Running')).toBeInTheDocument();
-    expect(screen.getByText('Time to finish · under 25 minutes')).toBeInTheDocument();
+    expect(screen.getByText('Time to finish · within 25 minutes')).toBeInTheDocument();
     expect(screen.getByText('Suggestion')).toBeInTheDocument();
 
     fireEvent.click(tile(/Strength and flexibility/));
@@ -368,7 +368,7 @@ describe('journey setup, step 1', () => {
     expect(screen.getByText('שלב 1 מתוך 3')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /ספורט בחוץ/ }));
     fireEvent.click(screen.getByRole('radio', { name: 'ריצה' }));
-    expect(screen.getByText('זמן לסיום · פחות מ-25 דקות')).toBeInTheDocument();
+    expect(screen.getByText('זמן לסיום · תוך 25 דקות')).toBeInTheDocument();
   });
 });
 
@@ -419,14 +419,14 @@ describe('journey setup, step 2', () => {
     renderAt(paths.journeySetupGoal);
     await goalTitle();
     fireEvent.click(screen.getByRole('radio', { name: 'Time to finish' }));
-    expect(screen.getByLabelText('Under')).toHaveValue(null);
+    expect(screen.getByLabelText('Within')).toHaveValue(null);
     expect(screen.getByLabelText('Unit')).toHaveValue('u-minutes');
-    fireEvent.change(screen.getByLabelText('Under'), { target: { value: '20' } });
+    fireEvent.change(screen.getByLabelText('Within'), { target: { value: '20' } });
     fireEvent.click(screen.getByRole('button', { name: 'In one go' }));
     fireEvent.click(screen.getByRole('button', { name: 'In front of an audience' }));
     expect(screen.getByLabelText('Audience size, at least')).toHaveValue(20);
     expect(preview()).toHaveTextContent(
-      'About Handstand · under 20 minutes · in one go · in front of at least 20 people',
+      'About Handstand · within 20 minutes · in one go · in front of at least 20 people',
     );
   });
 

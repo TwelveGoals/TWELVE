@@ -50,6 +50,56 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_logs: {
+        Row: {
+          conditions_met: string[]
+          created_at: string
+          done: boolean
+          id: string
+          minutes: number
+          note: string | null
+          practiced_on: string
+          station_id: string
+          updated_at: string
+          user_id: string
+          value: number | null
+        }
+        Insert: {
+          conditions_met?: string[]
+          created_at?: string
+          done?: boolean
+          id?: string
+          minutes: number
+          note?: string | null
+          practiced_on: string
+          station_id: string
+          updated_at?: string
+          user_id: string
+          value?: number | null
+        }
+        Update: {
+          conditions_met?: string[]
+          created_at?: string
+          done?: boolean
+          id?: string
+          minutes?: number
+          note?: string | null
+          practiced_on?: string
+          station_id?: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "practice_logs_station_id_fkey"
+            columns: ["station_id"]
+            isOneToOne: false
+            referencedRelation: "stations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           closed_at: string | null
@@ -335,6 +385,50 @@ export type Database = {
           sort_order?: number
         }
         Relationships: []
+      }
+      weekly_checkins: {
+        Row: {
+          created_at: string
+          feeling: number
+          helped: string | null
+          hindered: string | null
+          id: string
+          journey_id: string
+          updated_at: string
+          user_id: string
+          week_starts_on: string
+        }
+        Insert: {
+          created_at?: string
+          feeling: number
+          helped?: string | null
+          hindered?: string | null
+          id?: string
+          journey_id: string
+          updated_at?: string
+          user_id?: string
+          week_starts_on: string
+        }
+        Update: {
+          created_at?: string
+          feeling?: number
+          helped?: string | null
+          hindered?: string | null
+          id?: string
+          journey_id?: string
+          updated_at?: string
+          user_id?: string
+          week_starts_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekly_checkins_journey_id_fkey"
+            columns: ["journey_id"]
+            isOneToOne: false
+            referencedRelation: "journeys"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

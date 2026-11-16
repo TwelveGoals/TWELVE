@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 import type { GoalFields, Skill, Unit } from './journeySetup';
 
-// A skill's default goal in words, such as "Time to finish · under 25 minutes" (mockup 4).
+// A skill's default goal in words, such as "Time to finish · within 25 minutes" (mockup 4).
 export function defaultGoalText(skill: Skill, units: Unit[], t: TFunction, language: string) {
   const metric = skill.default_metric_type;
   if (!metric) return t('goal.chooseLater');

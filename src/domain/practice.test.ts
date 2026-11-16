@@ -1,0 +1,119 @@
+import {
+  addDays,
+  bestValue,
+  fromClock,
+  gapToTarget,
+  loggableDays,
+  meetsGoal,
+  momentAfterLog,
+  sessionsInWeek,
+  toClock,
+  weekStart,
+} from './practice';
+
+const run = { metricType: 'time', target: 25, conditions: ['one_go'] };
+const log = (value: number | null, conditionsMet: string[] = [], done = false) => ({
+  value,
+  done,
+  conditionsMet,
+});
+
+describe('meetsGoal', () => {
+  it('needs the number and every condition', () => {
+    expect(meetsGoal(run, true, log(24.5, ['one_go']))).toBe(true);
+    expect(meetsGoal(run, true, log(24.5))).toBe(false);
+    expect(meetsGoal(run, true, log(26, ['one_go']))).toBe(false);
+  });
+
+  it('counts exactly the number as reached, both ways', () => {
+    expect(meetsGoal(run, true, log(25, ['one_go']))).toBe(true);
+    expect(meetsGoal({ metricType: 'count', target: 20, conditions: [] }, false, log(20))).toBe(
+      true,
+    );
+    expect(meetsGoal({ metricType: 'count', target: 20, conditions: [] }, false, log(19))).toBe(
+      false,
+    );
+  });
+
+  it('takes "I did it" for a done-or-not goal, and never one session for a streak', () => {
+    const done = { metricType: 'done', target: null, conditions: [] };
+    expect(meetsGoal(done, false, log(null, [], true))).toBe(true);
+    expect(meetsGoal(done, false, log(null))).toBe(false);
+    expect(meetsGoal({ metricType: 'streak', target: 5, conditions: [] }, false, log(9))).toBe(
+      false,
+    );
+  });
+});
+
+describe('numbers', () => {
+  it('measures the gap toward the goal', () => {
+    expect(gapToTarget(26 + 40 / 60, 25, true)).toBeCloseTo(100 / 60);
+    expect(gapToTarget(17, 20, false)).toBe(3);
+    expect(gapToTarget(21, 20, false)).toBe(0);
+  });
+
+  it('finds the best value, lower or higher', () => {
+    expect(bestValue([27, null, 26.5, 29], true)).toBe(26.5);
+    expect(bestValue([12, 15, null], false)).toBe(15);
+    expect(bestValue([null], false)).toBeNull();
+  });
+
+  it('turns time into wheels and back', () => {
+    expect(toClock(26 + 40 / 60, 'minutes')).toEqual([26, 40]);
+    expect(fromClock(26, 40, 'minutes')).toBeCloseTo(26.6667, 4);
+    expect(toClock(95, 'seconds')).toEqual([1, 35]);
+    expect(fromClock(1, 35, 'seconds')).toBe(95);
+    expect(toClock(1.5, 'hours')).toEqual([1, 30]);
+  });
+});
+
+describe('days', () => {
+  it('starts weeks on Sunday', () => {
+    expect(weekStart('2026-12-09')).toBe('2026-12-06');
+    expect(weekStart('2026-12-06')).toBe('2026-12-06');
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+  });
+
+  it('counts every session of the week, two on a day included', () => {
+    const days = ['2026-12-05', '2026-12-06', '2026-12-08', '2026-12-08', '2026-12-13'];
+    expect(sessionsInWeek(days, '2026-12-09')).toBe(3);
+  });
+
+  it('offers the month up to today, and the day after the month ends', () => {
+    expect(loggableDays('2026-12-01', '2026-12-03')).toEqual([
+      '2026-12-03',
+      '2026-12-02',
+      '2026-12-01',
+    ]);
+    expect(loggableDays('2026-12-01', '2027-01-01')[0]).toBe('2026-12-31');
+    expect(loggableDays('2026-12-01', '2027-01-02')).toEqual([]);
+    expect(loggableDays('2026-12-01', '2026-11-30')).toEqual([]);
+  });
+});
+
+describe('momentAfterLog', () => {
+  const base = {
+    reachedBefore: false,
+    meetsGoal: false,
+    value: null,
+    previousBest: 26.5,
+    lowerIsHarder: true,
+    sessionsBefore: 2,
+    sessionsPerWeek: 5,
+  };
+
+  it('celebrates the goal first, then a new best, then a full week', () => {
+    expect(momentAfterLog({ ...base, meetsGoal: true, value: 24, sessionsBefore: 4 })).toBe(
+      'reached',
+    );
+    expect(momentAfterLog({ ...base, value: 26, sessionsBefore: 4 })).toBe('record');
+    expect(momentAfterLog({ ...base, sessionsBefore: 4 })).toBe('week');
+    expect(momentAfterLog(base)).toBeNull();
+  });
+
+  it('does not call the first measurement or a tie a record, nor celebrate the goal twice', () => {
+    expect(momentAfterLog({ ...base, value: 30, previousBest: null })).toBeNull();
+    expect(momentAfterLog({ ...base, value: 26.5 })).toBeNull();
+    expect(momentAfterLog({ ...base, reachedBefore: true, meetsGoal: true, value: 20 })).toBeNull();
+  });
+});
