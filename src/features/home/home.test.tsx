@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { paths } from '@/app/paths';
 import { AppProviders } from '@/app/providers';
@@ -137,6 +137,16 @@ function renderHome() {
 
 const at = (iso: string) => vi.setSystemTime(new Date(iso));
 
+// "3/5": the sessions number is its own element (it bumps after a session), so read the whole line.
+const sessionsLine = (text: string) =>
+  screen.findByText(
+    (_, element) => element?.tagName === 'P' && element.textContent === text,
+    {},
+    {
+      timeout: 3000,
+    },
+  );
+
 // Most checks read the numbers in place: as a user who asked for less motion. One test below
 // lets them count up.
 const originalMatchMedia = window.matchMedia;
@@ -151,6 +161,7 @@ function reducedMotion(reduce: boolean) {
 
 beforeEach(() => {
   reducedMotion(true);
+  sessionStorage.clear();
   seed();
   vi.useFakeTimers({ toFake: ['Date'] });
   // Wednesday 9 December 2026, noon in Jerusalem.
@@ -178,7 +189,7 @@ describe('home, during the month', () => {
     expect(screen.getByText('28:30')).toBeInTheDocument();
     expect(screen.getByText('22')).toBeInTheDocument();
     expect(screen.getByText('days left')).toBeInTheDocument();
-    expect(await screen.findByText('3/5')).toBeInTheDocument();
+    expect(await sessionsLine('3/5')).toBeInTheDocument();
     // 3 sessions of 30 minutes; 5 x 30 minutes a week over 31 days is about 11.1 hours.
     expect(screen.getByText('1.5 / 11.1')).toBeInTheDocument();
   });
@@ -191,7 +202,7 @@ describe('home, during the month', () => {
     );
     renderHome();
     expect(await screen.findByText('22', {}, { timeout: 3000 })).toBeInTheDocument();
-    expect(await screen.findByText('3/5', {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(await sessionsLine('3/5')).toBeInTheDocument();
     expect(await screen.findByText('1.5 / 11.1', {}, { timeout: 3000 })).toBeInTheDocument();
   });
 
@@ -221,7 +232,7 @@ describe('home, during the month', () => {
     pace = [{ planned: 0, done: 0, gap: 0, tone: null }];
     renderHome();
     expect(await screen.findByText('Month 1 of 12 · December')).toBeInTheDocument();
-    expect(await screen.findByText('0/0')).toBeInTheDocument();
+    expect(await sessionsLine('0/0')).toBeInTheDocument();
     expect(screen.queryByText('Your pace')).not.toBeInTheDocument();
   });
 
@@ -233,6 +244,42 @@ describe('home, during the month', () => {
       screen.getByText("This month's goal is reached. Every extra session is a bonus."),
     ).toBeInTheDocument();
     expect(screen.queryByText('Locked on December 1')).not.toBeInTheDocument();
+  });
+
+  it('draws a reached goal in the goal gradient', async () => {
+    seed([{ ...december, result: 'reached' }, january], [log('2026-12-05', 24)]);
+    renderHome();
+    await screen.findByText('Goal reached');
+    const fill = document.querySelector('circle[style]');
+    expect(fill?.getAttribute('style')).toMatch(/stroke: url\("?#goal-ring-/);
+  });
+
+  it('after a session, goes on from what home last showed', async () => {
+    sessionStorage.setItem('twelve:home:st-1', JSON.stringify({ progress: 0.5, done: 2 }));
+    const router = createMemoryRouter(routes, {
+      initialEntries: [{ pathname: paths.home, state: { logged: '2026-12-09' } }],
+    });
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: {
+        session: { user: { id: 'user-1', email_confirmed_at: '2026-11-01T00:00:00Z' } } as Session,
+      },
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.getSession>>);
+    render(
+      <AppProviders>
+        <RouterProvider router={router} />
+      </AppProviders>,
+    );
+    expect(await sessionsLine('3/5')).toBeInTheDocument();
+    // What home shows now is kept for the next time.
+    await waitFor(() =>
+      expect(JSON.parse(sessionStorage.getItem('twelve:home:st-1')!)).toEqual({
+        progress: 0,
+        done: 3,
+      }),
+    );
+    // The state is spent: a reload does not celebrate again.
+    expect(router.state.location.state).toBeNull();
   });
 
   it('shows the 12 stations, this month marked', async () => {
