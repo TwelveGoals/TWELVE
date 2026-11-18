@@ -203,6 +203,10 @@
   --dur-press: 320ms;
   --dur-liquid-lead: 280ms; /* the leading edge of a moving selection */
   --dur-liquid-trail: 460ms; /* the trailing edge: the gap between them is the stretch */
+  /* Entering a screen (18.11): cards one after another, then rings, bars and numbers fill. */
+  --dur-enter: 520ms;
+  --stagger: 60ms; /* between one card and the next; mirrored as STAGGER_MS in motion.ts */
+  --dur-count: 700ms; /* rings, bars and numbers filling; mirrored as COUNT_MS */
 
   /* Layout */
   --sidebar-tablet: 76px;

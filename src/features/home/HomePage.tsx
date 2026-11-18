@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
@@ -29,6 +29,7 @@ import {
   toClock,
 } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
+import { COUNT_MS, STAGGER_MS, useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { type Pace, useCheckinDone, usePace } from './home';
@@ -43,6 +44,8 @@ import styles from './HomePage.module.css';
 // - practice hours; the weekly check-in while it is open (Friday to Tuesday);
 // - on the 1st, a line while last month can still be logged; an empty month said plainly;
 // - the 12 stations strip at the end.
+// Entering (idea 1 of 18.11): the cards come in one after another, then the ring, the hours bar and
+// the numbers fill. Nothing moves for those who asked for less motion.
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const { data: session } = useSession();
@@ -164,6 +167,12 @@ function SetupCard({
 
 const CLOCK_UNITS = new Set(['seconds', 'minutes', 'hours']);
 
+// The place of an element in the entering order (--i, used by .enter and the fills).
+const order = (i: number) => ({ '--i': i }) as CSSProperties;
+
+// When a card's numbers start counting: as the card has nearly arrived.
+const fillDelay = (i: number) => i * STAGGER_MS + COUNT_MS / 3;
+
 function MonthHome({ today, library }: { today: string; library: Library | undefined }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'he' ? 'he' : 'en';
@@ -192,7 +201,7 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
 
   return (
     <div className={styles.page}>
-      <div>
+      <div className={styles.enter} style={order(0)}>
         {current && (
           <p className={styles.kicker}>
             {t('home.month.kicker', { index: current.monthIndex, month })}
@@ -202,7 +211,7 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
       </div>
 
       {previousOpen && previous && (
-        <p className={styles.previous}>
+        <p className={`${styles.previous} ${styles.enter}`} style={order(1)}>
           <Icon name="clock" />
           {t('home.previous', {
             month: formatDay(previous.startsOn, i18n.language, { month: 'long' }),
@@ -220,7 +229,7 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
           journeyStartsOn={status.journeyStartsOn}
         />
       ) : (
-        <div className={styles.empty}>
+        <div className={`${styles.empty} ${styles.enter}`} style={order(1)}>
           <p>{t('home.setup.empty', { month })}</p>
           <p className={styles.emptyNote}>{t('home.emptyNote')}</p>
         </div>
@@ -307,6 +316,13 @@ function MonthCards({
     station.sessionsPerWeek ?? 0,
     station.minutesPerSession ?? 0,
   );
+  const hoursShare = planHours ? Math.min(1, loggedMinutes / 60 / planHours) : 0;
+
+  // The numbers count up as their card arrives.
+  const shownLeft = Math.round(useCountUp(left, fillDelay(2)));
+  const shownDone = Math.round(useCountUp(pace?.done ?? station.logs.length, fillDelay(3)));
+  const shownPlanned = Math.round(useCountUp(pace?.planned ?? 0, fillDelay(3)));
+  const shownHours = Math.round(useCountUp(loggedMinutes / 60, fillDelay(5)) * 10) / 10;
 
   const week = openCheckinWeek(today);
   const weekInJourney =
@@ -315,7 +331,10 @@ function MonthCards({
 
   return (
     <div className={styles.bento}>
-      <div className={`${styles.card} ${styles.wide} ${styles.goalCard}`}>
+      <div
+        className={`${styles.card} ${styles.wide} ${styles.goalCard} ${styles.enter}`}
+        style={order(1)}
+      >
         <GoalRing progress={progress} pop={pop} center={center} label={centerLabel} />
         <div className={styles.goalText}>
           <p className={styles.goalSentence}>{sentence}</p>
@@ -335,17 +354,17 @@ function MonthCards({
         </div>
       </div>
 
-      <div className={styles.card}>
-        <p className={`num ${styles.big}`}>{number(left)}</p>
+      <div className={`${styles.card} ${styles.enter}`} style={order(2)}>
+        <p className={`num ${styles.big}`}>{number(shownLeft)}</p>
         <p className={styles.label}>
           <Icon name="calendar" />
           {left === 0 ? t('home.lastDay') : t('home.daysLeft', { count: left })}
         </p>
       </div>
 
-      <div className={styles.card}>
+      <div className={`${styles.card} ${styles.enter}`} style={order(3)}>
         <p className={`num ${styles.big}`}>
-          {pace ? `${number(pace.done)}/${number(pace.planned)}` : number(station.logs.length)}
+          {pace ? `${number(shownDone)}/${number(shownPlanned)}` : number(shownDone)}
         </p>
         <p className={styles.label}>
           <Icon name="check" />
@@ -353,13 +372,19 @@ function MonthCards({
         </p>
       </div>
 
-      <PaceCard pace={pace} reached={reached} minutes={station.minutesPerSession ?? 0} t={t} />
+      <PaceCard
+        pace={pace}
+        reached={reached}
+        minutes={station.minutesPerSession ?? 0}
+        t={t}
+        style={order(4)}
+      />
 
-      <div className={`${styles.card} ${styles.half}`}>
+      <div className={`${styles.card} ${styles.half} ${styles.enter}`} style={order(5)}>
         <div className={styles.row}>
           <p className={styles.cardTitle}>{t('home.hours.title')}</p>
           <p className={`num ${styles.small}`}>
-            {number(loggedMinutes / 60, 1)} / {number(planHours, 1)}
+            {number(shownHours, 1)} / {number(planHours, 1)}
           </p>
         </div>
         <div
@@ -368,20 +393,17 @@ function MonthCards({
           aria-label={t('home.hours.title')}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={
-            planHours ? Math.round(Math.min(1, loggedMinutes / 60 / planHours) * 100) : 0
-          }
+          aria-valuenow={Math.round(hoursShare * 100)}
         >
-          <i
-            style={{
-              inlineSize: `${planHours ? Math.min(1, loggedMinutes / 60 / planHours) * 100 : 0}%`,
-            }}
-          />
+          <i style={{ inlineSize: `${hoursShare * 100}%`, ...order(5) }} />
         </div>
       </div>
 
       {weekInJourney && checkinDone === false && week && (
-        <div className={`${styles.card} ${styles.wide} ${styles.row}`}>
+        <div
+          className={`${styles.card} ${styles.wide} ${styles.row} ${styles.enter}`}
+          style={order(6)}
+        >
           <div>
             <p className={styles.cardTitle}>{t('home.checkin.title')}</p>
             <p className={styles.muted}>
@@ -412,7 +434,10 @@ function GoalRing({
 }) {
   const length = 2 * Math.PI * 36;
   return (
-    <div className={`${styles.ring} ${pop ? styles.pop : ''}`}>
+    <div
+      className={`${styles.ring} ${pop ? styles.pop : ''}`}
+      style={{ '--ring-length': length.toFixed(1), ...order(1) } as CSSProperties}
+    >
       <svg viewBox="0 0 88 88" aria-hidden="true">
         <circle cx="44" cy="44" r="36" className={styles.ringTrack} />
         <circle
@@ -439,11 +464,13 @@ function PaceCard({
   reached,
   minutes,
   t,
+  style,
 }: {
   pace: Pace | null;
   reached: boolean;
   minutes: number;
   t: TFunction;
+  style: CSSProperties;
 }) {
   if (!reached && (!pace || pace.tone == null)) return null;
   const good = reached || pace!.gap === 0;
@@ -454,7 +481,10 @@ function PaceCard({
       : t(`home.pace.${pace!.tone!}`, { gap: pace!.gap, minutes });
 
   return (
-    <div className={`${styles.card} ${styles.half} ${good ? styles.paceGood : styles.paceGap}`}>
+    <div
+      className={`${styles.card} ${styles.half} ${good ? styles.paceGood : styles.paceGap} ${styles.enter}`}
+      style={style}
+    >
       <p className={styles.paceLabel}>
         <Icon name="clock" />
         {t('home.pace.title')}
@@ -494,7 +524,11 @@ function StationStrip({
   };
 
   return (
-    <section className={styles.card} aria-labelledby="strip-title">
+    <section
+      className={`${styles.card} ${styles.enter}`}
+      style={order(7)}
+      aria-labelledby="strip-title"
+    >
       <h3 id="strip-title" className={styles.cardTitle}>
         {t('home.strip.title')}
       </h3>

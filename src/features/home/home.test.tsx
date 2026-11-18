@@ -137,7 +137,20 @@ function renderHome() {
 
 const at = (iso: string) => vi.setSystemTime(new Date(iso));
 
+// Most checks read the numbers in place: as a user who asked for less motion. One test below
+// lets them count up.
+const originalMatchMedia = window.matchMedia;
+function reducedMotion(reduce: boolean) {
+  window.matchMedia = vi.fn((query: string) => ({
+    matches: reduce && query.includes('reduce'),
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+}
+
 beforeEach(() => {
+  reducedMotion(true);
   seed();
   vi.useFakeTimers({ toFake: ['Date'] });
   // Wednesday 9 December 2026, noon in Jerusalem.
@@ -145,6 +158,7 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
+  window.matchMedia = originalMatchMedia;
   vi.useRealTimers();
   await i18n.changeLanguage('en');
 });
@@ -167,6 +181,18 @@ describe('home, during the month', () => {
     expect(await screen.findByText('3/5')).toBeInTheDocument();
     // 3 sessions of 30 minutes; 5 x 30 minutes a week over 31 days is about 11.1 hours.
     expect(screen.getByText('1.5 / 11.1')).toBeInTheDocument();
+  });
+
+  it('counts the numbers up as the cards come in', async () => {
+    reducedMotion(false);
+    seed(
+      [december, january],
+      [log('2026-12-02', 31), log('2026-12-05', 28.5), log('2026-12-07', null)],
+    );
+    renderHome();
+    expect(await screen.findByText('22', {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('3/5', {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText('1.5 / 11.1', {}, { timeout: 3000 })).toBeInTheDocument();
   });
 
   it('says the pace in the tone of the gap, with a way to log', async () => {
