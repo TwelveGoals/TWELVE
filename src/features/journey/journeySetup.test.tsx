@@ -665,7 +665,7 @@ describe('journey setup, step 3', () => {
   });
 });
 
-describe('home, before and after the 1st', () => {
+describe('home, before the 1st', () => {
   const confirmedGoal = {
     metric_type: 'done',
     sessions_per_week: 3,
@@ -689,26 +689,5 @@ describe('home, before and after the 1st', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Change the goal' })).toBeInTheDocument();
   });
-
-  it('shows the goal as locked from the 1st', async () => {
-    vi.setSystemTime(new Date('2026-12-02T08:00:00Z'));
-    withStation(confirmedGoal);
-    renderAt(paths.home);
-    expect(
-      await screen.findByRole('heading', { name: 'Your goal for December' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Locked on December 1')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Change the goal' })).not.toBeInTheDocument();
-  });
-
-  it('says plainly that a month not confirmed by the 1st is empty', async () => {
-    vi.setSystemTime(new Date('2026-12-02T08:00:00Z'));
-    withStation({ metric_type: 'done', sessions_per_week: 3, minutes_per_session: 20 });
-    renderAt(paths.home);
-    expect(
-      await screen.findByText(
-        'December stays an empty month: the goal was not confirmed by the 1st.',
-      ),
-    ).toBeInTheDocument();
-  });
+  // After the 1st, home shows the month itself: src/features/home/home.test.tsx (#70).
 });

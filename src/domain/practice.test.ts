@@ -1,12 +1,17 @@
 import {
   addDays,
   bestValue,
+  daysLeft,
   fromClock,
   gapToTarget,
+  goalProgress,
   loggableDays,
   meetsGoal,
   momentAfterLog,
+  openCheckinWeek,
+  plannedHours,
   sessionsInWeek,
+  streakDays,
   toClock,
   weekStart,
 } from './practice';
@@ -115,5 +120,52 @@ describe('momentAfterLog', () => {
     expect(momentAfterLog({ ...base, value: 30, previousBest: null })).toBeNull();
     expect(momentAfterLog({ ...base, value: 26.5 })).toBeNull();
     expect(momentAfterLog({ ...base, reachedBefore: true, meetsGoal: true, value: 20 })).toBeNull();
+  });
+});
+
+describe('home (#70)', () => {
+  it('counts a streak in a row or in total', () => {
+    const days = [
+      '2026-12-01',
+      '2026-12-02',
+      '2026-12-02',
+      '2026-12-04',
+      '2026-12-05',
+      '2026-12-06',
+    ];
+    expect(streakDays(days, true)).toBe(3);
+    expect(streakDays(days, false)).toBe(5);
+    expect(streakDays([], true)).toBe(0);
+  });
+
+  it('fills the ring toward the goal', () => {
+    const base = { metricType: 'time', target: 60, lowerIsHarder: true, reached: false };
+    expect(goalProgress({ ...base, best: 120 })).toBe(0.5);
+    expect(goalProgress({ ...base, best: null })).toBe(0);
+    expect(goalProgress({ ...base, best: 60, reached: true })).toBe(1);
+    expect(goalProgress({ ...base, metricType: 'count', lowerIsHarder: false, best: 15 })).toBe(
+      0.25,
+    );
+    expect(goalProgress({ ...base, metricType: 'count', lowerIsHarder: false, best: 90 })).toBe(1);
+    expect(goalProgress({ ...base, metricType: 'done', target: null, best: null })).toBe(0);
+  });
+
+  it('counts the days left in the month', () => {
+    expect(daysLeft('2026-12-01', '2026-12-09')).toBe(22);
+    expect(daysLeft('2026-12-01', '2026-12-31')).toBe(0);
+  });
+
+  it('plans the month in hours', () => {
+    // 5 x 30 minutes a week over 28 days = 20 sessions = 10 hours.
+    expect(plannedHours('2027-02-01', 5, 30)).toBe(10);
+  });
+
+  it('opens the check-in from Friday to the Tuesday after', () => {
+    expect(openCheckinWeek('2026-12-11')).toBe('2026-12-06'); // Friday
+    expect(openCheckinWeek('2026-12-12')).toBe('2026-12-06'); // Saturday
+    expect(openCheckinWeek('2026-12-13')).toBe('2026-12-06'); // Sunday
+    expect(openCheckinWeek('2026-12-15')).toBe('2026-12-06'); // Tuesday
+    expect(openCheckinWeek('2026-12-16')).toBeNull(); // Wednesday
+    expect(openCheckinWeek('2026-12-17')).toBeNull(); // Thursday
   });
 });

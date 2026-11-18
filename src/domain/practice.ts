@@ -124,3 +124,55 @@ export function fromClock(major: number, minor: number, unit: ClockUnit) {
   const total = major * 60 + minor;
   return unit === 'seconds' ? total : Math.round((total / 60) * 10000) / 10000;
 }
+
+// Home (#70) ---------------------------------------------------------------------------------
+
+// Days counted for a streak goal: the longest run of days in a row, or the days in total. Only
+// days with a log that met every condition count (as in the database, #67).
+export function streakDays(days: string[], inARow: boolean) {
+  const unique = [...new Set(days)].sort();
+  if (!inARow) return unique.length;
+  let longest = 0;
+  let run = 0;
+  unique.forEach((day, i) => {
+    run = i > 0 && addDays(unique[i - 1]!, 1) === day ? run + 1 : 1;
+    longest = Math.max(longest, run);
+  });
+  return longest;
+}
+
+// How far the month's best is toward the goal, from 0 to 1, for the ring on home. A lower-is-harder
+// goal (time to finish) fills as the best comes down: the target divided by the best.
+export function goalProgress(input: {
+  metricType: string | null;
+  target: number | null;
+  lowerIsHarder: boolean;
+  best: number | null;
+  reached: boolean;
+}) {
+  const { target, best } = input;
+  if (input.reached) return 1;
+  if (input.metricType === 'done' || !target || best == null || best <= 0) return 0;
+  return Math.min(1, input.lowerIsHarder ? target / best : best / target);
+}
+
+// Days left in the station's month after today; 0 on its last day.
+export function daysLeft(startsOn: string, today: string) {
+  const end = new Date(`${monthEnd(startsOn)}T00:00:00Z`).getTime();
+  return Math.max(0, Math.round((end - new Date(`${today}T00:00:00Z`).getTime()) / 86_400_000));
+}
+
+// The practice hours planned for the whole month: sessions a week x minutes, over its days.
+export function plannedHours(startsOn: string, sessionsPerWeek: number, minutesPerSession: number) {
+  const days = Number(monthEnd(startsOn).slice(8, 10));
+  return (sessionsPerWeek * minutesPerSession * days) / 7 / 60;
+}
+
+// The week whose check-in is open today, by its Sunday: from its Friday until the Tuesday after
+// (decision of 16.11, #67). Null on Wednesday and Thursday.
+export function openCheckinWeek(today: string) {
+  const day = new Date(`${today}T00:00:00Z`).getUTCDay();
+  if (day === 5 || day === 6) return weekStart(today);
+  if (day <= 2) return addDays(weekStart(today), -7);
+  return null;
+}

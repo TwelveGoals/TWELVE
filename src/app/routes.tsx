@@ -15,6 +15,7 @@ import { SignInPage } from '@/features/auth/SignInPage';
 import { SignUpPage } from '@/features/auth/SignUpPage';
 import { TermsPage } from '@/features/auth/TermsPage';
 import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage';
+import { CheckInPage } from '@/features/checkin/CheckInPage';
 import { HomePage } from '@/features/home/HomePage';
 import { ChooseSkillPage } from '@/features/journey/ChooseSkillPage';
 import { ConfirmStepPage } from '@/features/journey/ConfirmStepPage';
@@ -118,6 +119,7 @@ export const routes: RouteObject[] = [
               { path: paths.profile, element: <ProfilePage /> },
               { path: paths.settings, element: <SettingsPage /> },
               { path: paths.logPractice, element: <LogPracticePage /> },
+              { path: paths.checkIn, element: <CheckInPage /> },
               { path: '*', element: <NotFoundPage /> },
             ],
           },
