@@ -200,7 +200,7 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
     today === monthStart && Boolean(previous?.confirmedAt) && previous?.result == null;
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-motion="own">
       <div className={styles.enter} style={order(0)}>
         {current && (
           <p className={styles.kicker}>

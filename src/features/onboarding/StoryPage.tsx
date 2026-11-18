@@ -110,7 +110,7 @@ export function StoryPage() {
   };
 
   return (
-    <section className={styles.story}>
+    <section className={styles.story} data-motion="own">
       <header className={styles.intro}>
         <p className={styles.kicker}>{t('story.kicker')}</p>
         <Typewriter

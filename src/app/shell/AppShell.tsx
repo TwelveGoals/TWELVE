@@ -11,7 +11,10 @@ export function AppShell() {
       <SideNav />
       <main className={styles.main}>
         <div className={styles.content}>
-          <Outlet />
+          {/* Each screen enters: global.css, .screen (idea 1 of 18.11). */}
+          <div className="screen">
+            <Outlet />
+          </div>
         </div>
       </main>
       <TabBar />
