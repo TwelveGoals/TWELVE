@@ -1,6 +1,7 @@
 import {
   addDays,
   bestValue,
+  daysInMonth,
   daysLeft,
   fromClock,
   gapToTarget,
@@ -10,6 +11,8 @@ import {
   momentAfterLog,
   openCheckinWeek,
   plannedHours,
+  reachedOn,
+  roadProgress,
   sessionsInWeek,
   streakDays,
   toClock,
@@ -167,5 +170,34 @@ describe('home (#70)', () => {
     expect(openCheckinWeek('2026-12-15')).toBe('2026-12-06'); // Tuesday
     expect(openCheckinWeek('2026-12-16')).toBeNull(); // Wednesday
     expect(openCheckinWeek('2026-12-17')).toBeNull(); // Thursday
+  });
+});
+
+describe("home as in Miri's demo 5", () => {
+  it('counts the days of the month', () => {
+    expect(daysInMonth('2026-12-01')).toBe(31);
+    expect(daysInMonth('2027-02-01')).toBe(28);
+  });
+
+  it('finds the first day the whole goal was met', () => {
+    const goal = { metricType: 'time', target: 25, conditions: ['one_go'] };
+    const log = (practicedOn: string, value: number, conditionsMet = ['one_go']) => ({
+      practicedOn,
+      value,
+      done: false,
+      conditionsMet,
+    });
+    expect(reachedOn(goal, true, [log('2026-12-09', 24), log('2026-12-04', 24.5, [])])).toBe(
+      '2026-12-09',
+    );
+    expect(reachedOn(goal, true, [log('2026-12-04', 26)])).toBeNull();
+  });
+
+  it('places the best on the road from the first result to the goal', () => {
+    // 29:10 first, 26:40 best, 25:00 goal: 150 of 250 seconds.
+    expect(roadProgress(29 + 10 / 60, 26 + 40 / 60, 25, true)).toBeCloseTo(0.6);
+    expect(roadProgress(10, 15, 20, false)).toBe(0.5);
+    expect(roadProgress(29, 24, 25, true)).toBe(1);
+    expect(roadProgress(25.5, 25.5, 25, true)).toBe(0);
   });
 });

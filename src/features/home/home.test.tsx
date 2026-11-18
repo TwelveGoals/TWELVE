@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { paths } from '@/app/paths';
 import { AppProviders } from '@/app/providers';
@@ -120,32 +120,25 @@ function seed(stations: object[] = [december, january], logs: object[] = []) {
   pace = [{ planned: 5, done: 3, gap: 2, tone: 'balanced' }];
 }
 
-function renderHome() {
+function renderHome(state?: object) {
   vi.mocked(supabase.auth.getSession).mockResolvedValue({
     data: {
       session: { user: { id: 'user-1', email_confirmed_at: '2026-11-01T00:00:00Z' } } as Session,
     },
     error: null,
   } as Awaited<ReturnType<typeof supabase.auth.getSession>>);
-  const router = createMemoryRouter(routes, { initialEntries: [paths.home] });
+  const router = createMemoryRouter(routes, {
+    initialEntries: [state ? { pathname: paths.home, state } : paths.home],
+  });
   render(
     <AppProviders>
       <RouterProvider router={router} />
     </AppProviders>,
   );
+  return router;
 }
 
 const at = (iso: string) => vi.setSystemTime(new Date(iso));
-
-// "3/5": the sessions number is its own element (it bumps after a session), so read the whole line.
-const sessionsLine = (text: string) =>
-  screen.findByText(
-    (_, element) => element?.tagName === 'P' && element.textContent === text,
-    {},
-    {
-      timeout: 3000,
-    },
-  );
 
 // Most checks read the numbers in place: as a user who asked for less motion. One test below
 // lets them count up.
@@ -162,6 +155,7 @@ function reducedMotion(reduce: boolean) {
 beforeEach(() => {
   reducedMotion(true);
   sessionStorage.clear();
+  localStorage.clear();
   seed();
   vi.useFakeTimers({ toFake: ['Date'] });
   // Wednesday 9 December 2026, noon in Jerusalem.
@@ -174,39 +168,74 @@ afterEach(async () => {
   await i18n.changeLanguage('en');
 });
 
-describe('home, during the month', () => {
-  it('shows the locked goal, the best so far, days left and sessions', async () => {
+// Read a whole line, even when part of it is bold.
+const line = (text: string) =>
+  screen.findByText(
+    (_, element) => element?.tagName === 'P' && element.textContent === text,
+    {},
+    { timeout: 3000 },
+  );
+
+describe("home, during the month (Miri's demo 5)", () => {
+  it('shows the challenge, the week on the ring of days, and the road to the goal', async () => {
     seed(
       [december, january],
       [log('2026-12-02', 31), log('2026-12-05', 28.5), log('2026-12-07', null)],
     );
     renderHome();
-    expect(await screen.findByText('Month 1 of 12 · December')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Running' })).toBeInTheDocument();
-    expect(screen.getByText('Run 5 km · within 25 minutes · in one go')).toBeInTheDocument();
-    expect(screen.getByText('Locked on December 1')).toBeInTheDocument();
-    // The best is the lowest time: 28.5 minutes, as on a clock.
+    expect(await screen.findByRole('heading', { level: 2, name: 'Run 5 km' })).toBeInTheDocument();
+    expect(screen.getByText('December · Goal: within 25 minutes, in one go')).toBeInTheDocument();
+    // This week runs from Sunday 6 December: one session so far.
+    expect(
+      screen.getByRole('region', { name: 'December: 1 of 5 sessions this week' }),
+    ).toBeInTheDocument();
+    expect(
+      await line('1 of 5 sessions you planned this week. 4 more to keep to the plan.'),
+    ).toBeInTheDocument();
+    // The road: from the first result (31:00) to the flag (25:00), the best at 28:30.
+    expect(screen.getByText('Your fastest time in December')).toBeInTheDocument();
+    expect(screen.getByText('31:00')).toBeInTheDocument();
     expect(screen.getByText('28:30')).toBeInTheDocument();
-    expect(screen.getByText('22')).toBeInTheDocument();
-    expect(screen.getByText('days left')).toBeInTheDocument();
-    expect(await sessionsLine('3/5')).toBeInTheDocument();
+    expect(screen.getByText('25:00')).toBeInTheDocument();
+    expect(
+      await line('Only 3 minutes and 30 seconds faster, and you reach the goal.'),
+    ).toBeInTheDocument();
     // 3 sessions of 30 minutes; 5 x 30 minutes a week over 31 days is about 11.1 hours.
     expect(screen.getByText('1.5 / 11.1')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'I practised today' })).toHaveAttribute(
+      'href',
+      paths.logPractice,
+    );
   });
 
-  it('counts the numbers up as the cards come in', async () => {
+  it('says when today is logged, and how many are left this week', async () => {
+    seed([december, january], [log('2026-12-07', null), log('2026-12-09', null)]);
+    renderHome();
+    expect(
+      await line(
+        'Your second session this week is logged. 3 more sessions and the week is on plan.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('counts the hours up as the cards come in', async () => {
     reducedMotion(false);
     seed(
       [december, january],
       [log('2026-12-02', 31), log('2026-12-05', 28.5), log('2026-12-07', null)],
     );
     renderHome();
-    expect(await screen.findByText('22', {}, { timeout: 3000 })).toBeInTheDocument();
-    expect(await sessionsLine('3/5')).toBeInTheDocument();
     expect(await screen.findByText('1.5 / 11.1', {}, { timeout: 3000 })).toBeInTheDocument();
   });
 
-  it('says the pace in the tone of the gap, with a way to log', async () => {
+  it('has no result yet before the first attempt', async () => {
+    renderHome();
+    expect(
+      await screen.findByText('No result yet. When you try the challenge, it shows here.'),
+    ).toBeInTheDocument();
+  });
+
+  it('says the pace in the tone of the gap', async () => {
     renderHome();
     expect(
       await screen.findByText(
@@ -214,10 +243,6 @@ describe('home, during the month', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('2 behind')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: "Log today's practice" })).toHaveAttribute(
-      'href',
-      paths.logPractice,
-    );
   });
 
   it('is encouraging when there is no gap', async () => {
@@ -231,55 +256,58 @@ describe('home, during the month', () => {
     at('2026-12-01T10:00:00Z');
     pace = [{ planned: 0, done: 0, gap: 0, tone: null }];
     renderHome();
-    expect(await screen.findByText('Month 1 of 12 · December')).toBeInTheDocument();
-    expect(await sessionsLine('0/0')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('region', { name: 'December: 0 of 5 sessions this week' }),
+    ).toBeInTheDocument();
     expect(screen.queryByText('Your pace')).not.toBeInTheDocument();
   });
 
-  it('celebrates a reached goal', async () => {
-    seed([{ ...december, result: 'reached' }, january], [log('2026-12-05', 24)]);
+  it('marks a reached goal, and the sessions after it as a bonus', async () => {
+    seed(
+      [{ ...december, result: 'reached' }, january],
+      [log('2026-12-05', 24), log('2026-12-08', null)],
+    );
     renderHome();
-    expect(await screen.findByText('Goal reached')).toBeInTheDocument();
+    expect(
+      await line("December's goal is reached. Every session from now on is a bonus."),
+    ).toBeInTheDocument();
+    expect(await line('You reached the goal!')).toBeInTheDocument();
+    expect(screen.getByText('Bonus')).toBeInTheDocument();
     expect(
       screen.getByText("This month's goal is reached. Every extra session is a bonus."),
     ).toBeInTheDocument();
-    expect(screen.queryByText('Locked on December 1')).not.toBeInTheDocument();
   });
 
-  it('draws a reached goal in the goal gradient', async () => {
-    seed([{ ...december, result: 'reached' }, january], [log('2026-12-05', 24)]);
-    renderHome();
-    await screen.findByText('Goal reached');
-    const fill = document.querySelector('circle[style]');
-    expect(fill?.getAttribute('style')).toMatch(/stroke: url\("?#goal-ring-/);
+  it('runs a practice timer, and its minutes go into the log', async () => {
+    const router = renderHome();
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    expect(screen.getByText('The timer is running')).toBeInTheDocument();
+    // The start stays on the device, so the timer survives closing the app.
+    expect(Number(localStorage.getItem('twelve:timer'))).toBeGreaterThan(0);
+
+    at('2026-12-09T10:20:00Z');
+    fireEvent.click(screen.getByRole('button', { name: "I'm done" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.logPractice));
+    expect(localStorage.getItem('twelve:timer')).toBeNull();
+    expect(
+      await screen.findByText('The timer counted the time. You can change it:'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /20\s*timer/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
-  it('after a session, goes on from what home last showed', async () => {
-    sessionStorage.setItem('twelve:home:st-1', JSON.stringify({ progress: 0.5, done: 2 }));
-    const router = createMemoryRouter(routes, {
-      initialEntries: [{ pathname: paths.home, state: { logged: '2026-12-09' } }],
-    });
-    vi.mocked(supabase.auth.getSession).mockResolvedValue({
-      data: {
-        session: { user: { id: 'user-1', email_confirmed_at: '2026-11-01T00:00:00Z' } } as Session,
-      },
-      error: null,
-    } as Awaited<ReturnType<typeof supabase.auth.getSession>>);
-    render(
-      <AppProviders>
-        <RouterProvider router={router} />
-      </AppProviders>,
-    );
-    expect(await sessionsLine('3/5')).toBeInTheDocument();
-    // What home shows now is kept for the next time.
-    await waitFor(() =>
-      expect(JSON.parse(sessionStorage.getItem('twelve:home:st-1')!)).toEqual({
-        progress: 0,
-        done: 3,
-      }),
-    );
+  it('after a session, celebrates once', async () => {
+    seed([december, january], [log('2026-12-09', null)]);
+    const router = renderHome({ logged: '2026-12-09' });
+    expect(
+      await line(
+        'Your first session this week is logged. 4 more sessions and the week is on plan.',
+      ),
+    ).toBeInTheDocument();
     // The state is spent: a reload does not celebrate again.
-    expect(router.state.location.state).toBeNull();
+    await waitFor(() => expect(router.state.location.state).toBeNull());
   });
 
   it('shows the 12 stations, this month marked', async () => {
@@ -306,13 +334,13 @@ describe('the weekly check-in card', () => {
     at('2026-12-11T10:00:00Z');
     rows.weekly_checkins = [{ id: 'c-1' }];
     renderHome();
-    expect(await screen.findByText('Month 1 of 12 · December')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Run 5 km' })).toBeInTheDocument();
     expect(screen.queryByText('Weekly check-in')).not.toBeInTheDocument();
   });
 
   it('is not there on Wednesday', async () => {
     renderHome();
-    expect(await screen.findByText('Month 1 of 12 · December')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Run 5 km' })).toBeInTheDocument();
     expect(screen.queryByText('Weekly check-in')).not.toBeInTheDocument();
   });
 });
@@ -340,12 +368,14 @@ describe('home, other months', () => {
   it('is in Hebrew too', async () => {
     await i18n.changeLanguage('he');
     renderHome();
-    expect(await screen.findByText('חודש 1 מתוך 12 · דצמבר')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Run 5 km' })).toBeInTheDocument();
+    expect(screen.getByText('דצמבר · היעד: תוך 25 דקות, ברצף אחד')).toBeInTheDocument();
     expect(
       await screen.findByText(
         'יש פער של 2 אימונים מהתוכנית. 30 דקות היום סוגרות אותו. היעד נקבע על ידך, ונעול.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'תיעוד אימון היום' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'התאמנתי היום' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'הפעלה' })).toBeInTheDocument();
   });
 });

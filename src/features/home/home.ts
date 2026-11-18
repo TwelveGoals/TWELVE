@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
+import type { CSSProperties } from 'react';
+import type { Library } from '@/features/journey/journeySetup';
 import { practiceRoot } from '@/features/practice/practice';
 import { supabase } from '@/shared/lib/supabase';
 
@@ -40,4 +42,14 @@ export function useCheckinDone(userId: string | undefined, weekStartsOn: string 
       return (data ?? []).length > 0;
     },
   });
+}
+
+// The category's colors for the month view, set on home's layout.
+export function categoryColors(library: Library, skillId: string | null) {
+  const skill = library.skills.find((s) => s.id === skillId);
+  const code = library.categories.find((c) => c.id === skill?.category_id)?.code ?? 'habits';
+  return {
+    '--cat': `var(--cat-${code})`,
+    '--cat-grad': `var(--grad-cat-${code})`,
+  } as CSSProperties;
 }

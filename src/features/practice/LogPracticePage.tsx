@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { type CSSProperties, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
@@ -32,6 +32,7 @@ import { useAppNow } from '@/shared/lib/clock';
 import { Icon } from '@/shared/ui/Icon';
 import { Wheel } from '@/shared/ui/Wheel';
 import { Celebration } from './Celebration';
+import { gapWords as gapWordsOf } from './gapWords';
 import { type PracticeStation, practiceRoot, saveLog, usePracticeStatus } from './practice';
 import styles from './LogPractice.module.css';
 
@@ -125,6 +126,9 @@ function LogForm({
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: session } = useSession();
+  // Minutes counted by home's timer (demo 5), offered first.
+  const location = useLocation();
+  const timerMinutes = (location.state as { timerMinutes?: number } | null)?.timerMinutes ?? null;
 
   const [day, setDay] = useState(choices[0]!.day);
   const { station } = choices.find((choice) => choice.day === day)!;
@@ -141,7 +145,7 @@ function LogForm({
     lower,
   );
 
-  const [minutes, setMinutes] = useState(plan);
+  const [minutes, setMinutes] = useState(timerMinutes ?? plan);
   const [otherMinutes, setOtherMinutes] = useState(false);
   const [attempt, setAttempt] = useState(false);
   const [clock, setClock] = useState<[number, number]>(() =>
@@ -189,28 +193,17 @@ function LogForm({
   const log = { value, done: attempt && done === true, conditionsMet };
   const meets = attempt && meetsGoal(station, lower, log);
 
-  const gapWords = (gap: number) => {
-    if (clockUnit) {
-      const seconds = Math.round(
-        clockUnit === 'seconds' ? gap : clockUnit === 'minutes' ? gap * 60 : gap * 3600,
-      );
-      const parts = [
-        [Math.floor(seconds / 3600), 'hours'],
-        [Math.floor((seconds % 3600) / 60), 'minutes'],
-        [seconds % 60, 'seconds'],
-      ] as const;
-      const amount = parts
-        .filter(([count]) => count > 0)
-        .map(([count, part]) => t(`log.parts.${part}`, { count }))
-        .join(t('log.parts.and'));
-      return lower ? t('log.gap.faster', { amount }) : t('log.gap.more', { amount });
-    }
-    const amount =
-      `${new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 }).format(gap)} ${
-        unit ? localName(unit, language) : ''
-      }`.trim();
-    return lower ? t('log.gap.faster', { amount }) : t('log.gap.more', { amount });
-  };
+  const gapWords = (gap: number) =>
+    gapWordsOf(
+      gap,
+      {
+        clockUnit,
+        lower,
+        unitName: unit ? localName(unit, language) : '',
+        language: i18n.language,
+      },
+      t,
+    );
 
   let feedback: { text: string; good: boolean } | null = null;
   if (attempt && canMeasure) {
@@ -305,7 +298,11 @@ function LogForm({
   const quickDay = day === today ? 'today' : day === yesterday ? 'yesterday' : 'other';
   const [otherDay, setOtherDay] = useState(quickDay === 'other');
 
-  const minuteChips = MINUTES.includes(plan) ? MINUTES : [...MINUTES, plan].sort((a, b) => a - b);
+  const planned = MINUTES.includes(plan) ? MINUTES : [...MINUTES, plan].sort((a, b) => a - b);
+  // With the timer: its minutes first, then the usual ones (as in demo 5).
+  const minuteChips = timerMinutes
+    ? [timerMinutes, ...planned.filter((m) => m !== timerMinutes)].slice(0, 5)
+    : planned;
   const yesNo = (current: boolean | null, set: (v: boolean) => void, label: string) => (
     <div className={styles.yesNo} role="group" aria-label={label}>
       <button type="button" aria-pressed={current === true} onClick={() => set(true)}>
@@ -392,8 +389,14 @@ function LogForm({
 
       <div className={styles.block}>
         <p className={styles.question}>
-          {t('log.minutes.question')}
-          <small>{t('log.minutes.hint')}</small>
+          {timerMinutes ? (
+            t('log.minutes.fromTimer')
+          ) : (
+            <>
+              {t('log.minutes.question')}
+              <small>{t('log.minutes.hint')}</small>
+            </>
+          )}
         </p>
         <div className={styles.chips}>
           {minuteChips.map((option) => (
@@ -408,7 +411,13 @@ function LogForm({
               }}
             >
               <bdi>{option}</bdi>
-              <small>{option === plan ? t('log.minutes.plan') : t('log.minutes.unit')}</small>
+              <small>
+                {option === timerMinutes
+                  ? t('log.minutes.timer')
+                  : option === plan
+                    ? t('log.minutes.plan')
+                    : t('log.minutes.unit')}
+              </small>
             </button>
           ))}
           <button

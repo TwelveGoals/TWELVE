@@ -1,0 +1,573 @@
+/* The month at the top of home, as in Miri's demo 5 (18.11). The category's colors come from home's
+   layout: --cat (a solid color) and --cat-grad (its gradient). */
+
+.enter {
+  animation: enter var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.card {
+  min-width: 0;
+  padding: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+/* The challenge, with the category's icon. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cat-grad) border-box;
+  color: #fff;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--cat) 30%, transparent);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: var(--fw-heavy);
+  line-height: 1.25;
+}
+
+.sub {
+  margin-block-start: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+}
+
+/* The month: a ring of days. */
+.monthCard {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: 10px 16px 14px;
+}
+
+.month {
+  display: block;
+  width: 224px;
+  height: 224px;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+}
+
+.day {
+  fill: color-mix(in srgb, var(--cat) 10%, var(--surface));
+  stroke: color-mix(in srgb, var(--cat) 30%, var(--line));
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+
+.done {
+  fill: var(--cat);
+  stroke: var(--cat);
+}
+
+.future {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--faint) 60%, transparent);
+  stroke-dasharray: 2 2;
+}
+
+.today {
+  stroke: var(--cat);
+  stroke-width: 2.4;
+}
+
+/* A session after the goal was reached: a small gold ring, no words. */
+.bonus {
+  stroke: var(--gold);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 70%, transparent));
+}
+
+.today:not(.done) {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.pop {
+  animation: day-pop 0.8s var(--ease-spring);
+}
+
+@keyframes breathe {
+  50% {
+    fill: color-mix(in srgb, var(--cat) 35%, var(--surface));
+  }
+}
+
+@keyframes day-pop {
+  40% {
+    transform: scale(2.1);
+  }
+}
+
+.glowRing {
+  fill: none;
+  stroke: var(--cat);
+  stroke-width: 10;
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.glowOn {
+  animation: glow 1.4s ease-out;
+}
+
+@keyframes glow {
+  20% {
+    opacity: 0.55;
+  }
+}
+
+.weekLabel {
+  fill: var(--cat);
+  font-size: 15px;
+  font-weight: var(--fw-heavy);
+  letter-spacing: 0.02em;
+}
+
+.ringNum {
+  fill: var(--text);
+  font-size: 46px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bump {
+  animation: bump 0.6s var(--ease-spring);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+.ringSub {
+  fill: var(--muted);
+  font-size: 17px;
+  font-weight: var(--fw-semibold);
+}
+
+/* More sessions than planned this week: a gold star by the number. */
+.extra {
+  fill: var(--gold);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day-pop 0.8s var(--ease-spring);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.keyDone {
+  background: var(--cat);
+}
+
+.keyBonus {
+  background: var(--cat);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.keyNone {
+  border: 1px solid color-mix(in srgb, var(--cat) 30%, var(--line));
+  background: color-mix(in srgb, var(--cat) 14%, var(--surface));
+}
+
+.line {
+  max-width: 32ch;
+  min-height: 44px;
+  margin-block-start: var(--sp-1);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.line b {
+  color: var(--text);
+}
+
+/* The record, the timer and the button, beside the ring from 640. */
+.side {
+  display: grid;
+  gap: var(--card-gap);
+  align-content: start;
+  min-width: 0;
+}
+
+/* The road from the month's first result to the goal's flag. */
+.record {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.recTitle {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+}
+
+.road {
+  position: relative;
+  height: 64px;
+  margin-block-start: 2px;
+  margin-inline: 24px 14px;
+}
+
+.road::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 34px;
+  height: 4px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cat) 30%, transparent) 0 8px,
+    transparent 8px 14px
+  );
+}
+
+.fill {
+  position: absolute;
+  top: 34px;
+  inset-inline-start: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--cat-grad) border-box;
+  transition: inline-size 1s var(--ease-out);
+}
+
+.me {
+  position: absolute;
+  top: 24px;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: -12px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: var(--cat-grad) border-box;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--cat) 50%, transparent);
+  transition: inset-inline-start 1s var(--ease-out);
+}
+
+.me b {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--cat) 45%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cat) 16%, var(--surface));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.me b::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-top-color: color-mix(in srgb, var(--cat) 45%, transparent);
+}
+
+.startVal {
+  position: absolute;
+  top: 46px;
+  inset-inline-start: 0;
+  color: var(--faint);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.flag {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: -4px;
+  color: var(--text);
+}
+
+.flag svg {
+  width: 22px;
+  height: 26px;
+}
+
+.flagCloth {
+  fill: var(--gold);
+  stroke: var(--text);
+}
+
+.flag span {
+  position: absolute;
+  top: 28px;
+  inset-inline-end: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.recNote {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.45;
+}
+
+.recNote b {
+  color: var(--text);
+}
+
+/* The practice timer. */
+.timerCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  transition: box-shadow 0.4s;
+}
+
+.running {
+  box-shadow:
+    var(--shadow),
+    0 0 0 2px color-mix(in srgb, var(--brand) 40%, transparent),
+    0 0 28px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+.running .timer {
+  animation: tick 2s ease-in-out infinite;
+}
+
+@keyframes tick {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.timer {
+  flex: none;
+  width: 86px;
+  height: 86px;
+}
+
+.timerBg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  stroke-width: 8;
+}
+
+.timerFg {
+  fill: none;
+  stroke: url(#home-timer-grad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+.timer text {
+  fill: var(--text);
+  font-size: 18px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.timerInfo {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.timerInfo b {
+  font-size: 15px;
+}
+
+.timerInfo span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.timerBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timerBtns button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-secondary);
+  padding: 0 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.timerBtns .stop {
+  border-color: transparent;
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+}
+
+/* "I practised today". */
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  border-radius: 18px;
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-size: 17px;
+  font-weight: var(--fw-heavy);
+  text-decoration: none;
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--brand) 35%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.primary svg {
+  width: 22px;
+  height: 22px;
+}
+
+.primary:active {
+  transform: var(--pressed-shift);
+}
+
+/* The dot that flies from the button to today, after a session (appended to the page). */
+.flyDot {
+  position: fixed;
+  z-index: 50;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cat-grad, var(--grad-brand)) border-box;
+  box-shadow: 0 0 16px var(--cat, var(--brand));
+  pointer-events: none;
+}
+
+/* A few soft dots in the category's color, rising slowly behind home. */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particles span {
+  position: absolute;
+  bottom: -12px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--cat);
+  opacity: 0;
+  animation: rise-up var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes rise-up {
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -100vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .today:not(.done),
+  .pop,
+  .glowOn,
+  .bump,
+  .extra,
+  .running .timer {
+    animation: none;
+  }
+
+  .particles {
+    display: none;
+  }
+}
