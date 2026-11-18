@@ -208,9 +208,9 @@
   --stagger: 60ms; /* between one card and the next; mirrored as STAGGER_MS in motion.ts */
   --dur-count: 700ms; /* rings, bars and numbers filling; mirrored as COUNT_MS */
   /* The background breathing (idea 2 of 18.11): one way, then back; different so it never repeats. */
-  --dur-breath-1: 23s;
-  --dur-breath-2: 29s;
-  --dur-breath-3: 34s;
+  --dur-breath-1: 11s;
+  --dur-breath-2: 14s;
+  --dur-breath-3: 17s;
 
   /* Layout */
   --sidebar-tablet: 76px;
