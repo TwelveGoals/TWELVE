@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { useProfileThemeSync } from '@/features/settings/themeSync';
+import { Backdrop } from '@/shared/ui/Backdrop';
 import { TestClockBanner } from '@/shared/ui/TestClockBanner';
 
 // Top-level route. App screens render inside AppShell; sign-up and onboarding screens
@@ -9,6 +10,7 @@ export function RootLayout() {
 
   return (
     <>
+      <Backdrop />
       <TestClockBanner />
       <Outlet />
     </>
