@@ -62,7 +62,44 @@ textarea {
 button,
 a,
 [role='button'] {
-  transition: transform var(--dur-press) var(--ease-spring);
+  transition:
+    transform var(--dur-press) var(--ease-spring),
+    translate var(--dur-press) var(--ease-spring);
+}
+
+/* The glass responds (idea 3 of 18.11, shared/lib/glassSheen.ts): a soft light where the pointer
+   is, drawn between the surface and its content; a glass link or button lifts a little. */
+[data-sheen-box] {
+  position: relative;
+}
+
+[data-sheen] {
+  isolation: isolate;
+}
+
+[data-sheen]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--sheen-size) circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    var(--sheen),
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: sheen-in var(--dur-toggle) var(--ease-out);
+}
+
+@keyframes sheen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-lift] {
+  translate: 0 -2px;
 }
 
 button:active,

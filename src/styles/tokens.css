@@ -27,6 +27,9 @@
   --glass: var(--glass-tint);
   --glass-strong: var(--glass-strong-tint);
   --glass-filter: blur(20px) saturate(170%);
+  /* The light that follows the pointer on glass (18.11). */
+  --sheen: color-mix(in srgb, var(--brand) 38%, rgba(255, 255, 255, 0.9));
+  --sheen-size: 220px;
   --glass-bar-filter: blur(24px) saturate(170%);
   --glass-sheet-filter: blur(24px) saturate(170%);
 
@@ -239,6 +242,7 @@
     --glass-strong-tint: rgba(255, 255, 255, 0.12);
     --glass-line: rgba(255, 255, 255, 0.16);
     --glass-highlight: rgba(255, 255, 255, 0.12);
+    --sheen: rgba(255, 255, 255, 0.24);
     --text: #f4f2ff;
     --muted: #c3bde6;
     --faint: #5e5888;
@@ -267,6 +271,7 @@
   --glass-strong-tint: rgba(255, 255, 255, 0.12);
   --glass-line: rgba(255, 255, 255, 0.16);
   --glass-highlight: rgba(255, 255, 255, 0.12);
+  --sheen: rgba(255, 255, 255, 0.24);
   --text: #f4f2ff;
   --muted: #c3bde6;
   --faint: #5e5888;

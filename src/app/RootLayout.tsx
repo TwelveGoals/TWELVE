@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { useProfileThemeSync } from '@/features/settings/themeSync';
+import { useGlassSheen } from '@/shared/lib/glassSheen';
 import { Backdrop } from '@/shared/ui/Backdrop';
 import { TestClockBanner } from '@/shared/ui/TestClockBanner';
 
@@ -7,6 +8,7 @@ import { TestClockBanner } from '@/shared/ui/TestClockBanner';
 // (coming in later sprints) render here without the navigation.
 export function RootLayout() {
   useProfileThemeSync();
+  useGlassSheen();
 
   return (
     <>
