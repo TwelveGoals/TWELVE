@@ -239,7 +239,7 @@ describe("home, during the month (Miri's demo 5)", () => {
     renderHome();
     expect(
       await screen.findByText(
-        "You're 2 sessions behind your plan. 30 minutes today closes the gap. You set this goal, so keep it.",
+        "You're 2 sessions behind your plan. 30 minutes today makes it smaller. You set this goal, so keep it.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('2 behind')).toBeInTheDocument();
@@ -368,11 +368,15 @@ describe('home, other months', () => {
   it('is in Hebrew too', async () => {
     await i18n.changeLanguage('he');
     renderHome();
-    expect(await screen.findByRole('heading', { level: 2, name: 'Run 5 km' })).toBeInTheDocument();
+    // Her words are in English: the title comes from the library, her words kept beside it (19.11).
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'ריצת 5 ק״מ' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Run 5 km', { selector: 'bdi' })).toBeInTheDocument();
     expect(screen.getByText('דצמבר · היעד: תוך 25 דקות, ברצף אחד')).toBeInTheDocument();
     expect(
       await screen.findByText(
-        'יש פער של 2 אימונים מהתוכנית. 30 דקות היום סוגרות אותו. היעד נקבע על ידך, ונעול.',
+        'יש פער של 2 אימונים מהתוכנית. 30 דקות היום מקטינות אותו. היעד נקבע על ידך, ונעול.',
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'התאמנתי היום' })).toBeInTheDocument();

@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
-import { goalSentence, localName } from '@/features/journey/goalText';
+import { goalSentence, challengeIn } from '@/features/journey/goalText';
 import {
   type Library,
   type SetupJourney,
@@ -87,13 +87,7 @@ function challengeOf(
   language: string,
 ) {
   const skill = library.skills.find((s) => s.id === station.skillId);
-  return (
-    station.challenge ??
-    (skill
-      ? ((language === 'he' ? skill.description_he : skill.description_en) ??
-        localName(skill, language))
-      : '')
-  );
+  return challengeIn(station.challenge, skill, language).title;
 }
 
 // Before the 1st (decisions of 10.11 and 12.11): an invitation to set up the first month with the
@@ -277,7 +271,7 @@ function MonthCards({
         style={order(5)}
       />
 
-      <div className={`${styles.card} ${styles.enter}`} style={order(6)}>
+      <div data-slot="hours" className={`${styles.card} ${styles.enter}`} style={order(6)}>
         <div className={styles.row}>
           <p className={styles.cardTitle}>{t('home.hours.title')}</p>
           <p className={`num ${styles.small}`}>
@@ -298,6 +292,7 @@ function MonthCards({
 
       {weekInJourney && checkinDone === false && week && (
         <div
+          data-slot="checkin"
           className={`${styles.card} ${styles.wide} ${styles.row} ${styles.enter}`}
           style={order(7)}
         >
@@ -342,6 +337,7 @@ function PaceCard({
 
   return (
     <div
+      data-slot="pace"
       className={`${styles.card} ${good ? styles.paceGood : styles.paceGap} ${styles.enter}`}
       style={style}
     >
@@ -380,6 +376,7 @@ function StationStrip({
 
   return (
     <section
+      data-slot="strip"
       className={`${styles.card} ${styles.strip} ${styles.enter}`}
       style={order(8)}
       aria-labelledby="strip-title"

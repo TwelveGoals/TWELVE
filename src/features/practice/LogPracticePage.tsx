@@ -6,7 +6,7 @@ import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { CATEGORY_ICONS } from '@/features/journey/categoryIcons';
-import { goalConditions, goalSentence, localName } from '@/features/journey/goalText';
+import { challengeIn, goalConditions, goalSentence, localName } from '@/features/journey/goalText';
 import {
   journeyKey,
   type Library,
@@ -32,6 +32,7 @@ import { useAppNow } from '@/shared/lib/clock';
 import { Icon } from '@/shared/ui/Icon';
 import { Wheel } from '@/shared/ui/Wheel';
 import { Celebration } from './Celebration';
+import { LogSheet } from './LogSheet';
 import { gapWords as gapWordsOf } from './gapWords';
 import { type PracticeStation, practiceRoot, saveLog, usePracticeStatus } from './practice';
 import styles from './LogPractice.module.css';
@@ -59,7 +60,7 @@ export function LogPracticePage() {
   const { data: status } = usePracticeStatus(session, monthStart);
 
   const heading = <h1 className={styles.kicker}>{t('nav.logPractice')}</h1>;
-  if (!status || !library) return <section className={styles.page}>{heading}</section>;
+  if (!status || !library) return <LogSheet>{heading}</LogSheet>;
 
   const choices = [status.current, status.previous]
     .filter((station): station is PracticeStation => Boolean(station?.confirmedAt))
@@ -86,7 +87,7 @@ export function LogPracticePage() {
       link = { to: paths.home, label: t('log.none.home') };
     }
     return (
-      <section className={styles.page}>
+      <LogSheet>
         {heading}
         <div className={styles.none}>
           <p>{text}</p>
@@ -94,15 +95,15 @@ export function LogPracticePage() {
             {link.label}
           </Link>
         </div>
-      </section>
+      </LogSheet>
     );
   }
 
   return (
-    <section className={styles.page}>
+    <LogSheet>
       {heading}
       <LogForm choices={choices} today={today} library={library} />
-    </section>
+    </LogSheet>
   );
 }
 
@@ -167,12 +168,7 @@ function LogForm({
     '--cat': `var(--cat-${code})`,
     '--cat-grad': `var(--grad-cat-${code})`,
   } as CSSProperties;
-  const challenge =
-    station.challenge ??
-    (skill
-      ? ((language === 'he' ? skill.description_he : skill.description_en) ??
-        localName(skill, language))
-      : '');
+  const { title: challenge, own } = challengeIn(station.challenge, skill, language);
   const month = new Intl.DateTimeFormat(i18n.language, { month: 'long', timeZone: 'UTC' }).format(
     new Date(`${station.startsOn}T00:00:00Z`),
   );
@@ -325,10 +321,12 @@ function LogForm({
           <p className={styles.goal}>
             {goalSentence(challenge, station, library.units, t, language)}
           </p>
+          {own && (
+            <p className={styles.own}>
+              “<bdi>{own}</bdi>”
+            </p>
+          )}
         </div>
-        <Link to={paths.home} className={styles.close} aria-label={t('log.close')}>
-          <Icon name="x" />
-        </Link>
       </div>
 
       <div className={styles.block}>

@@ -571,3 +571,12 @@
     display: none;
   }
 }
+
+/* The user's own words, kept as written when the app is in the other language (19.11). */
+.own {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  unicode-bidi: isolate;
+}
