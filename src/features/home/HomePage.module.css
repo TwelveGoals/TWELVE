@@ -89,3 +89,410 @@
   color: var(--warn-ink);
   font-weight: var(--fw-semibold);
 }
+
+/* ---- The month (#70): the responsive mockup, design system 2.0 ---- */
+.page {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.skill {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+/* On the 1st, while last month can still be logged. */
+.previous {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.previous svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.emptyNote {
+  margin-block-start: var(--sp-3);
+  color: var(--text);
+  font-weight: var(--fw-regular);
+}
+
+/* Bento: two columns on a phone, four from 640. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.wide,
+.half {
+  grid-column: 1 / -1;
+}
+
+@container app (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .half,
+  .goalCard {
+    grid-column: span 2;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.cardTitle {
+  font-weight: var(--fw-bold);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.big {
+  font-size: var(--fs-number);
+  line-height: 1;
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* The goal, with the ring of the month's best. */
+.goalCard {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+}
+
+.goalText {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: start;
+  min-width: 0;
+}
+
+.goalSentence {
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chipSuccess {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ringTrack,
+.ringFill {
+  fill: none;
+  stroke-width: 9;
+}
+
+.ringTrack {
+  stroke: var(--glass-strong);
+}
+
+.ringFill {
+  stroke: var(--brand);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-liquid-trail) var(--ease-out);
+}
+
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.ringCenter b {
+  font-size: var(--fs-subheading);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ringCenter span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+/* After an ordinary session: the ring pops once (#69). */
+.pop {
+  animation: pop var(--dur-pop) var(--ease-spring);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+
+  .ringFill {
+    transition: none;
+  }
+}
+
+/* Your pace: amber gold for a gap, sea blue on track; never red. */
+.paceGap {
+  background: var(--warn-glass);
+}
+
+.paceGood {
+  background: var(--accent-soft);
+}
+
+.paceLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.paceGap .paceLabel {
+  color: var(--warn-ink);
+}
+
+.paceGood .paceLabel {
+  color: var(--accent-ink);
+}
+
+.paceLabel svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gapChip {
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.logButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--btn-highlight);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.logButton:hover,
+.secondaryButton:hover {
+  filter: var(--hover-filter);
+}
+
+.logButton:active,
+.secondaryButton:active {
+  transform: var(--pressed-shift);
+}
+
+/* Practice hours. */
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+}
+
+/* The 12 stations: six in a row on a phone, all twelve from 640. */
+.stations {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container app (min-width: 640px) {
+  .stations {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+.station[data-state='reached'] .dot {
+  background: var(--grad-brand);
+  box-shadow: none;
+  color: var(--on-brand);
+}
+
+.station[data-state='missed'] .dot {
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1.5px var(--warn);
+  color: var(--warn-ink);
+}
+
+.station[data-state='current'] .dot {
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 2.5px var(--brand);
+  color: var(--brand-ink);
+}
+
+.station[data-state='empty'] .dot {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--line);
+  color: var(--faint);
+}
+
+.stationMonth {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.station[data-state='current'] .stationMonth {
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}

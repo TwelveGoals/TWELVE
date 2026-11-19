@@ -1,81 +1,139 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
+import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { goalSentence, localName } from '@/features/journey/goalText';
-import { useJourneyStatus, useSkillLibrary } from '@/features/journey/journeySetup';
-import { daysUntil, hasJourneyStarted, nextJourneyStart } from '@/domain/journeyStart';
+import {
+  type Library,
+  type SetupJourney,
+  useJourneyStatus,
+  useSkillLibrary,
+} from '@/features/journey/journeySetup';
+import {
+  type JourneyMonth,
+  type PracticeStation,
+  usePracticeStatus,
+} from '@/features/practice/practice';
+import { daysUntil, localDate, nextJourneyStart } from '@/domain/journeyStart';
+import {
+  addDays,
+  bestValue,
+  type ClockUnit,
+  daysLeft,
+  goalProgress,
+  openCheckinWeek,
+  plannedHours,
+  streakDays,
+  toClock,
+} from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
 import { Icon } from '@/shared/ui/Icon';
-import { PlaceholderPage } from '@/shared/ui/PlaceholderPage';
+import { PageHeader } from '@/shared/ui/PageHeader';
+import { type Pace, useCheckinDone, usePace } from './home';
 import styles from './HomePage.module.css';
 
-// Placeholder: the real home screen is built in sprint 4. Until then one card shows where the first
-// month stands (decisions of 10.11 and 12.11):
-// - not confirmed yet: an invitation to set it up, with the days left to confirm it;
-// - confirmed, before the 1st: the goal, which can still change;
-// - from the 1st: the goal, locked; or an empty month if it was not confirmed in time.
+// Home (#70, decisions of 18.11, Odelya). Before the journey starts: the setup card of #64 and #66.
+// From the 1st, the current month as in the responsive mockup, without the aside (the milestone
+// feed and the cohort come in sprint 6) and without the daily bars:
+// - the goal, with a ring of the month's best toward it, which pops after an ordinary session;
+// - days left and sessions so far; "your pace" with one wording per tone (rule 6), on track in the
+//   success color, and none on the 1st;
+// - practice hours; the weekly check-in while it is open (Friday to Tuesday);
+// - on the 1st, a line while last month can still be logged; an empty month said plainly;
+// - the 12 stations strip at the end.
 export function HomePage() {
   const { t, i18n } = useTranslation();
-  const language = i18n.language === 'he' ? 'he' : 'en';
   const { data: session } = useSession();
   const { data: status } = useJourneyStatus(session);
   const { data: library } = useSkillLibrary(session?.user.id);
   const appNow = useAppNow();
 
-  if (!status) return <PlaceholderPage title={t('nav.home')} />;
+  const title = <PageHeader title={t('nav.home')} />;
+  if (!status) return title;
 
   const { journey, timeZone } = status;
   const now = appNow();
-  const startsOn = journey?.startsOn ?? nextJourneyStart(now, timeZone);
-  const date = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' }).format(
-      new Date(`${startsOn}T00:00:00Z`),
-    );
-  const dayMonth = date({ day: 'numeric', month: 'long' });
-  // The last day the goal can still change: the day before the 1st.
-  const lastDay = new Intl.DateTimeFormat(i18n.language, {
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  }).format(new Date(new Date(`${startsOn}T00:00:00Z`).getTime() - 86_400_000));
-  const month = date({ month: 'long' });
-  const started = journey ? hasJourneyStarted(journey.startsOn, now, timeZone) : false;
-  const station = journey?.station;
-  const confirmed = Boolean(station?.confirmedAt);
+  const today = localDate(now, timeZone);
 
-  let sentence = '';
-  if (station && library) {
-    const skill = library.skills.find((s) => s.id === station.skillId);
-    const challenge =
-      station.challenge ??
-      (skill
-        ? ((language === 'he' ? skill.description_he : skill.description_en) ??
-          localName(skill, language))
-        : '');
-    sentence = goalSentence(challenge, station, library.units, t, language);
+  if (!journey || today < journey.startsOn) {
+    const startsOn = journey?.startsOn ?? nextJourneyStart(now, timeZone);
+    return (
+      <>
+        {title}
+        <SetupCard
+          journey={journey}
+          startsOn={startsOn}
+          daysLeft={daysUntil(startsOn, now, timeZone)}
+          library={library}
+          language={i18n.language}
+        />
+      </>
+    );
   }
 
-  let card;
-  if (started && confirmed) {
-    card = (
-      <div className={styles.setup}>
-        <h2 className={styles.title}>{t('home.setup.lockedTitle', { month })}</h2>
-        <p className={styles.goal}>{sentence}</p>
-        <p className={styles.badge}>
-          <Icon name="lock" />
-          {t('home.setup.locked', { date: dayMonth })}
-        </p>
-      </div>
-    );
-  } else if (started) {
-    card = (
-      <div className={styles.empty}>
-        <p>{t('home.setup.empty', { month })}</p>
-      </div>
-    );
-  } else if (confirmed) {
-    card = (
+  return (
+    <>
+      {title}
+      <MonthHome today={today} library={library} />
+    </>
+  );
+}
+
+// Formats a date of the form YYYY-MM-DD, read as a calendar day (no time zone shift).
+function formatDay(day: string, language: string, options: Intl.DateTimeFormatOptions) {
+  return new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
+    new Date(`${day}T00:00:00Z`),
+  );
+}
+
+// The challenge in words: the user's own wording, or the skill's description.
+function challengeOf(
+  station: { challenge: string | null; skillId: string | null },
+  library: Library,
+  language: string,
+) {
+  const skill = library.skills.find((s) => s.id === station.skillId);
+  return (
+    station.challenge ??
+    (skill
+      ? ((language === 'he' ? skill.description_he : skill.description_en) ??
+        localName(skill, language))
+      : '')
+  );
+}
+
+// Before the 1st (decisions of 10.11 and 12.11): an invitation to set up the first month with the
+// days left to confirm it, or the confirmed goal, which can still change until the day before.
+function SetupCard({
+  journey,
+  startsOn,
+  daysLeft: left,
+  library,
+  language,
+}: {
+  journey: SetupJourney | null;
+  startsOn: string;
+  daysLeft: number;
+  library: Library | undefined;
+  language: string;
+}) {
+  const { t, i18n } = useTranslation();
+  const lang = language === 'he' ? 'he' : 'en';
+  const dayMonth = formatDay(startsOn, i18n.language, { day: 'numeric', month: 'long' });
+  const month = formatDay(startsOn, i18n.language, { month: 'long' });
+  const station = journey?.station;
+
+  if (station?.confirmedAt) {
+    const lastDay = formatDay(addDays(startsOn, -1), i18n.language, {
+      day: 'numeric',
+      month: 'long',
+    });
+    const sentence = library
+      ? goalSentence(challengeOf(station, library, lang), station, library.units, t, lang)
+      : '';
+    return (
       <div className={styles.setup}>
         <h2 className={styles.title}>{t('home.setup.readyTitle', { date: dayMonth })}</h2>
         <p className={styles.goal}>{sentence}</p>
@@ -87,21 +145,384 @@ export function HomePage() {
         </Link>
       </div>
     );
-  } else {
-    card = (
-      <div className={styles.setup}>
-        <h2 className={styles.title}>{t('journeySetup.startsOn', { date: dayMonth })}</h2>
-        <p>{t('home.setup.text')}</p>
-        <p className={styles.badge}>
-          <Icon name="calendar" />
-          {t('home.setup.daysLeft', { month, count: daysUntil(startsOn, now, timeZone) })}
-        </p>
-        <Link to={paths.journeySetup} className={styles.primary}>
-          {journey ? t('home.setup.continue') : t('home.setup.start')}
-        </Link>
-      </div>
-    );
   }
 
-  return <PlaceholderPage title={t('nav.home')}>{card}</PlaceholderPage>;
+  return (
+    <div className={styles.setup}>
+      <h2 className={styles.title}>{t('journeySetup.startsOn', { date: dayMonth })}</h2>
+      <p>{t('home.setup.text')}</p>
+      <p className={styles.badge}>
+        <Icon name="calendar" />
+        {t('home.setup.daysLeft', { month, count: left })}
+      </p>
+      <Link to={paths.journeySetup} className={styles.primary}>
+        {journey ? t('home.setup.continue') : t('home.setup.start')}
+      </Link>
+    </div>
+  );
+}
+
+const CLOCK_UNITS = new Set(['seconds', 'minutes', 'hours']);
+
+function MonthHome({ today, library }: { today: string; library: Library | undefined }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'he' ? 'he' : 'en';
+  const { data: session } = useSession();
+  const monthStart = `${today.slice(0, 8)}01`;
+  const { data: status } = usePracticeStatus(session, monthStart);
+  const current = status?.current ?? null;
+  const confirmed = current?.confirmedAt ? current : null;
+  const { data: pace } = usePace(confirmed?.id);
+
+  // A session just logged (the log screen sends { logged }): the ring pops once.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [pop] = useState(() => Boolean((location.state as { logged?: string } | null)?.logged));
+  useEffect(() => {
+    if (pop) void navigate(location.pathname, { replace: true, state: null });
+  }, [pop, navigate, location.pathname]);
+
+  if (!status || !library) return null;
+
+  const month = formatDay(monthStart, i18n.language, { month: 'long' });
+  const skill = library.skills.find((s) => s.id === current?.skillId);
+  const previous = status.previous;
+  const previousOpen =
+    today === monthStart && Boolean(previous?.confirmedAt) && previous?.result == null;
+
+  return (
+    <div className={styles.page}>
+      <div>
+        {current && (
+          <p className={styles.kicker}>
+            {t('home.month.kicker', { index: current.monthIndex, month })}
+          </p>
+        )}
+        <h2 className={styles.skill}>{skill ? localName(skill, lang) : month}</h2>
+      </div>
+
+      {previousOpen && previous && (
+        <p className={styles.previous}>
+          <Icon name="clock" />
+          {t('home.previous', {
+            month: formatDay(previous.startsOn, i18n.language, { month: 'long' }),
+          })}
+        </p>
+      )}
+
+      {confirmed ? (
+        <MonthCards
+          station={confirmed}
+          today={today}
+          library={library}
+          pace={pace ?? null}
+          pop={pop}
+          journeyStartsOn={status.journeyStartsOn}
+        />
+      ) : (
+        <div className={styles.empty}>
+          <p>{t('home.setup.empty', { month })}</p>
+          <p className={styles.emptyNote}>{t('home.emptyNote')}</p>
+        </div>
+      )}
+
+      <StationStrip months={status.months} monthStart={monthStart} t={t} />
+    </div>
+  );
+}
+
+function MonthCards({
+  station,
+  today,
+  library,
+  pace,
+  pop,
+  journeyStartsOn,
+}: {
+  station: PracticeStation;
+  today: string;
+  library: Library;
+  pace: Pace | null;
+  pop: boolean;
+  journeyStartsOn: string | null;
+}) {
+  const { t, i18n } = useTranslation();
+  const { data: session } = useSession();
+  const lang = i18n.language === 'he' ? 'he' : 'en';
+  const number = (value: number, digits = 0) =>
+    new Intl.NumberFormat(i18n.language, { maximumFractionDigits: digits }).format(value);
+  const unit = library.units.find((u) => u.id === station.unitId);
+  const lower = unit?.lower_is_harder ?? false;
+  const reached = station.result === 'reached';
+
+  // The month's best toward the goal.
+  const qualifying = station.logs.filter((log) =>
+    station.conditions.every((c) => log.conditionsMet.includes(c)),
+  );
+  const best =
+    station.metricType === 'streak'
+      ? streakDays(
+          qualifying.map((log) => log.practicedOn),
+          unit?.code === 'days_in_a_row',
+        )
+      : bestValue(
+          station.logs.map((log) => log.value),
+          lower,
+        );
+  const progress = goalProgress({
+    metricType: station.metricType,
+    target: station.target,
+    lowerIsHarder: lower,
+    best,
+    reached,
+  });
+  let center: string;
+  let centerLabel = t('home.goal.best');
+  if (station.metricType === 'done') {
+    center = reached ? '✓' : '–';
+    centerLabel = reached ? t('home.goal.done') : t('home.goal.notYet');
+  } else if (best == null) {
+    center = '–';
+  } else if (station.metricType === 'streak') {
+    center = number(best);
+    centerLabel = t('home.goal.days');
+  } else if (unit && CLOCK_UNITS.has(unit.code)) {
+    const [major, minor] = toClock(best, unit.code as ClockUnit);
+    center = `${major}:${String(minor).padStart(2, '0')}`;
+  } else {
+    center = number(best, 2);
+  }
+
+  const sentence = goalSentence(
+    challengeOf(station, library, lang),
+    station,
+    library.units,
+    t,
+    lang,
+  );
+  const left = daysLeft(station.startsOn, today);
+  const loggedMinutes = station.logs.reduce((sum, log) => sum + log.minutes, 0);
+  const planHours = plannedHours(
+    station.startsOn,
+    station.sessionsPerWeek ?? 0,
+    station.minutesPerSession ?? 0,
+  );
+
+  const week = openCheckinWeek(today);
+  const weekInJourney =
+    week != null && journeyStartsOn != null && addDays(week, 6) >= journeyStartsOn;
+  const { data: checkinDone } = useCheckinDone(session?.user.id, weekInJourney ? week : null);
+
+  return (
+    <div className={styles.bento}>
+      <div className={`${styles.card} ${styles.wide} ${styles.goalCard}`}>
+        <GoalRing progress={progress} pop={pop} center={center} label={centerLabel} />
+        <div className={styles.goalText}>
+          <p className={styles.goalSentence}>{sentence}</p>
+          {reached ? (
+            <p className={`${styles.chip} ${styles.chipSuccess}`}>
+              <Icon name="trophy" />
+              {t('home.goal.reached')}
+            </p>
+          ) : (
+            <p className={styles.chip}>
+              <Icon name="lock" />
+              {t('home.setup.locked', {
+                date: formatDay(station.startsOn, i18n.language, { day: 'numeric', month: 'long' }),
+              })}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className={styles.card}>
+        <p className={`num ${styles.big}`}>{number(left)}</p>
+        <p className={styles.label}>
+          <Icon name="calendar" />
+          {left === 0 ? t('home.lastDay') : t('home.daysLeft', { count: left })}
+        </p>
+      </div>
+
+      <div className={styles.card}>
+        <p className={`num ${styles.big}`}>
+          {pace ? `${number(pace.done)}/${number(pace.planned)}` : number(station.logs.length)}
+        </p>
+        <p className={styles.label}>
+          <Icon name="check" />
+          {t('home.sessions')}
+        </p>
+      </div>
+
+      <PaceCard pace={pace} reached={reached} minutes={station.minutesPerSession ?? 0} t={t} />
+
+      <div className={`${styles.card} ${styles.half}`}>
+        <div className={styles.row}>
+          <p className={styles.cardTitle}>{t('home.hours.title')}</p>
+          <p className={`num ${styles.small}`}>
+            {number(loggedMinutes / 60, 1)} / {number(planHours, 1)}
+          </p>
+        </div>
+        <div
+          className={styles.bar}
+          role="progressbar"
+          aria-label={t('home.hours.title')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={
+            planHours ? Math.round(Math.min(1, loggedMinutes / 60 / planHours) * 100) : 0
+          }
+        >
+          <i
+            style={{
+              inlineSize: `${planHours ? Math.min(1, loggedMinutes / 60 / planHours) * 100 : 0}%`,
+            }}
+          />
+        </div>
+      </div>
+
+      {weekInJourney && checkinDone === false && week && (
+        <div className={`${styles.card} ${styles.wide} ${styles.row}`}>
+          <div>
+            <p className={styles.cardTitle}>{t('home.checkin.title')}</p>
+            <p className={styles.muted}>
+              {t('home.checkin.until', {
+                date: formatDay(addDays(week, 9), i18n.language, { day: 'numeric', month: 'long' }),
+              })}
+            </p>
+          </div>
+          <Link to={paths.checkIn} className={styles.secondaryButton}>
+            {t('home.checkin.action')}
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function GoalRing({
+  progress,
+  pop,
+  center,
+  label,
+}: {
+  progress: number;
+  pop: boolean;
+  center: string;
+  label: string;
+}) {
+  const length = 2 * Math.PI * 36;
+  return (
+    <div className={`${styles.ring} ${pop ? styles.pop : ''}`}>
+      <svg viewBox="0 0 88 88" aria-hidden="true">
+        <circle cx="44" cy="44" r="36" className={styles.ringTrack} />
+        <circle
+          cx="44"
+          cy="44"
+          r="36"
+          className={styles.ringFill}
+          strokeDasharray={length.toFixed(1)}
+          strokeDashoffset={(length * (1 - progress)).toFixed(1)}
+          transform="rotate(-90 44 44)"
+        />
+      </svg>
+      <p className={styles.ringCenter}>
+        <b className="num">{center}</b>
+        <span>{label}</span>
+      </p>
+    </div>
+  );
+}
+
+// "Your pace" (rule 6, #68): one wording per tone; on track in the success color; none on the 1st.
+function PaceCard({
+  pace,
+  reached,
+  minutes,
+  t,
+}: {
+  pace: Pace | null;
+  reached: boolean;
+  minutes: number;
+  t: TFunction;
+}) {
+  if (!reached && (!pace || pace.tone == null)) return null;
+  const good = reached || pace!.gap === 0;
+  const text = reached
+    ? t('home.pace.reached')
+    : pace!.gap === 0
+      ? t('home.pace.onTrack')
+      : t(`home.pace.${pace!.tone!}`, { gap: pace!.gap, minutes });
+
+  return (
+    <div className={`${styles.card} ${styles.half} ${good ? styles.paceGood : styles.paceGap}`}>
+      <p className={styles.paceLabel}>
+        <Icon name="clock" />
+        {t('home.pace.title')}
+      </p>
+      <p>{text}</p>
+      <div className={styles.row}>
+        <Link to={paths.logPractice} className={styles.logButton}>
+          {t('home.pace.log')}
+        </Link>
+        {!good && <span className={styles.gapChip}>{t('home.pace.chip', { gap: pace!.gap })}</span>}
+      </div>
+    </div>
+  );
+}
+
+type StripState = 'reached' | 'missed' | 'current' | 'planned' | 'empty';
+
+// The journey's 12 months in a row: reached, not reached, this month, planned, or empty.
+function StationStrip({
+  months,
+  monthStart,
+  t,
+}: {
+  months: JourneyMonth[];
+  monthStart: string;
+  t: TFunction;
+}) {
+  const { i18n } = useTranslation();
+  if (months.length === 0) return null;
+
+  const stateOf = (m: JourneyMonth): StripState => {
+    if (m.result === 'reached') return 'reached';
+    if (m.result === 'not_reached') return 'missed';
+    if (m.startsOn === monthStart) return m.confirmedAt ? 'current' : 'empty';
+    if (m.startsOn < monthStart) return m.confirmedAt ? 'planned' : 'empty';
+    return m.skillId ? 'planned' : 'empty';
+  };
+
+  return (
+    <section className={styles.card} aria-labelledby="strip-title">
+      <h3 id="strip-title" className={styles.cardTitle}>
+        {t('home.strip.title')}
+      </h3>
+      <ol className={styles.stations}>
+        {months.map((m) => {
+          const state = stateOf(m);
+          const name = formatDay(m.startsOn, i18n.language, { month: 'long' });
+          return (
+            <li
+              key={m.monthIndex}
+              className={styles.station}
+              data-state={state}
+              aria-label={t('home.strip.label', {
+                month: name,
+                state: t(`home.strip.states.${state}`),
+              })}
+              aria-current={state === 'current' ? 'date' : undefined}
+            >
+              <span className={styles.dot}>
+                {state === 'reached' ? <Icon name="check" /> : m.monthIndex}
+              </span>
+              <span className={styles.stationMonth} aria-hidden="true">
+                {formatDay(m.startsOn, i18n.language, { month: 'short' })}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
 }

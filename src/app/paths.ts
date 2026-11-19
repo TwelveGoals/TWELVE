@@ -9,6 +9,7 @@ export const paths = {
   profile: '/profile',
   settings: '/settings',
   logPractice: '/log',
+  checkIn: '/check-in',
   signIn: '/sign-in',
   signUp: '/sign-up',
   verifyEmail: '/verify-email',

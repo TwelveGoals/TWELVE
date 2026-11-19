@@ -306,10 +306,54 @@
       "daysLeft": "Days left to confirm your goal for {{month}}: {{count}}",
       "readyTitle": "Your goal is ready. We start on {{date}}",
       "change": "Change the goal",
-      "lockedTitle": "Your goal for {{month}}",
       "locked": "Locked on {{date}}",
       "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st.",
       "changeUntil": "You can change it until {{until}}. On {{date}} it locks."
+    },
+    "month": {
+      "kicker": "Month {{index}} of 12 · {{month}}"
+    },
+    "previous": "You can still log {{month}} sessions until tonight.",
+    "emptyNote": "An empty month counts as not reached. Next month is a fresh start.",
+    "goal": {
+      "best": "best",
+      "days": "days",
+      "done": "done",
+      "notYet": "not yet",
+      "reached": "Goal reached"
+    },
+    "daysLeft_one": "day left",
+    "daysLeft_other": "days left",
+    "lastDay": "last day of the month",
+    "sessions": "sessions done, of planned so far",
+    "pace": {
+      "title": "Your pace",
+      "onTrack": "You're right on plan. Keep it going.",
+      "gentle": "You're a little behind this month. A short session today gets you back on track.",
+      "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today closes the gap. You set this goal, so keep it.",
+      "firm": "{{gap}} sessions missed. Time to practise today.",
+      "reached": "This month's goal is reached. Every extra session is a bonus.",
+      "log": "Log today's practice",
+      "chip": "{{gap}} behind"
+    },
+    "hours": {
+      "title": "Practice hours"
+    },
+    "checkin": {
+      "title": "Weekly check-in",
+      "until": "Open until {{date}}",
+      "action": "Check in"
+    },
+    "strip": {
+      "title": "Your 12 months",
+      "label": "{{month}}: {{state}}",
+      "states": {
+        "reached": "reached",
+        "missed": "not reached",
+        "current": "this month",
+        "planned": "planned",
+        "empty": "empty"
+      }
     }
   },
   "theme": {

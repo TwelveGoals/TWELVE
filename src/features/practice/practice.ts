@@ -28,11 +28,21 @@ export type PracticeStation = {
   logs: PracticeLog[];
 } & GoalFields;
 
+// One of the journey's 12 months, for the stations strip on home (#70).
+export type JourneyMonth = {
+  monthIndex: number;
+  startsOn: string;
+  skillId: string | null;
+  confirmedAt: string | null;
+  result: 'reached' | 'not_reached' | null;
+};
+
 export type PracticeStatus = {
   // The journey's first month, to tell "not started yet" from "an empty month".
   journeyStartsOn: string | null;
   current: PracticeStation | null;
   previous: PracticeStation | null;
+  months: JourneyMonth[];
 };
 
 export const practiceRoot = ['practice'] as const;
@@ -119,7 +129,17 @@ export function usePracticeStatus(session: Session | null | undefined, monthStar
         }
       }
 
-      return { journeyStartsOn: journey?.starts_on ?? null, current, previous };
+      const months = (journey?.stations ?? [])
+        .map((row) => ({
+          monthIndex: row.month_index,
+          startsOn: row.starts_on,
+          skillId: row.skill_id,
+          confirmedAt: row.confirmed_at,
+          result: row.result as JourneyMonth['result'],
+        }))
+        .sort((a, b) => a.monthIndex - b.monthIndex);
+
+      return { journeyStartsOn: journey?.starts_on ?? null, current, previous, months };
     },
   });
 }
