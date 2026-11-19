@@ -18,7 +18,10 @@ export function AuthLayout({ wide = false }: AuthLayoutProps) {
           <ThemeToggle />
           <LanguageSwitch />
         </div>
-        <Outlet />
+        {/* Each screen enters: global.css, .screen (idea 1 of 18.11). */}
+        <div className="screen">
+          <Outlet />
+        </div>
       </div>
     </main>
   );

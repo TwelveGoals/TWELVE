@@ -496,3 +496,49 @@
   color: var(--text);
   font-weight: var(--fw-bold);
 }
+
+/* ---- Entering (idea 1 of 18.11): one after another, then the fills ---- */
+.enter {
+  animation: enter var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+/* The ring fills from empty to the month's best, as its card arrives. */
+.ringFill {
+  animation: ring-fill var(--dur-count) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + var(--dur-count) / 3);
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+
+/* The hours bar grows from the start. */
+.bar i {
+  animation: bar-grow var(--dur-count) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + var(--dur-count) / 3);
+}
+
+@keyframes bar-grow {
+  from {
+    inline-size: 0;
+  }
+}
+
+/* Less motion: everything is in place at once, with no waiting either. */
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .ringFill,
+  .bar i {
+    animation: none;
+  }
+}
