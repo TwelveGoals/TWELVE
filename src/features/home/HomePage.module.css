@@ -671,3 +671,72 @@
       'strip strip strip';
   }
 }
+
+.checkinIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-icon);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.checkinIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.checkinText {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Desktop: the check-in beside the hours, "I practised today" beside the 12 months (Miri, 19.11). */
+@container app (min-width: 1024px) {
+  .layout {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month checkin hours'
+      'cta strip strip';
+  }
+
+  .layout:not(:has(.previous)) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month checkin hours'
+      'cta strip strip';
+  }
+
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout:not(:has(.previous)):not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout [data-slot='checkin'] {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+}

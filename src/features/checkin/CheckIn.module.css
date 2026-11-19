@@ -8,11 +8,8 @@
   container-type: inline-size;
 }
 
-/* Out without saving: nothing is kept until "done". */
+/* Out without saving: nothing is kept until "done". In the header, beside light and dark. */
 .leave {
-  position: absolute;
-  top: 0;
-  inset-inline-end: 0;
   display: grid;
   place-items: center;
   width: var(--target-primary);
@@ -38,12 +35,13 @@
   gap: 2px;
 }
 
+/* The question, below the page's title: clearly smaller, so the title stays the title. */
 .title {
   margin: 0;
-  font-size: var(--fs-title);
-  font-weight: var(--fw-heavy);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--ls-heading);
+  color: var(--muted);
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-subheading);
 }
 
 .range {
@@ -144,29 +142,78 @@
   font-weight: var(--fw-bold);
 }
 
+/* The week's numbers, open on the card: a small ring for the sessions, a clock for the hours. */
 .stats {
   display: flex;
-  gap: var(--sp-4);
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--sp-5);
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  background: var(--glass-line);
+}
+
+.miniRing {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.miniBg,
+.miniFg {
+  fill: none;
+  stroke-width: 7;
+}
+
+.miniBg {
+  stroke: color-mix(in srgb, var(--cat, var(--brand)) 15%, var(--surface));
+}
+
+.miniFg {
+  stroke: var(--cat, var(--brand));
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 0.9s var(--ease-out);
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: color-mix(in oklab, var(--brand) 70%, var(--text));
+}
+
+.statIcon svg {
+  width: 26px;
+  height: 26px;
 }
 
 .stat {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.stat p {
   display: grid;
-  flex: 1;
-  justify-items: center;
-  gap: 2px;
   margin: 0;
-  padding: var(--sp-5) var(--sp-3);
-  border: 1px solid var(--glass-line);
-  border-radius: var(--r-md);
-  background: var(--glass-strong);
 }
 
 .stat b {
   font-size: var(--fs-number);
   font-weight: var(--fw-heavy);
+  line-height: 1.1;
 }
 
-.stat span {
+.stat p span {
   color: var(--muted);
   font-size: var(--fs-caption);
   font-weight: var(--fw-bold);

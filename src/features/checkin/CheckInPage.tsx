@@ -47,7 +47,16 @@ export function CheckInPage() {
   const { data: status } = usePracticeStatus(session, monthStart);
   const { data: saved } = useWeekCheckin(session?.user.id, week);
 
-  const header = <PageHeader title={t('home.checkin.title')} />;
+  const header = (
+    <PageHeader
+      title={t('home.checkin.title')}
+      actions={
+        <Link to={paths.home} className={styles.leave} aria-label={t('checkin.leave')}>
+          <Icon name="x" />
+        </Link>
+      }
+    />
+  );
   if (!today || !status || !library || (week && saved === undefined)) return header;
 
   const date = (day: string, options: Intl.DateTimeFormatOptions) =>
@@ -197,9 +206,6 @@ function CheckInForm({
   const lowWeek = feeling != null && feeling <= 1;
   return (
     <div className={styles.page} style={colors} data-layout="wide">
-      <Link to={paths.home} className={styles.leave} aria-label={t('checkin.leave')}>
-        <Icon name="x" />
-      </Link>
       <div className={styles.intro}>
         <h2 className={styles.title}>{t('checkin.title')}</h2>
         {saved && (
@@ -228,14 +234,36 @@ function CheckInForm({
               ))}
             </ol>
             <div className={styles.stats}>
-              <p className={styles.stat}>
-                <b className="num">{number(shownSessions)}</b>
-                <span>{plan ? t('checkin.sessionsOf', { plan }) : t('checkin.sessions')}</span>
-              </p>
-              <p className={styles.stat}>
-                <b className="num">{number(shownHours)}</b>
-                <span>{t('checkin.hours')}</span>
-              </p>
+              <div className={styles.stat}>
+                <svg className={styles.miniRing} viewBox="0 0 64 64" aria-hidden="true">
+                  <circle className={styles.miniBg} cx="32" cy="32" r="27" />
+                  <circle
+                    className={styles.miniFg}
+                    cx="32"
+                    cy="32"
+                    r="27"
+                    strokeDasharray="169.6"
+                    strokeDashoffset={(
+                      169.6 *
+                      (1 - Math.min(1, plan ? sessions / plan : 1))
+                    ).toFixed(1)}
+                  />
+                </svg>
+                <p>
+                  <b className="num">{number(shownSessions)}</b>
+                  <span>{plan ? t('checkin.sessionsOf', { plan }) : t('checkin.sessions')}</span>
+                </p>
+              </div>
+              <span className={styles.divider} aria-hidden="true" />
+              <div className={styles.stat}>
+                <span className={styles.statIcon} aria-hidden="true">
+                  <Icon name="clock" />
+                </span>
+                <p>
+                  <b className="num">{number(shownHours)}</b>
+                  <span>{t('checkin.hours')}</span>
+                </p>
+              </div>
             </div>
           </section>
 

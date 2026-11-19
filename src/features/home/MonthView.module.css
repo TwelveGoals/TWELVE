@@ -733,3 +733,34 @@
     transition: none;
   }
 }
+
+/* "I practised today": the button on its own on a phone and tablet; on a desktop a card with a line
+   about today, so the button keeps its height beside the 12 months (Miri, 19.11). */
+.ctaCard {
+  display: contents;
+}
+
+.ctaLine {
+  display: none;
+}
+
+@container app (min-width: 1024px) {
+  .ctaCard {
+    display: grid;
+    align-content: center;
+    gap: var(--sp-4);
+    padding: var(--card-padding);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--r-card);
+    background: var(--glass);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--glass-filter);
+  }
+
+  .ctaLine {
+    display: block;
+    margin: 0;
+    font-weight: var(--fw-bold);
+    text-align: center;
+  }
+}

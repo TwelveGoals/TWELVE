@@ -296,7 +296,10 @@ function MonthCards({
           className={`${styles.card} ${styles.wide} ${styles.row} ${styles.enter}`}
           style={order(7)}
         >
-          <div>
+          <span className={styles.checkinIcon} aria-hidden="true">
+            <Icon name="calendarCheck" />
+          </span>
+          <div className={styles.checkinText}>
             <p className={styles.cardTitle}>
               {t('home.checkin.title')}
               {checkinDone && (

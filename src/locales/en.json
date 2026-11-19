@@ -397,7 +397,9 @@
         "hide": "Hide",
         "show": "Open",
         "of": "of {{count}} minutes"
-      }
+      },
+      "todayOpen": "You haven't logged today yet",
+      "todayDone": "Today is on the ring. Another one?"
     }
   },
   "theme": {

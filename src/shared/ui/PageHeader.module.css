@@ -45,3 +45,9 @@
     background: var(--grad-brand) border-box;
   }
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}

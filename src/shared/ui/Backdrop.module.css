@@ -87,3 +87,48 @@
     animation: none;
   }
 }
+
+/* On wide screens, the app's 12-station ring, large and faint behind the page, turning very slowly:
+   life in the empty space without anything to read (Miri, 19.11). */
+.ring {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ring {
+    position: absolute;
+    display: block;
+    width: 62vmin;
+    height: 62vmin;
+    bottom: -14vmin;
+    left: 4vw;
+    /* The stations as soft dots joined by a fine dashed track, like the logo. */
+    fill: color-mix(in srgb, var(--brand) 16%, transparent);
+    stroke: none;
+    opacity: 0.8;
+    animation: ring-turn 160s linear infinite;
+  }
+
+  .ring .ringNow {
+    fill: color-mix(in srgb, var(--brand) 32%, transparent);
+  }
+
+  .ring .ringTrack {
+    fill: none;
+    stroke: color-mix(in srgb, var(--brand) 18%, transparent);
+    stroke-width: 0.8;
+    stroke-dasharray: 2 4;
+  }
+}
+
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}

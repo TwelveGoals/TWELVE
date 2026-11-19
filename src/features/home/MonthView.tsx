@@ -91,16 +91,17 @@ export function MonthView({ station, today, library, logged, order, areas }: Pro
       <div className={`${styles.side} homeSide`} style={{ gridArea: areas.side }}>
         <RecordRoad station={station} library={library} month={month} style={order(2)} />
         <PracticeTimer plan={station.minutesPerSession ?? 30} style={order(3)} />
-        <Link
-          ref={ctaRef}
-          to={paths.logPractice}
-          data-slot="cta"
-          className={`${styles.primary} ${styles.enter}`}
-          style={order(4)}
-        >
-          <Icon name="plusSpark" />
-          {t('home.now.cta')}
-        </Link>
+        <div data-slot="cta" className={styles.ctaCard} style={order(4)}>
+          <p className={styles.ctaLine}>
+            {station.logs.some((log) => log.practicedOn === today)
+              ? t('home.now.todayDone')
+              : t('home.now.todayOpen')}
+          </p>
+          <Link ref={ctaRef} to={paths.logPractice} className={`${styles.primary} ${styles.enter}`}>
+            <Icon name="plusSpark" />
+            {t('home.now.cta')}
+          </Link>
+        </div>
       </div>
     </>
   );
