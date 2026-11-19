@@ -607,3 +607,8 @@
   width: 14px;
   height: 14px;
 }
+
+/* The number at the start of its block: right in Hebrew, left in English (Miri, 19.11). */
+.stat p {
+  justify-items: start;
+}

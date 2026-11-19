@@ -295,7 +295,8 @@
       "no_help": "בלי עזרה או הערות",
       "witness": "מול עד",
       "audience_one": "מול {{count}} אנשים לפחות",
-      "audience_other": "מול {{count}} אנשים לפחות"
+      "audience_other": "מול {{count}} אנשים לפחות",
+      "audience_two": "מול {{count}} אנשים לפחות"
     }
   },
   "home": {
@@ -396,10 +397,14 @@
         "cancel": "ביטול",
         "hide": "הסתרה",
         "show": "פתיחה",
-        "of": "מתוך {{count}} דקות"
+        "of": "מתוך {{count}} דקות",
+        "left_two": "עוד {{count}} דקות לפי התוכנית",
+        "over_two": "עברת את {{count}} הדקות שתכננת!"
       },
       "todayOpen": "עוד לא תיעדת היום",
-      "todayDone": "היום כבר בטבעת. עוד אחד?"
+      "todayDone": "היום כבר בטבעת. עוד אחד?",
+      "more_two": "עוד {{count}} אימונים",
+      "left_two": "עוד {{count}}"
     }
   },
   "theme": {
@@ -456,7 +461,8 @@
       "no_help": "בלי עזרה או הערות?",
       "witness": "מול עד?",
       "audience_one": "מול {{count}} אנשים לפחות?",
-      "audience_other": "מול {{count}} אנשים לפחות?"
+      "audience_other": "מול {{count}} אנשים לפחות?",
+      "audience_two": "מול {{count}} אנשים לפחות?"
     },
     "yes": "כן",
     "no": "לא",
@@ -479,7 +485,10 @@
       "minutes_other": "{{count}} דקות",
       "seconds_one": "שנייה",
       "seconds_other": "{{count}} שניות",
-      "and": " ו-"
+      "and": " ו-",
+      "hours_two": "{{count}} שעות",
+      "minutes_two": "{{count}} דקות",
+      "seconds_two": "{{count}} שניות"
     },
     "note": {
       "add": "הוספת הערה",

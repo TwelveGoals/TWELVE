@@ -510,45 +510,103 @@
 }
 
 /* ---- Layouts (Miri, 18.11: each width its own) ---- */
-/* Phone: one column. */
+/* Phone: one grid for every card (the wrappers step aside). The month and the record first, the
+   pace and the hours side by side, then the timer and the check-in, and "I practised today" just
+   before the 12 months, at the end where it is easy to find (Miri, 19.11). */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    'note'
-    'head'
-    'month'
-    'side'
-    'aside';
-  gap: var(--card-gap);
+    'note note'
+    'head head'
+    'month month'
+    'record record'
+    'pace hours'
+    'timer timer'
+    'checkin checkin'
+    'cta cta'
+    'strip strip';
+  gap: var(--sp-4);
 }
 
+.layout:not(:has([data-slot='checkin'])) {
+  grid-template-areas:
+    'note note'
+    'head head'
+    'month month'
+    'record record'
+    'pace hours'
+    'timer timer'
+    'cta cta'
+    'strip strip';
+}
+
+@container app (max-width: 639px) {
+  /* Half a phone wide: the title above the numbers. */
+  .layout [data-slot='hours'] .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-1);
+  }
+
+  .layout:not(:has([data-slot='pace'])) [data-slot='hours'] {
+    grid-column: 1 / -1;
+  }
+}
+
+.layout :global(.homeSide),
 .aside {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--card-gap);
-  align-content: start;
-  min-width: 0;
+  display: contents;
 }
 
-.strip {
-  grid-column: 1 / -1;
+.layout [data-slot='record'] {
+  grid-area: record;
 }
 
-/* Tablet: the ring beside the record, timer and button; the cards below, two by two. */
+.layout [data-slot='timer'] {
+  grid-area: timer;
+}
+
+.layout [data-slot='pace'] {
+  grid-area: pace;
+}
+
+.layout [data-slot='cta'] {
+  grid-area: cta;
+}
+
+.layout [data-slot='hours'] {
+  grid-area: hours;
+  align-content: center;
+}
+
+.layout [data-slot='checkin'] {
+  grid-area: checkin;
+}
+
+.layout [data-slot='strip'] {
+  grid-area: strip;
+}
+
+/* Tablet: the ring beside the record and the timer; the rest two by two. */
 @container app (min-width: 640px) {
-  .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .layout,
+  .layout:not(:has([data-slot='checkin'])) {
     grid-template-areas:
       'note note'
       'head head'
-      'month side'
-      'aside aside';
-    align-items: start;
+      'month record'
+      'month timer'
+      'pace hours'
+      'checkin cta'
+      'strip strip';
+    gap: var(--card-gap);
   }
+}
 
-  .aside {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@container app (min-width: 640px) and (max-width: 1023px) {
+  .layout:not(:has([data-slot='checkin'])) [data-slot='cta'] {
+    grid-column: 1 / -1;
   }
 }
 

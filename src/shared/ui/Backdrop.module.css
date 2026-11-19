@@ -98,10 +98,10 @@
   .ring {
     position: absolute;
     display: block;
-    width: 62vmin;
-    height: 62vmin;
-    bottom: -14vmin;
-    left: 4vw;
+    width: 54vmin;
+    height: 54vmin;
+    top: -24vmin;
+    inset-inline-end: 6vw;
     /* The stations as soft dots joined by a fine dashed track, like the logo. */
     fill: color-mix(in srgb, var(--brand) 16%, transparent);
     stroke: none;

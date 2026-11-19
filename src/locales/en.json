@@ -295,7 +295,8 @@
       "no_help": "with no help or notes",
       "witness": "in front of a witness",
       "audience_one": "in front of at least {{count}} person",
-      "audience_other": "in front of at least {{count}} people"
+      "audience_other": "in front of at least {{count}} people",
+      "audience_two": "in front of at least {{count}} people"
     }
   },
   "home": {
@@ -396,10 +397,14 @@
         "cancel": "Cancel",
         "hide": "Hide",
         "show": "Open",
-        "of": "of {{count}} minutes"
+        "of": "of {{count}} minutes",
+        "left_two": "{{count}} more minutes by your plan",
+        "over_two": "You passed the {{count}} minutes you planned!"
       },
       "todayOpen": "You haven't logged today yet",
-      "todayDone": "Today is on the ring. Another one?"
+      "todayDone": "Today is on the ring. Another one?",
+      "more_two": "{{count}} more sessions",
+      "left_two": "{{count}} more"
     }
   },
   "theme": {
@@ -456,7 +461,8 @@
       "no_help": "Without help or hints?",
       "witness": "In front of a witness?",
       "audience_one": "In front of at least {{count}} person?",
-      "audience_other": "In front of at least {{count}} people?"
+      "audience_other": "In front of at least {{count}} people?",
+      "audience_two": "In front of at least {{count}} people?"
     },
     "yes": "Yes",
     "no": "No",
@@ -479,7 +485,10 @@
       "minutes_other": "{{count}} minutes",
       "seconds_one": "a second",
       "seconds_other": "{{count}} seconds",
-      "and": " and "
+      "and": " and ",
+      "hours_two": "{{count}} hours",
+      "minutes_two": "{{count}} minutes",
+      "seconds_two": "{{count}} seconds"
     },
     "note": {
       "add": "Add a note",

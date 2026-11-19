@@ -251,7 +251,7 @@ function DaysRing({
               className={classes}
               cx={CENTER + R * Math.cos(angle)}
               cy={CENTER + R * Math.sin(angle)}
-              r={isToday ? 8.5 : 6.5}
+              r={isToday ? 9.5 : 7.5}
             />
           );
         })}
@@ -604,7 +604,7 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
 
 const BIG_LENGTH = 2 * Math.PI * 96;
 
-const PARTICLES = 14;
+const PARTICLES = 18;
 
 // A few soft dots in the category's color, rising slowly behind home (as in demo 5 and step 3).
 export function Particles() {
@@ -616,7 +616,7 @@ export function Particles() {
           style={
             {
               '--left': `${(i * 71) % 100}%`,
-              '--size': `${3 + ((i * 7) % 6)}px`,
+              '--size': `${5 + ((i * 7) % 7)}px`,
               '--drift': `${((i % 5) - 2) * 18}px`,
               '--duration': `${9 + ((i * 3) % 8)}s`,
               '--delay': `-${(i * 1.3).toFixed(1)}s`,

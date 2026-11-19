@@ -545,7 +545,7 @@
 
 @keyframes rise-up {
   15% {
-    opacity: 0.35;
+    opacity: 0.55;
   }
   85% {
     opacity: 0.25;
@@ -736,8 +736,9 @@
 
 /* "I practised today": the button on its own on a phone and tablet; on a desktop a card with a line
    about today, so the button keeps its height beside the 12 months (Miri, 19.11). */
+/* A grid item of its own at every width, so the layout can place it; a card only on a desktop. */
 .ctaCard {
-  display: contents;
+  display: grid;
 }
 
 .ctaLine {
