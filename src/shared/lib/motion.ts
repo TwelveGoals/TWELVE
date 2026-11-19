@@ -10,14 +10,14 @@ export function prefersReducedMotion() {
 export const STAGGER_MS = 60;
 export const COUNT_MS = 700;
 
-// A number that counts up from 0 (or from its last value) to the target, easing out. For those who
-// asked for less motion, and where frames are not available, it is the target at once.
-export function useCountUp(target: number, delayMs = 0) {
+// A number that counts up from 0 (or from start, or from its last value) to the target, easing out.
+// For those who asked for less motion, and where frames are not available, it is the target at once.
+export function useCountUp(target: number, delayMs = 0, start = 0) {
   const [reduced] = useState(
     () => prefersReducedMotion() || typeof requestAnimationFrame === 'undefined',
   );
-  const [value, setValue] = useState(0);
-  const from = useRef(0);
+  const [value, setValue] = useState(start);
+  const from = useRef(start);
 
   useEffect(() => {
     if (reduced) return;

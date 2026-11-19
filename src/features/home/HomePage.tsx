@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
@@ -45,7 +45,10 @@ import styles from './HomePage.module.css';
 // - on the 1st, a line while last month can still be logged; an empty month said plainly;
 // - the 12 stations strip at the end.
 // Entering (idea 1 of 18.11): the cards come in one after another, then the ring, the hours bar and
-// the numbers fill. Nothing moves for those who asked for less motion.
+// the numbers fill. The screen responds to the month (idea 4): this month's station pulses on the
+// strip; the pace card shimmers sea blue on track and warms in gold with a gap; after a session the
+// ring fills from where it was and the sessions number bumps; a reached goal's ring glows in the
+// goal's gradient. Nothing moves for those who asked for less motion.
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const { data: session } = useSession();
@@ -318,9 +321,19 @@ function MonthCards({
   );
   const hoursShare = planHours ? Math.min(1, loggedMinutes / 60 / planHours) : 0;
 
+  // After a session (pop), the ring and the sessions number go on from where home last showed them.
+  const memoryKey = `twelve:home:${station.id}`;
+  const [before] = useState(() => (pop ? readMemory(memoryKey) : null));
+  const doneNow = pace?.done ?? station.logs.length;
+  useEffect(() => {
+    writeMemory(memoryKey, { progress, done: doneNow });
+  }, [memoryKey, progress, doneNow]);
+
   // The numbers count up as their card arrives.
   const shownLeft = Math.round(useCountUp(left, fillDelay(2)));
-  const shownDone = Math.round(useCountUp(pace?.done ?? station.logs.length, fillDelay(3)));
+  const shownDone = Math.round(
+    useCountUp(pace?.done ?? station.logs.length, fillDelay(3), before?.done ?? 0),
+  );
   const shownPlanned = Math.round(useCountUp(pace?.planned ?? 0, fillDelay(3)));
   const shownHours = Math.round(useCountUp(loggedMinutes / 60, fillDelay(5)) * 10) / 10;
 
@@ -335,7 +348,14 @@ function MonthCards({
         className={`${styles.card} ${styles.wide} ${styles.goalCard} ${styles.enter}`}
         style={order(1)}
       >
-        <GoalRing progress={progress} pop={pop} center={center} label={centerLabel} />
+        <GoalRing
+          progress={progress}
+          from={before?.progress ?? 0}
+          pop={pop}
+          reached={reached}
+          center={center}
+          label={centerLabel}
+        />
         <div className={styles.goalText}>
           <p className={styles.goalSentence}>{sentence}</p>
           {reached ? (
@@ -364,7 +384,10 @@ function MonthCards({
 
       <div className={`${styles.card} ${styles.enter}`} style={order(3)}>
         <p className={`num ${styles.big}`}>
-          {pace ? `${number(shownDone)}/${number(shownPlanned)}` : number(shownDone)}
+          <span className={before && before.done < doneNow ? styles.bump : undefined}>
+            {number(shownDone)}
+          </span>
+          {pace ? `/${number(shownPlanned)}` : ''}
         </p>
         <p className={styles.label}>
           <Icon name="check" />
@@ -421,30 +444,73 @@ function MonthCards({
   );
 }
 
+type Memory = { progress: number; done: number };
+
+// What home last showed for a station, in this tab only. Storage can be unavailable (a private
+// window, blocked site data): then the ring simply fills from empty.
+function readMemory(key: string): Memory | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(key) ?? 'null') as Memory | null;
+    return value && typeof value.progress === 'number' && typeof value.done === 'number'
+      ? value
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeMemory(key: string, value: Memory) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Nothing to keep: next time the ring fills from empty.
+  }
+}
+
 function GoalRing({
   progress,
+  from,
   pop,
+  reached,
   center,
   label,
 }: {
   progress: number;
+  from: number;
   pop: boolean;
+  reached: boolean;
   center: string;
   label: string;
 }) {
   const length = 2 * Math.PI * 36;
+  // An id usable inside url(#...): letters, digits and dashes only.
+  const gradient = `goal-ring-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   return (
     <div
-      className={`${styles.ring} ${pop ? styles.pop : ''}`}
-      style={{ '--ring-length': length.toFixed(1), ...order(1) } as CSSProperties}
+      className={`${styles.ring} ${pop ? styles.pop : ''} ${reached ? styles.ringReached : ''}`}
+      style={
+        {
+          '--ring-length': length.toFixed(1),
+          '--ring-from': (length * (1 - from)).toFixed(1),
+          ...order(1),
+        } as CSSProperties
+      }
     >
       <svg viewBox="0 0 88 88" aria-hidden="true">
+        {/* A reached goal: the ring in the goal's gradient, purple to sea blue. */}
+        <defs>
+          <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="var(--brand)" />
+            <stop offset="1" stopColor="var(--accent)" />
+          </linearGradient>
+        </defs>
         <circle cx="44" cy="44" r="36" className={styles.ringTrack} />
         <circle
           cx="44"
           cy="44"
           r="36"
           className={styles.ringFill}
+          style={reached ? { stroke: `url(#${gradient})` } : undefined}
           strokeDasharray={length.toFixed(1)}
           strokeDashoffset={(length * (1 - progress)).toFixed(1)}
           transform="rotate(-90 44 44)"

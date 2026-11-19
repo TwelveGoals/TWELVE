@@ -516,9 +516,10 @@
   animation-delay: calc(var(--i, 0) * var(--stagger) + var(--dur-count) / 3);
 }
 
+/* After a session it fills from where it last stood instead (idea 4). */
 @keyframes ring-fill {
   from {
-    stroke-dashoffset: var(--ring-length);
+    stroke-dashoffset: var(--ring-from, var(--ring-length));
   }
 }
 
@@ -540,5 +541,123 @@
   .ringFill,
   .bar i {
     animation: none;
+  }
+}
+
+/* ---- The screen responds to the month (idea 4 of 18.11) ---- */
+
+/* A reached goal: the ring glows softly, like a medal (its gradient is set on the circle). */
+.ringReached svg {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+  animation: medal 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes medal {
+  to {
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 70%, transparent));
+  }
+}
+
+/* The sessions number bumps once the new session has counted in. */
+.bump {
+  display: inline-block;
+  animation: bump var(--dur-pop) var(--ease-spring) both;
+  animation-delay: calc(3 * var(--stagger) + var(--dur-count));
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.3);
+    color: var(--accent-ink);
+  }
+}
+
+/* This month's station breathes on the strip: "you are here". */
+.station[data-state='current'] .dot {
+  position: relative;
+}
+
+.station[data-state='current'] .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--brand);
+  animation: here 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes here {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* The pace card: a sea blue shimmer passes on track; with a gap the gold warms and cools. */
+.paceGood,
+.paceGap {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.paceGood::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 35%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: shimmer 6s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  40%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.paceGap {
+  animation:
+    enter var(--dur-enter) var(--ease-spring) both,
+    warm 3.6s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger) + var(--dur-enter));
+}
+
+@keyframes warm {
+  to {
+    box-shadow:
+      var(--shadow),
+      inset 0 0 28px color-mix(in srgb, var(--warn) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringReached svg,
+  .bump,
+  .station[data-state='current'] .dot::after,
+  .paceGood::after,
+  .paceGap {
+    animation: none;
+  }
+
+  .station[data-state='current'] .dot::after {
+    display: none;
   }
 }
