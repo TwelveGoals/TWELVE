@@ -318,8 +318,9 @@
       "gentle": "You're a little behind this month. A short session today gets you back on track.",
       "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today makes it smaller. You set this goal, so keep it.",
       "firm": "{{gap}} sessions missed. Time to practise today.",
-      "reached": "This month's goal is reached. Every extra session is a bonus.",
-      "chip": "{{gap}} behind"
+      "reached": "Every session from now on is a bonus. Enjoy the ride!",
+      "chip": "{{gap}} behind",
+      "reachedTitle": "Goal reached!"
     },
     "hours": {
       "title": "Practice hours"
@@ -327,7 +328,10 @@
     "checkin": {
       "title": "Weekly check-in",
       "until": "Open until {{date}}",
-      "action": "Check in"
+      "action": "Check in",
+      "done": "Done",
+      "editUntil": "You can change it until {{date}}",
+      "edit": "Change"
     },
     "strip": {
       "title": "Your 12 months",
@@ -557,6 +561,7 @@
     "doneText": "See you next week.",
     "next": "On to next week",
     "notOpen": "The weekly check-in opens on {{date}}.",
-    "closedDone": "This week's check-in is done. See you next week."
+    "savedNote": "Already sent this week. You can change it until Tuesday.",
+    "update": "Update the week"
   }
 }

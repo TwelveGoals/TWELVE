@@ -1,3 +1,5 @@
+import { useQuery } from '@tanstack/react-query';
+import { checkinRoot } from '@/features/home/home';
 import { supabase } from '@/shared/lib/supabase';
 
 // The weekly check-in (#71). The database checks the week (Sunday, open Friday to Tuesday) and
@@ -15,6 +17,42 @@ export const OWN_MAX = 60;
 export function joinNotes(notes: string[]) {
   const text = notes.join(NOTE_SEPARATOR);
   return text ? text.slice(0, NOTE_MAX) : null;
+}
+
+export type SavedCheckin = {
+  id: string;
+  feeling: number;
+  helped: string | null;
+  hindered: string | null;
+};
+
+// The week's check-in if it was already sent: it can still change until Tuesday (Miri, 19.11).
+export function useWeekCheckin(userId: string | undefined, weekStartsOn: string | null) {
+  return useQuery({
+    queryKey: [...checkinRoot, userId, weekStartsOn, 'row'],
+    enabled: Boolean(userId && weekStartsOn),
+    queryFn: async (): Promise<SavedCheckin | null> => {
+      const { data, error } = await supabase
+        .from('weekly_checkins')
+        .select('id, feeling, helped, hindered')
+        .eq('week_starts_on', weekStartsOn!)
+        .limit(1);
+      if (error) throw error;
+      return (data?.[0] as SavedCheckin | undefined) ?? null;
+    },
+  });
+}
+
+export function splitNotes(text: string | null) {
+  return text ? text.split(NOTE_SEPARATOR).filter(Boolean) : [];
+}
+
+export async function updateCheckin(
+  id: string,
+  input: { feeling: number; helped: string | null; hindered: string | null },
+) {
+  const { error } = await supabase.from('weekly_checkins').update(input).eq('id', id);
+  if (error) throw error;
 }
 
 export async function saveCheckin(input: {

@@ -515,3 +515,22 @@
     transition: none;
   }
 }
+
+.savedNote {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: start;
+  margin: var(--sp-2) 0 0;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.savedNote svg {
+  width: 14px;
+  height: 14px;
+}

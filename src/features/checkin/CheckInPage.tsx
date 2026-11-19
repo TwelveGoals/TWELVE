@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
-import { checkinRoot, categoryColors, useCheckinDone } from '@/features/home/home';
+import { checkinRoot, categoryColors } from '@/features/home/home';
 import { useJourneyStatus, useSkillLibrary } from '@/features/journey/journeySetup';
 import { practiceRoot, usePracticeStatus } from '@/features/practice/practice';
 import { localDate } from '@/domain/journeyStart';
@@ -13,7 +13,16 @@ import { useAppNow } from '@/shared/lib/clock';
 import { useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
-import { FEELINGS, joinNotes, OWN_MAX, saveCheckin } from './checkin';
+import {
+  FEELINGS,
+  joinNotes,
+  OWN_MAX,
+  saveCheckin,
+  type SavedCheckin,
+  splitNotes,
+  updateCheckin,
+  useWeekCheckin,
+} from './checkin';
 import styles from './CheckIn.module.css';
 
 // The weekly check-in (#71), designed with Miri on 17.11 (one screen, direction A):
@@ -36,22 +45,20 @@ export function CheckInPage() {
   const week = today ? openCheckinWeek(today) : null;
   const monthStart = today ? `${today.slice(0, 8)}01` : '';
   const { data: status } = usePracticeStatus(session, monthStart);
-  const { data: done } = useCheckinDone(session?.user.id, week);
+  const { data: saved } = useWeekCheckin(session?.user.id, week);
 
   const header = <PageHeader title={t('home.checkin.title')} />;
-  if (!today || !status || !library || (week && done === undefined)) return header;
+  if (!today || !status || !library || (week && saved === undefined)) return header;
 
   const date = (day: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' }).format(
       new Date(`${day}T00:00:00Z`),
     );
 
-  if (!week || done) {
-    const text = done
-      ? t('checkin.closedDone')
-      : t('checkin.notOpen', {
-          date: date(nextFriday(today), { weekday: 'long', day: 'numeric', month: 'long' }),
-        });
+  if (!week) {
+    const text = t('checkin.notOpen', {
+      date: date(nextFriday(today), { weekday: 'long', day: 'numeric', month: 'long' }),
+    });
     return (
       <>
         {header}
@@ -85,6 +92,7 @@ export function CheckInPage() {
         minutes={inWeek.reduce((sum, log) => sum + log.minutes, 0)}
         plan={station?.sessionsPerWeek ?? null}
         colors={station ? categoryColors(library, station.skillId) : undefined}
+        saved={saved ?? null}
       />
     </>
   );
@@ -129,15 +137,27 @@ type FormProps = {
   minutes: number;
   plan: number | null;
   colors: React.CSSProperties | undefined;
+  // Sent already this week: the form opens with it and saving changes it.
+  saved: SavedCheckin | null;
 };
 
-function CheckInForm({ week, range, days, practised, sessions, minutes, plan, colors }: FormProps) {
+function CheckInForm({
+  week,
+  range,
+  days,
+  practised,
+  sessions,
+  minutes,
+  plan,
+  colors,
+  saved,
+}: FormProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [feeling, setFeeling] = useState<number | null>(null);
-  const [helped, setHelped] = useState<string[]>([]);
-  const [hindered, setHindered] = useState<string[]>([]);
+  const [feeling, setFeeling] = useState<number | null>(saved ? saved.feeling - 1 : null);
+  const [helped, setHelped] = useState<string[]>(() => splitNotes(saved?.helped ?? null));
+  const [hindered, setHindered] = useState<string[]>(() => splitNotes(saved?.hindered ?? null));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<'feeling' | 'closed' | 'failed' | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
@@ -158,12 +178,13 @@ function CheckInForm({ week, range, days, practised, sessions, minutes, plan, co
     setSaving(true);
     setError(null);
     try {
-      await saveCheckin({
-        weekStartsOn: week,
+      const answers = {
         feeling: feeling + 1,
         helped: joinNotes(helped),
         hindered: joinNotes(hindered),
-      });
+      };
+      if (saved) await updateCheckin(saved.id, answers);
+      else await saveCheckin({ weekStartsOn: week, ...answers });
     } catch (caught) {
       setSaving(false);
       setError((caught as { code?: string }).code === 'P0001' ? 'closed' : 'failed');
@@ -178,6 +199,12 @@ function CheckInForm({ week, range, days, practised, sessions, minutes, plan, co
     <div className={styles.page} style={colors}>
       <div className={styles.intro}>
         <h2 className={styles.title}>{t('checkin.title')}</h2>
+        {saved && (
+          <p className={styles.savedNote}>
+            <Icon name="check" />
+            {t('checkin.savedNote')}
+          </p>
+        )}
         <p className={styles.range}>{range}</p>
       </div>
 
@@ -267,7 +294,7 @@ function CheckInForm({ week, range, days, practised, sessions, minutes, plan, co
             </p>
           )}
           <button type="button" className={styles.save} onClick={() => !saving && void save()}>
-            {saving ? t('log.saving') : t('checkin.save')}
+            {saving ? t('log.saving') : saved ? t('checkin.update') : t('checkin.save')}
           </button>
         </div>
       </div>

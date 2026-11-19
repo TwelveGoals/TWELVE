@@ -27,6 +27,10 @@ vi.mock('@/shared/lib/supabase', () => ({
       const builder: Record<string, unknown> = {};
       for (const method of ['select', 'order', 'in', 'eq', 'limit'])
         builder[method] = () => builder;
+      builder.update = (values: unknown) => {
+        writes.push({ table: table + ':update', values });
+        return builder;
+      };
       builder.insert = (values: unknown) => {
         writes.push({ table, values });
         return builder;
@@ -209,12 +213,22 @@ describe('the weekly check-in', () => {
     ).toBeInTheDocument();
   });
 
-  it('says when the week is already done', async () => {
-    seed([{ id: 'c-1' }]);
+  it('opens a week already sent with its answers, to change until Tuesday', async () => {
+    seed([{ id: 'c-1', feeling: 2, helped: 'Started small · Ran with a friend', hindered: null }]);
     renderAt(paths.checkIn);
     expect(
-      await screen.findByText("This week's check-in is done. See you next week."),
+      await screen.findByText('Already sent this week. You can change it until Tuesday.'),
     ).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Challenging' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Started small' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Remove: Ran with a friend' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Update the week' })).toBeInTheDocument();
   });
 
   it('speaks Hebrew', async () => {

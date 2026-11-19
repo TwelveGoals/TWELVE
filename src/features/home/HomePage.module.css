@@ -160,6 +160,88 @@
   background: var(--accent-soft);
 }
 
+/* The goal reached: gold and the challenge's color, a small trophy (Miri, 19.11). */
+.paceReached {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  background:
+    radial-gradient(
+      circle at 15% 30%,
+      color-mix(in srgb, var(--gold) 30%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cat, var(--brand)) 26%, var(--glass)),
+      var(--glass)
+    );
+}
+
+.trophy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd66b, var(--gold)) border-box;
+  color: #5a3a00;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--gold) 22%, transparent),
+    0 0 24px color-mix(in srgb, var(--gold) 45%, transparent);
+  animation: trophy 3.6s ease-in-out infinite;
+}
+
+.trophy svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes trophy {
+  50% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.reachedTitle {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.reachedText {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.doneChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: var(--sp-3);
+  padding: 2px var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  vertical-align: middle;
+}
+
+.doneChip svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trophy {
+    animation: none;
+  }
+}
+
 .paceLabel {
   display: flex;
   align-items: center;
@@ -485,7 +567,8 @@
       'month cta hours'
       'checkin checkin checkin'
       'strip strip strip';
-    gap: var(--sp-9);
+    /* Tight enough for one screen on a laptop, without scrolling (Miri, 19.11). */
+    gap: var(--sp-5);
     align-items: stretch;
   }
 
@@ -523,6 +606,8 @@
 
   .layout [data-slot='strip'] {
     grid-area: strip;
+    gap: var(--sp-3);
+    padding-block: var(--sp-5);
   }
 
   /* The 12 months as a path: the stations joined by a line. */
@@ -544,10 +629,13 @@
     position: relative;
   }
 
-  /* Above the line, each in its own color. */
+  /* Above the line, each on a solid disc so the line does not show through. */
   .layout [data-slot='strip'] .dot {
     position: relative;
     z-index: 1;
+    background: color-mix(in srgb, var(--surface) 92%, var(--brand));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 45%, transparent);
+    color: var(--muted);
   }
 
   /* No empty rows: without the note of last month or the check-in, their rows go. */

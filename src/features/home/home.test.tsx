@@ -274,7 +274,7 @@ describe("home, during the month (Miri's demo 5)", () => {
     expect(await line('You reached the goal!')).toBeInTheDocument();
     expect(screen.getByText('Bonus')).toBeInTheDocument();
     expect(
-      screen.getByText("This month's goal is reached. Every extra session is a bonus."),
+      screen.getByText('Every session from now on is a bonus. Enjoy the ride!'),
     ).toBeInTheDocument();
   });
 

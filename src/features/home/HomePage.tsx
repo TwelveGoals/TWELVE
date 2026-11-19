@@ -290,22 +290,30 @@ function MonthCards({
         </div>
       </div>
 
-      {weekInJourney && checkinDone === false && week && (
+      {weekInJourney && checkinDone !== undefined && week && (
         <div
           data-slot="checkin"
           className={`${styles.card} ${styles.wide} ${styles.row} ${styles.enter}`}
           style={order(7)}
         >
           <div>
-            <p className={styles.cardTitle}>{t('home.checkin.title')}</p>
+            <p className={styles.cardTitle}>
+              {t('home.checkin.title')}
+              {checkinDone && (
+                <span className={styles.doneChip}>
+                  <Icon name="check" />
+                  {t('home.checkin.done')}
+                </span>
+              )}
+            </p>
             <p className={styles.muted}>
-              {t('home.checkin.until', {
+              {t(checkinDone ? 'home.checkin.editUntil' : 'home.checkin.until', {
                 date: formatDay(addDays(week, 9), i18n.language, { day: 'numeric', month: 'long' }),
               })}
             </p>
           </div>
           <Link to={paths.checkIn} className={styles.secondaryButton}>
-            {t('home.checkin.action')}
+            {checkinDone ? t('home.checkin.edit') : t('home.checkin.action')}
           </Link>
         </div>
       )}
@@ -334,6 +342,23 @@ function PaceCard({
     : pace!.gap === 0
       ? t('home.pace.onTrack')
       : t(`home.pace.${pace!.tone!}`, { gap: pace!.gap, minutes });
+
+  if (reached)
+    return (
+      <div
+        data-slot="pace"
+        className={`${styles.card} ${styles.paceReached} ${styles.enter}`}
+        style={style}
+      >
+        <span className={styles.trophy} aria-hidden="true">
+          <Icon name="trophy" />
+        </span>
+        <div>
+          <p className={styles.reachedTitle}>{t('home.pace.reachedTitle')}</p>
+          <p className={styles.reachedText}>{t('home.pace.reached')}</p>
+        </div>
+      </div>
+    );
 
   return (
     <div
