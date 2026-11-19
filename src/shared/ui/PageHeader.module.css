@@ -33,4 +33,21 @@
     line-height: var(--lh-heading);
     letter-spacing: var(--ls-heading);
   }
+
+  /* A page's name, not another line of text (Miri, 19.11): a short stroke in the brand gradient. */
+  .title::after {
+    content: '';
+    display: block;
+    width: 34px;
+    height: 4px;
+    margin-block-start: var(--sp-2);
+    border-radius: var(--r-pill);
+    background: var(--grad-brand) border-box;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
 }

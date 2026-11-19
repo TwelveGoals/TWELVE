@@ -295,7 +295,8 @@
       "no_help": "with no help or notes",
       "witness": "in front of a witness",
       "audience_one": "in front of at least {{count}} person",
-      "audience_other": "in front of at least {{count}} people"
+      "audience_other": "in front of at least {{count}} people",
+      "audience_two": "in front of at least {{count}} people"
     }
   },
   "home": {
@@ -318,8 +319,9 @@
       "gentle": "You're a little behind this month. A short session today gets you back on track.",
       "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today makes it smaller. You set this goal, so keep it.",
       "firm": "{{gap}} sessions missed. Time to practise today.",
-      "reached": "This month's goal is reached. Every extra session is a bonus.",
-      "chip": "{{gap}} behind"
+      "reached": "Every session from now on is a bonus. Enjoy the ride!",
+      "chip": "{{gap}} behind",
+      "reachedTitle": "Goal reached!"
     },
     "hours": {
       "title": "Practice hours"
@@ -327,7 +329,10 @@
     "checkin": {
       "title": "Weekly check-in",
       "until": "Open until {{date}}",
-      "action": "Check in"
+      "action": "Check in",
+      "done": "Done",
+      "editUntil": "You can change it until {{date}}",
+      "edit": "Change"
     },
     "strip": {
       "title": "Your 12 months",
@@ -389,8 +394,17 @@
         "over_other": "You passed the {{count}} minutes you planned!",
         "start": "Start",
         "done": "I'm done",
-        "cancel": "Cancel"
-      }
+        "cancel": "Cancel",
+        "hide": "Hide",
+        "show": "Open",
+        "of": "of {{count}} minutes",
+        "left_two": "{{count}} more minutes by your plan",
+        "over_two": "You passed the {{count}} minutes you planned!"
+      },
+      "todayOpen": "You haven't logged today yet",
+      "todayDone": "Today is on the ring. Another one?",
+      "more_two": "{{count}} more sessions",
+      "left_two": "{{count}} more"
     }
   },
   "theme": {
@@ -447,7 +461,8 @@
       "no_help": "Without help or hints?",
       "witness": "In front of a witness?",
       "audience_one": "In front of at least {{count}} person?",
-      "audience_other": "In front of at least {{count}} people?"
+      "audience_other": "In front of at least {{count}} people?",
+      "audience_two": "In front of at least {{count}} people?"
     },
     "yes": "Yes",
     "no": "No",
@@ -470,7 +485,10 @@
       "minutes_other": "{{count}} minutes",
       "seconds_one": "a second",
       "seconds_other": "{{count}} seconds",
-      "and": " and "
+      "and": " and ",
+      "hours_two": "{{count}} hours",
+      "minutes_two": "{{count}} minutes",
+      "seconds_two": "{{count}} seconds"
     },
     "note": {
       "add": "Add a note",
@@ -502,5 +520,63 @@
       "reachedText": "Your {{month}} goal is reached. Every session from now on is a bonus.",
       "reachedButton": "So good"
     }
+  },
+  "checkin": {
+    "title": "How was your week?",
+    "range": "{{from}} to {{to}}",
+    "weekLabel": "Your week",
+    "sessions": "sessions",
+    "sessionsOf": "sessions of {{plan}}",
+    "hours": "practice hours",
+    "feelQuestion": "How did the week feel?",
+    "feelHint": "Pick one. There's no wrong answer.",
+    "feel": {
+      "hard": "Hard",
+      "challenging": "Challenging",
+      "okay": "Okay",
+      "good": "Good",
+      "great": "Great"
+    },
+    "line": {
+      "hard": "Weeks like this happen to everyone. Well done for stopping to check how it went.",
+      "challenging": "It wasn't easy, and you kept going anyway. That counts for a lot.",
+      "okay": "Another week on the way. Keep going at your own pace.",
+      "good": "So good to hear! Keep it up.",
+      "great": "So good! Well done on this week."
+    },
+    "helped": "What helped?",
+    "hindered": "What got in the way?",
+    "optional": "You can note it for yourself, optional",
+    "help": {
+      "sameTime": "Practised at the same time",
+      "startSmall": "Started small",
+      "hadTime": "I had time",
+      "someoneCheered": "Someone cheered me on",
+      "goodMusic": "Good music"
+    },
+    "hinder": {
+      "noTime": "No time",
+      "tired": "Tired",
+      "busy": "Too busy",
+      "weather": "Weather",
+      "noMood": "Not in the mood"
+    },
+    "ownPlaceholder": "Or in your own words…",
+    "add": "Add",
+    "remove": "Remove: {{note}}",
+    "save": "I'm done with the week",
+    "errors": {
+      "feeling": "Pick how the week felt first.",
+      "closed": "This week's check-in has closed.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "doneTitle": "The week is closed!",
+    "doneTitleLow": "The week is closed, and the next one starts fresh",
+    "doneText": "See you next week.",
+    "next": "On to next week",
+    "notOpen": "The weekly check-in opens on {{date}}.",
+    "savedNote": "Already sent this week. You can change it until Tuesday.",
+    "update": "Update the week",
+    "leave": "Leave without saving"
   }
 }

@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import { HomePage } from '@/features/home/HomePage';
 import { Icon } from '@/shared/ui/Icon';
-import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 import styles from './LogPractice.module.css';
 
 // The log opens over home, as in Miri's demo (19.11): a sheet that rises from the bottom on a
@@ -47,7 +46,6 @@ export function LogSheet({ children }: { children: ReactNode }) {
           >
             <div className={styles.sheetBar}>
               <span className={styles.grip} aria-hidden="true" />
-              <ThemeToggle />
               <button
                 type="button"
                 className={styles.close}

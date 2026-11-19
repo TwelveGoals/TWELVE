@@ -1,0 +1,614 @@
+/* The weekly check-in (#71). The app's purple for choices; the challenge's color only on the
+   practised days. One column on a phone; from 640px the week and the feeling beside the notes. */
+
+.page {
+  position: relative;
+  display: grid;
+  gap: var(--sp-7);
+  container-type: inline-size;
+}
+
+/* Out without saving: nothing is kept until "done". In the header, beside light and dark. */
+.leave {
+  display: grid;
+  place-items: center;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--muted);
+}
+
+.leave svg {
+  width: 20px;
+  height: 20px;
+}
+
+.leave:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.intro {
+  display: grid;
+  gap: 2px;
+}
+
+/* The question, below the page's title: clearly smaller, so the title stays the title. */
+.title {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-subheading);
+}
+
+.range {
+  margin: 0;
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+}
+
+.columns {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.column {
+  display: grid;
+  gap: var(--card-gap);
+  align-content: start;
+}
+
+@container (min-width: 640px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-9);
+  }
+}
+
+.card,
+.none {
+  display: grid;
+  gap: var(--sp-6);
+  padding: var(--sp-8);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+}
+
+.none {
+  justify-items: start;
+}
+
+.none p {
+  margin: 0;
+}
+
+/* The week */
+.week {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: var(--sp-2);
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid color-mix(in srgb, var(--cat, var(--brand)) 28%, var(--line));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cat, var(--brand)) 10%, var(--surface));
+  color: var(--on-brand);
+  animation: dot-in 0.5s var(--ease-out) calc(var(--i) * 90ms) both;
+}
+
+.dot svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+
+.on {
+  border-color: transparent;
+  background: var(--cat-grad, var(--grad-brand)) border-box;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cat, var(--brand)) 40%, transparent);
+}
+
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.dayName {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+/* The week's numbers, open on the card: a small ring for the sessions, a clock for the hours. */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--sp-5);
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  background: var(--glass-line);
+}
+
+.miniRing {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.miniBg,
+.miniFg {
+  fill: none;
+  stroke-width: 7;
+}
+
+.miniBg {
+  stroke: color-mix(in srgb, var(--cat, var(--brand)) 15%, var(--surface));
+}
+
+.miniFg {
+  stroke: var(--cat, var(--brand));
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 0.9s var(--ease-out);
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: color-mix(in oklab, var(--brand) 70%, var(--text));
+}
+
+.statIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.stat p {
+  display: grid;
+  margin: 0;
+}
+
+.stat b {
+  font-size: var(--fs-number);
+  font-weight: var(--fw-heavy);
+  line-height: 1.1;
+}
+
+.stat p span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+/* The feeling */
+.question {
+  margin: 0;
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  text-align: center;
+}
+
+.weather {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-1);
+}
+
+.w {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-primary);
+  padding: var(--sp-4) 2px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--dur-toggle),
+    transform 0.3s var(--ease-out);
+}
+
+.w svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.w span {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+.w[aria-checked='true'] {
+  border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+  background: var(--glass-strong);
+  /* Purple, readable in light and dark */
+  color: color-mix(in oklab, var(--brand) 70%, var(--text));
+  transform: translateY(-3px);
+}
+
+.w[aria-checked='true'] svg {
+  transform: scale(1.18);
+}
+
+.w[aria-checked='true'] .sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.feelLine {
+  min-height: 42px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  text-align: center;
+  animation: swap 0.45s var(--ease-out);
+}
+
+.hint {
+  color: var(--faint);
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* What helped and what got in the way */
+.notes {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.notes + .notes {
+  margin-top: var(--sp-4);
+}
+
+.label {
+  margin: 0;
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-heavy);
+}
+
+.label small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  padding: 0 var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+}
+
+.mine {
+  gap: var(--sp-2);
+  padding-inline-end: var(--sp-1);
+  cursor: default;
+  animation: mine 0.5s var(--ease-out);
+}
+
+@keyframes mine {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.bin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--warn-ink);
+  cursor: pointer;
+}
+
+.bin:hover {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+}
+
+.bin svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ownRow {
+  position: relative;
+  display: flex;
+}
+
+.own {
+  width: 100%;
+  min-height: var(--target-primary);
+  padding: var(--sp-4) var(--sp-5);
+  padding-inline-end: 52px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 35%, var(--glass-line));
+  border-radius: var(--r-icon);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+}
+
+.own::placeholder {
+  color: var(--muted);
+}
+
+.add {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 5px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-xs);
+  background: var(--glass-strong);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background var(--dur-toggle);
+}
+
+.add svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
+}
+
+.ready .add {
+  border-color: transparent;
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+}
+
+.chip:focus-visible,
+.w:focus-visible,
+.bin:focus-visible,
+.add:focus-visible,
+.own:focus-visible,
+.save:focus-visible,
+.secondary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.error {
+  margin: 0;
+  color: var(--warn-ink);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.save {
+  min-height: var(--btn-primary-height);
+  padding-inline: var(--sp-9);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font: inherit;
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+  cursor: pointer;
+  transition: transform var(--dur-toggle);
+}
+
+.save:active {
+  transform: var(--pressed-shift);
+}
+
+.secondary {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  color: var(--text);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+/* After saving */
+.moment {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--sp-5);
+  padding: var(--sp-10);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  animation: fade 0.35s ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.mring {
+  width: 150px;
+  height: 150px;
+}
+
+.mbg,
+.mfg {
+  fill: none;
+  stroke-width: 10;
+}
+
+.mbg {
+  stroke: color-mix(in srgb, var(--cat, var(--brand)) 15%, var(--surface));
+}
+
+.mfg {
+  stroke: url(#checkin-ring);
+  stroke-linecap: round;
+  stroke-dasharray: 408;
+  stroke-dashoffset: var(--off);
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: fill-ring 1.2s 0.2s var(--ease-out) both;
+}
+
+@keyframes fill-ring {
+  from {
+    stroke-dashoffset: 408;
+  }
+}
+
+.mring text {
+  fill: var(--text);
+  font-size: 34px;
+  font-weight: var(--fw-heavy);
+}
+
+.momentTitle {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: var(--fw-heavy);
+}
+
+.momentText {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .feelLine,
+  .mine,
+  .moment,
+  .mfg,
+  .w,
+  .w svg,
+  .w[aria-checked='true'] .sun {
+    animation: none;
+    transition: none;
+  }
+}
+
+.savedNote {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-self: start;
+  margin: var(--sp-2) 0 0;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.savedNote svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The number at the start of its block: right in Hebrew, left in English (Miri, 19.11). */
+.stat p {
+  justify-items: start;
+}

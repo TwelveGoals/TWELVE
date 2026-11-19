@@ -115,9 +115,9 @@
   /* Moments: sparkle, trophy. Decorative only */
   --gold: #ffc53d;
 
-  --shadow: 0 10px 32px rgba(76, 52, 180, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow: 0 8px 28px rgba(76, 52, 180, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
   --glow-brand: 0 12px 28px color-mix(in srgb, var(--brand) 35%, transparent);
-  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --btn-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 
   /* Typography: Plus Jakarta Sans for English, Rubik for Hebrew (set by the page language below) */
   --font-sans:
@@ -251,7 +251,7 @@
     --warn-soft: #3a2b0c;
     --warn-glass: rgba(245, 165, 36, 0.16);
     --warn-ink: #ffd68a;
-    --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -279,7 +279,7 @@
   --warn-soft: #3a2b0c;
   --warn-glass: rgba(245, 165, 36, 0.16);
   --warn-ink: #ffd68a;
-  --shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 /* Solid surfaces for people who ask for less transparency, and for browsers without blur. */

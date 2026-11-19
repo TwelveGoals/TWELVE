@@ -13,5 +13,5 @@
 }
 
 .empty {
-  fill: var(--faint);
+  fill: color-mix(in srgb, var(--muted) 55%, transparent);
 }

@@ -274,7 +274,7 @@ describe("home, during the month (Miri's demo 5)", () => {
     expect(await line('You reached the goal!')).toBeInTheDocument();
     expect(screen.getByText('Bonus')).toBeInTheDocument();
     expect(
-      screen.getByText("This month's goal is reached. Every extra session is a bonus."),
+      screen.getByText('Every session from now on is a bonus. Enjoy the ride!'),
     ).toBeInTheDocument();
   });
 
@@ -285,8 +285,14 @@ describe("home, during the month (Miri's demo 5)", () => {
     // The start stays on the device, so the timer survives closing the app.
     expect(Number(localStorage.getItem('twelve:timer'))).toBeGreaterThan(0);
 
+    // Its own window opens with the big clock (Miri, 19.11); Hide keeps it running in the card.
+    const window = screen.getByRole('dialog', { name: 'The timer is running' });
+    fireEvent.click(within(window).getByRole('button', { name: 'Hide' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+
     at('2026-12-09T10:20:00Z');
-    fireEvent.click(screen.getByRole('button', { name: "I'm done" }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: "I'm done" }));
     await waitFor(() => expect(router.state.location.pathname).toBe(paths.logPractice));
     expect(localStorage.getItem('twelve:timer')).toBeNull();
     expect(
