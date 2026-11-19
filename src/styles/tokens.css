@@ -13,7 +13,7 @@
   --surface2: #f6f3ff;
   --line: #e4dff5;
 
-  /* Background blobs: three static color fields behind every screen */
+  /* Background blobs: three color fields behind every screen (they breathe from 18.11) */
   --blob-1: rgba(123, 92, 245, 0.55);
   --blob-2: rgba(45, 212, 191, 0.45);
   --blob-3: rgba(255, 154, 98, 0.45);
@@ -207,6 +207,10 @@
   --dur-enter: 520ms;
   --stagger: 60ms; /* between one card and the next; mirrored as STAGGER_MS in motion.ts */
   --dur-count: 700ms; /* rings, bars and numbers filling; mirrored as COUNT_MS */
+  /* The background breathing (idea 2 of 18.11): one way, then back; different so it never repeats. */
+  --dur-breath-1: 11s;
+  --dur-breath-2: 14s;
+  --dur-breath-3: 17s;
 
   /* Layout */
   --sidebar-tablet: 76px;
