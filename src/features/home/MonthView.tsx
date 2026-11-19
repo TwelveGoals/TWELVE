@@ -3,7 +3,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import { CATEGORY_ICONS } from '@/features/journey/categoryIcons';
-import { goalConditions, goalTarget, localName } from '@/features/journey/goalText';
+import { goalConditions, goalTarget, localName, challengeIn } from '@/features/journey/goalText';
 import type { Library } from '@/features/journey/journeySetup';
 import { gapWords } from '@/features/practice/gapWords';
 import type { PracticeStation } from '@/features/practice/practice';
@@ -48,12 +48,7 @@ export function MonthView({ station, today, library, logged, order, areas }: Pro
   const skill = library.skills.find((s) => s.id === station.skillId);
   const category = library.categories.find((c) => c.id === skill?.category_id);
   const code = category?.code ?? 'habits';
-  const challenge =
-    station.challenge ??
-    (skill
-      ? ((language === 'he' ? skill.description_he : skill.description_en) ??
-        localName(skill, language))
-      : '');
+  const { title: challenge, own } = challengeIn(station.challenge, skill, language);
   const month = new Intl.DateTimeFormat(i18n.language, { month: 'long', timeZone: 'UTC' }).format(
     new Date(`${station.startsOn}T00:00:00Z`),
   );
@@ -73,6 +68,11 @@ export function MonthView({ station, today, library, logged, order, areas }: Pro
         </span>
         <div>
           <h2 className={styles.title}>{challenge}</h2>
+          {own && (
+            <p className={styles.own}>
+              “<bdi>{own}</bdi>”
+            </p>
+          )}
           <p className={styles.sub}>{goal ? t('home.now.goalLine', { month, goal }) : month}</p>
         </div>
       </header>
@@ -87,12 +87,13 @@ export function MonthView({ station, today, library, logged, order, areas }: Pro
         style={{ ...order(1), gridArea: areas.month }}
       />
 
-      <div className={styles.side} style={{ gridArea: areas.side }}>
+      <div className={`${styles.side} homeSide`} style={{ gridArea: areas.side }}>
         <RecordRoad station={station} library={library} month={month} style={order(2)} />
         <PracticeTimer plan={station.minutesPerSession ?? 30} style={order(3)} />
         <Link
           ref={ctaRef}
           to={paths.logPractice}
+          data-slot="cta"
           className={`${styles.primary} ${styles.enter}`}
           style={order(4)}
         >
@@ -350,7 +351,11 @@ function RecordRoad({
 
   if (first == null || best == null || (station.metricType === 'streak' && best === 0)) {
     return (
-      <div className={`${styles.card} ${styles.record} ${styles.enter}`} style={style}>
+      <div
+        data-slot="record"
+        className={`${styles.card} ${styles.record} ${styles.enter}`}
+        style={style}
+      >
         <p className={styles.recTitle}>{title}</p>
         <p className={styles.recNote}>{t('home.now.record.empty')}</p>
       </div>
@@ -367,7 +372,11 @@ function RecordRoad({
   const at = `${progress * 100}%`;
 
   return (
-    <div className={`${styles.card} ${styles.record} ${styles.enter}`} style={style}>
+    <div
+      data-slot="record"
+      className={`${styles.card} ${styles.record} ${styles.enter}`}
+      style={style}
+    >
       <p className={styles.recTitle}>{title}</p>
       <div className={styles.road}>
         <div className={styles.fill} style={{ inlineSize: at }} />
@@ -464,6 +473,7 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
 
   return (
     <div
+      data-slot="timer"
       className={`${styles.card} ${styles.timerCard} ${running ? styles.running : ''} ${styles.enter}`}
       style={style}
     >

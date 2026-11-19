@@ -57,3 +57,22 @@ export function goalConditions(goal: GoalFields, t: TFunction) {
       : t(`goal.inSentence.${code}` as 'goal.inSentence.one_go'),
   );
 }
+
+// The challenge in the app's language (Miri, 19.11, option C). The user's own words when they are
+// written in this language; otherwise the skill's wording from the library, which exists in both,
+// with her words kept as she wrote them beside it. Her words are never machine-translated.
+export function challengeIn(
+  ownWords: string | null,
+  skill: Skill | undefined,
+  language: string,
+): { title: string; own: string | null } {
+  const fromLibrary = skill
+    ? ((language === 'he' ? skill.description_he : skill.description_en) ??
+      localName(skill, language))
+    : '';
+  if (!ownWords) return { title: fromLibrary, own: null };
+  const writtenInHebrew = /[\u0590-\u05FF]/.test(ownWords);
+  if ((language === 'he') === writtenInHebrew || !fromLibrary)
+    return { title: ownWords, own: null };
+  return { title: fromLibrary, own: ownWords };
+}

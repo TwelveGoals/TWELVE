@@ -18,17 +18,95 @@
   white-space: nowrap;
 }
 
+/* Over home: a dimmed backdrop, and the sheet. A phone gets it from the bottom; from 640px it is
+   a dialog in the middle. Media queries, not the app's container: the sheet sits on the page. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 10, 40, 0.42);
+  animation: fade 0.3s ease-out both;
+}
+
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 41;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-3) var(--sp-8) calc(var(--sp-8) + env(safe-area-inset-bottom));
+  border: 1px solid var(--glass-line);
+  border-bottom: 0;
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  background: var(--glass-strong);
+  box-shadow: 0 -12px 40px rgba(40, 20, 120, 0.25);
+  backdrop-filter: var(--glass-sheet-filter);
+  animation: sheet-up 0.45s var(--ease-out) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: min(600px, calc(100vw - 48px));
+    max-height: min(88dvh, 900px);
+    padding-bottom: var(--sp-8);
+    border-bottom: 1px solid var(--glass-line);
+    border-radius: var(--r-sheet);
+    box-shadow: 0 24px 60px rgba(40, 20, 120, 0.3);
+    transform: translate(-50%, -50%);
+    animation: dialog-in 0.35s var(--ease-out) both;
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 24px));
+    }
+  }
+}
+
+/* The sheet's bar: a grip on a phone, light and dark, and close. */
+.sheetBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  position: relative;
+  min-height: var(--target-secondary);
+}
+
+.grip {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--faint);
+  opacity: 0.6;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .grip {
+    display: none;
+  }
+}
+
 .form,
 .none {
   display: grid;
   gap: var(--sp-7);
-  padding: var(--sp-8);
-  border: 1px solid var(--glass-line);
-  border-radius: var(--r-sheet);
-  background: var(--glass-strong);
-  box-shadow: var(--shadow);
-  backdrop-filter: var(--glass-sheet-filter);
-  animation: rise 0.45s var(--ease-out) both;
 }
 
 .none {
@@ -49,7 +127,7 @@
 
 .head {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: var(--sp-5);
 }
@@ -91,8 +169,12 @@
   place-items: center;
   width: var(--target-secondary);
   height: var(--target-secondary);
+  padding: 0;
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-pill);
+  background: var(--glass);
   color: var(--muted);
+  cursor: pointer;
 }
 
 .close:focus-visible,
@@ -557,6 +639,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .sheet,
   .form,
   .none,
   .attemptBody,
@@ -578,4 +662,13 @@
   .ripple {
     display: none;
   }
+}
+
+/* The user's own words, kept as written when the app is in the other language (19.11). */
+.own {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  unicode-bidi: isolate;
 }

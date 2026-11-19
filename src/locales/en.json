@@ -316,7 +316,7 @@
       "title": "Your pace",
       "onTrack": "You're right on plan. Keep it going.",
       "gentle": "You're a little behind this month. A short session today gets you back on track.",
-      "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today closes the gap. You set this goal, so keep it.",
+      "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today makes it smaller. You set this goal, so keep it.",
       "firm": "{{gap}} sessions missed. Time to practise today.",
       "reached": "This month's goal is reached. Every extra session is a bonus.",
       "chip": "{{gap}} behind"

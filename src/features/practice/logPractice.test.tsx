@@ -130,7 +130,9 @@ function renderAt(path: string) {
   return router;
 }
 
-const open = () => screen.findByRole('heading', { level: 2, name: 'Great session!' });
+// Home renders under the sheet now (19.11), so the first render takes a little longer.
+const open = () =>
+  screen.findByRole('heading', { level: 2, name: 'Great session!' }, { timeout: 5000 });
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const saved = () => writes.filter((write) => write.table === 'practice_logs');
 const wheel = (name: string) => screen.getByRole('spinbutton', { name });

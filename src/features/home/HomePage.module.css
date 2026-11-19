@@ -470,22 +470,113 @@
   }
 }
 
-/* Desktop: a wider page; the month in two columns and a side column with the cards. */
+/* Desktop: a bento (Miri, 19.11). The ring tall on one side; beside it the record across two
+   columns, then the timer and the pace, then the button and the hours, the same height so they line
+   up; the check-in and the 12 months as a path across the whole width. The wrappers step aside
+   (display: contents) so every card is placed on the one grid. */
 @container app (min-width: 1024px) {
   .layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      'note note aside'
-      'head head aside'
-      'month side aside';
-    column-gap: var(--sp-8);
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'checkin checkin checkin'
+      'strip strip strip';
+    gap: var(--sp-9);
+    align-items: stretch;
   }
 
+  .layout :global(.homeSide),
   .aside {
-    grid-template-columns: minmax(0, 1fr);
+    display: contents;
   }
 
-  .aside .stations {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .layout [data-slot='record'] {
+    grid-area: record;
+  }
+
+  .layout [data-slot='timer'] {
+    grid-area: timer;
+  }
+
+  .layout [data-slot='pace'] {
+    grid-area: pace;
+  }
+
+  .layout [data-slot='cta'] {
+    grid-area: cta;
+    height: auto;
+    min-height: 0;
+  }
+
+  .layout [data-slot='hours'] {
+    grid-area: hours;
+    align-content: center;
+  }
+
+  .layout [data-slot='checkin'] {
+    grid-area: checkin;
+  }
+
+  .layout [data-slot='strip'] {
+    grid-area: strip;
+  }
+
+  /* The 12 months as a path: the stations joined by a line. */
+  .layout [data-slot='strip'] .stations {
+    position: relative;
+  }
+
+  .layout [data-slot='strip'] .stations::before {
+    content: '';
+    z-index: 0;
+    position: absolute;
+    inset-inline: calc(100% / 24);
+    top: 18px;
+    height: 2px;
+    background: color-mix(in srgb, var(--faint) 45%, transparent);
+  }
+
+  .layout [data-slot='strip'] .station {
+    position: relative;
+  }
+
+  /* Above the line, each in its own color. */
+  .layout [data-slot='strip'] .dot {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* No empty rows: without the note of last month or the check-in, their rows go. */
+  .layout:not(:has(.previous)) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'checkin checkin checkin'
+      'strip strip strip';
+  }
+
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout:not(:has(.previous)):not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
   }
 }
