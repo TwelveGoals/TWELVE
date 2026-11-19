@@ -100,7 +100,8 @@
     display: block;
     width: 54vmin;
     height: 54vmin;
-    top: -24vmin;
+    /* Its upper half in the empty band above the cards, the lower half behind them (Miri, 19.11). */
+    top: 2vmin;
     inset-inline-end: 6vw;
     /* The stations as soft dots joined by a fine dashed track, like the logo. */
     fill: color-mix(in srgb, var(--brand) 16%, transparent);

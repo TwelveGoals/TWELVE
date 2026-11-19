@@ -510,9 +510,9 @@
 }
 
 /* ---- Layouts (Miri, 18.11: each width its own) ---- */
-/* Phone: one grid for every card (the wrappers step aside). The month and the record first, the
-   pace and the hours side by side, then the timer and the check-in, and "I practised today" just
-   before the 12 months, at the end where it is easy to find (Miri, 19.11). */
+/* Phone: one grid for every card (the wrappers step aside). The month and the record first, then
+   the pace, the hours, the timer, the check-in and the 12 months, and "I practised today" last,
+   where the page ends (Miri, 19.11). */
 .layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -521,11 +521,12 @@
     'head head'
     'month month'
     'record record'
-    'pace hours'
+    'pace pace'
+    'hours hours'
     'timer timer'
     'checkin checkin'
-    'cta cta'
-    'strip strip';
+    'strip strip'
+    'cta cta';
   gap: var(--sp-4);
 }
 
@@ -535,20 +536,14 @@
     'head head'
     'month month'
     'record record'
-    'pace hours'
+    'pace pace'
+    'hours hours'
     'timer timer'
-    'cta cta'
-    'strip strip';
+    'strip strip'
+    'cta cta';
 }
 
 @container app (max-width: 639px) {
-  /* Half a phone wide: the title above the numbers. */
-  .layout [data-slot='hours'] .row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-1);
-  }
-
   .layout:not(:has([data-slot='pace'])) [data-slot='hours'] {
     grid-column: 1 / -1;
   }
@@ -588,7 +583,8 @@
   grid-area: strip;
 }
 
-/* Tablet: the ring beside the record and the timer; the rest two by two. */
+/* Tablet: the ring beside the record and the timer; the pace and the hours side by side; the
+   button last. */
 @container app (min-width: 640px) {
   .layout,
   .layout:not(:has([data-slot='checkin'])) {
@@ -598,8 +594,9 @@
       'month record'
       'month timer'
       'pace hours'
-      'checkin cta'
-      'strip strip';
+      'checkin checkin'
+      'strip strip'
+      'cta cta';
     gap: var(--card-gap);
   }
 }
