@@ -502,5 +502,61 @@
       "reachedText": "Your {{month}} goal is reached. Every session from now on is a bonus.",
       "reachedButton": "So good"
     }
+  },
+  "checkin": {
+    "title": "How was your week?",
+    "range": "{{from}} to {{to}}",
+    "weekLabel": "Your week",
+    "sessions": "sessions",
+    "sessionsOf": "sessions of {{plan}}",
+    "hours": "practice hours",
+    "feelQuestion": "How did the week feel?",
+    "feelHint": "Pick one. There's no wrong answer.",
+    "feel": {
+      "hard": "Hard",
+      "challenging": "Challenging",
+      "okay": "Okay",
+      "good": "Good",
+      "great": "Great"
+    },
+    "line": {
+      "hard": "Weeks like this happen to everyone. Well done for stopping to check how it went.",
+      "challenging": "It wasn't easy, and you kept going anyway. That counts for a lot.",
+      "okay": "Another week on the way. Keep going at your own pace.",
+      "good": "So good to hear! Keep it up.",
+      "great": "So good! Well done on this week."
+    },
+    "helped": "What helped?",
+    "hindered": "What got in the way?",
+    "optional": "You can note it for yourself, optional",
+    "help": {
+      "sameTime": "Practised at the same time",
+      "startSmall": "Started small",
+      "hadTime": "I had time",
+      "someoneCheered": "Someone cheered me on",
+      "goodMusic": "Good music"
+    },
+    "hinder": {
+      "noTime": "No time",
+      "tired": "Tired",
+      "busy": "Too busy",
+      "weather": "Weather",
+      "noMood": "Not in the mood"
+    },
+    "ownPlaceholder": "Or in your own words…",
+    "add": "Add",
+    "remove": "Remove: {{note}}",
+    "save": "I'm done with the week",
+    "errors": {
+      "feeling": "Pick how the week felt first.",
+      "closed": "This week's check-in has closed.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "doneTitle": "The week is closed!",
+    "doneTitleLow": "The week is closed, and the next one starts fresh",
+    "doneText": "See you next week.",
+    "next": "On to next week",
+    "notOpen": "The weekly check-in opens on {{date}}.",
+    "closedDone": "This week's check-in is done. See you next week."
   }
 }
