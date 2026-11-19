@@ -176,3 +176,32 @@ export function openCheckinWeek(today: string) {
   if (day <= 2) return addDays(weekStart(today), -7);
   return null;
 }
+
+// Home as in Miri's demo 5 (18.11) ------------------------------------------------------------
+
+// The days of a station's month, 28 to 31.
+export function daysInMonth(startsOn: string) {
+  return Number(monthEnd(startsOn).slice(8, 10));
+}
+
+// The first day a log met the whole goal, or null. Sessions after it are a bonus.
+export function reachedOn(
+  goal: GoalNumber,
+  lowerIsHarder: boolean,
+  logs: (LogInput & { practicedOn: string })[],
+) {
+  const days = logs
+    .filter((log) => meetsGoal(goal, lowerIsHarder, log))
+    .map((log) => log.practicedOn)
+    .sort();
+  return days[0] ?? null;
+}
+
+// How far along the road from the month's first result to the goal the best one is, 0 to 1.
+export function roadProgress(first: number, best: number, target: number, lowerIsHarder: boolean) {
+  if (meetsNumber(best, target, lowerIsHarder)) return 1;
+  const span = lowerIsHarder ? first - target : target - first;
+  if (span <= 0) return 0;
+  const gone = lowerIsHarder ? first - best : best - first;
+  return Math.min(1, Math.max(0, gone / span));
+}

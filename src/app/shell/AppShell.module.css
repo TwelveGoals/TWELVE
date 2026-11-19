@@ -34,4 +34,9 @@
   .content {
     max-width: var(--content-desktop);
   }
+
+  /* A screen laid out in columns on desktop (home) asks for a wider page. */
+  .content:has([data-layout='wide']) {
+    max-width: var(--content-wide);
+  }
 }

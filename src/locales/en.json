@@ -310,22 +310,8 @@
       "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st.",
       "changeUntil": "You can change it until {{until}}. On {{date}} it locks."
     },
-    "month": {
-      "kicker": "Month {{index}} of 12 · {{month}}"
-    },
     "previous": "You can still log {{month}} sessions until tonight.",
     "emptyNote": "An empty month counts as not reached. Next month is a fresh start.",
-    "goal": {
-      "best": "best",
-      "days": "days",
-      "done": "done",
-      "notYet": "not yet",
-      "reached": "Goal reached"
-    },
-    "daysLeft_one": "day left",
-    "daysLeft_other": "days left",
-    "lastDay": "last day of the month",
-    "sessions": "sessions done, of planned so far",
     "pace": {
       "title": "Your pace",
       "onTrack": "You're right on plan. Keep it going.",
@@ -333,7 +319,6 @@
       "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today closes the gap. You set this goal, so keep it.",
       "firm": "{{gap}} sessions missed. Time to practise today.",
       "reached": "This month's goal is reached. Every extra session is a bonus.",
-      "log": "Log today's practice",
       "chip": "{{gap}} behind"
     },
     "hours": {
@@ -353,6 +338,58 @@
         "current": "this month",
         "planned": "planned",
         "empty": "empty"
+      }
+    },
+    "now": {
+      "goalLine": "{{month}} · Goal: {{goal}}",
+      "cta": "I practised today",
+      "weekLabel": "This week",
+      "sessionsLabel": "sessions",
+      "ringLabel": "{{month}}: {{count}} of {{plan}} sessions this week",
+      "legend": {
+        "trained": "Practised",
+        "bonus": "Bonus",
+        "none": "No session"
+      },
+      "more_one": "one more session",
+      "more_other": "{{count}} more sessions",
+      "left_one": "one more",
+      "left_other": "{{count}} more",
+      "ordinal": {
+        "1": "first",
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "fifth",
+        "6": "sixth",
+        "7": "seventh",
+        "8": "{{count}}th"
+      },
+      "line": {
+        "reached": "{{month}}'s goal is <b>reached</b>. Every session from now on is a bonus.",
+        "over": "<b>{{count}} sessions</b> this week, more than you planned. Well done!",
+        "complete": "<b>{{count}} of {{plan}} sessions</b> you planned this week. The week is complete!",
+        "loggedToday": "Your {{ordinal}} session this week is logged. <b>{{more}}</b> and the week is on plan.",
+        "progress": "<b>{{count}} of {{plan}} sessions</b> you planned this week. {{left}} to keep to the plan."
+      },
+      "record": {
+        "fastest": "Your fastest time in {{month}}",
+        "best": "Your best in {{month}}",
+        "empty": "No result yet. When you try the challenge, it shows here.",
+        "reached": "<b>You reached the goal!</b>",
+        "gap": "Only <b>{{gap}}</b>, and you reach the goal."
+      },
+      "timer": {
+        "title": "Practice timer",
+        "running": "The timer is running",
+        "hint": "Start it when you begin, and the time goes into your log by itself.",
+        "left_one": "One more minute by your plan",
+        "left_other": "{{count}} more minutes by your plan",
+        "over_one": "You passed the minute you planned!",
+        "over_other": "You passed the {{count}} minutes you planned!",
+        "start": "Start",
+        "done": "I'm done",
+        "cancel": "Cancel"
       }
     }
   },
@@ -381,7 +418,8 @@
       "plan": "plan",
       "timer": "timer",
       "other": "Other",
-      "custom": "Minutes"
+      "custom": "Minutes",
+      "fromTimer": "The timer counted the time. You can change it:"
     },
     "attempt": {
       "title": "Did you try the challenge today?",
