@@ -565,10 +565,10 @@
       'month record record'
       'month timer pace'
       'month cta hours'
-      'checkin checkin checkin'
-      'strip strip strip';
-    /* Tight enough for one screen on a laptop, without scrolling (Miri, 19.11). */
-    gap: var(--sp-5);
+      'checkin strip strip';
+    /* Room between the cards, and still one screen on a laptop (Miri, 19.11): the check-in sits
+       beside the 12 months instead of a row of its own. */
+    gap: var(--sp-6) var(--sp-8);
     align-items: stretch;
   }
 
@@ -602,6 +602,10 @@
 
   .layout [data-slot='checkin'] {
     grid-area: checkin;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--sp-4);
   }
 
   .layout [data-slot='strip'] {
@@ -645,8 +649,7 @@
       'month record record'
       'month timer pace'
       'month cta hours'
-      'checkin checkin checkin'
-      'strip strip strip';
+      'checkin strip strip';
   }
 
   .layout:not(:has([data-slot='checkin'])) {

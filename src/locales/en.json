@@ -393,7 +393,10 @@
         "over_other": "You passed the {{count}} minutes you planned!",
         "start": "Start",
         "done": "I'm done",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "hide": "Hide",
+        "show": "Open",
+        "of": "of {{count}} minutes"
       }
     }
   },
@@ -562,6 +565,7 @@
     "next": "On to next week",
     "notOpen": "The weekly check-in opens on {{date}}.",
     "savedNote": "Already sent this week. You can change it until Tuesday.",
-    "update": "Update the week"
+    "update": "Update the week",
+    "leave": "Leave without saving"
   }
 }

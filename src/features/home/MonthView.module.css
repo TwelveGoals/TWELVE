@@ -580,3 +580,156 @@
   font-weight: var(--fw-semibold);
   unicode-bidi: isolate;
 }
+
+/* The running timer's own window: small, glass, a big clock that fills toward the plan. */
+.timerScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 10, 40, 0.4);
+  animation: timer-fade 0.3s ease-out both;
+}
+
+.timerWindow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 41;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+  width: min(380px, calc(100vw - 32px));
+  padding: var(--sp-9) var(--sp-8) var(--sp-8);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-sheet);
+  background: var(--glass-strong);
+  box-shadow: 0 24px 60px rgba(40, 20, 120, 0.3);
+  backdrop-filter: var(--glass-sheet-filter);
+  transform: translate(-50%, -50%);
+  animation: timer-in 0.35s var(--ease-out) both;
+}
+
+@keyframes timer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes timer-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 24px)) scale(0.96);
+  }
+}
+
+.bigTimer {
+  width: 220px;
+  height: 220px;
+  grid-area: 1 / 1;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--brand) 30%, transparent));
+}
+
+.bigBg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  stroke-width: 14;
+}
+
+.bigFg {
+  fill: none;
+  stroke: url(#big-timer-grad);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.bigDot {
+  fill: var(--surface);
+  stroke: var(--brand);
+  stroke-width: 3;
+  transition:
+    cx 1s linear,
+    cy 1s linear;
+  animation: timer-beat 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes timer-beat {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.bigClock {
+  grid-area: 1 / 1;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.bigClock b {
+  font-size: 52px;
+  font-weight: var(--fw-heavy);
+  letter-spacing: -0.02em;
+}
+
+.bigClock span,
+.bigLeft {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.bigLeft {
+  margin: 0;
+  font-size: var(--fs-body-strong);
+}
+
+.bigBtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+
+.bigBtns button {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.bigBtns .bigDone {
+  flex-basis: 100%;
+  border-color: transparent;
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  box-shadow: var(--glow-brand);
+}
+
+.bigBtns button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timerScrim,
+  .timerWindow,
+  .bigFg,
+  .bigDot {
+    animation: none;
+    transition: none;
+  }
+}

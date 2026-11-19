@@ -2,9 +2,35 @@
    practised days. One column on a phone; from 640px the week and the feeling beside the notes. */
 
 .page {
+  position: relative;
   display: grid;
   gap: var(--sp-7);
   container-type: inline-size;
+}
+
+/* Out without saving: nothing is kept until "done". */
+.leave {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--muted);
+}
+
+.leave svg {
+  width: 20px;
+  height: 20px;
+}
+
+.leave:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .intro {

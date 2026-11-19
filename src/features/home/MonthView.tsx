@@ -1,4 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
@@ -441,6 +442,7 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
   const navigate = useNavigate();
   const [startedAt, setStartedAt] = useState<number | null>(readStart);
   const [now, setNow] = useState(() => Date.now());
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (startedAt == null) return;
@@ -459,10 +461,12 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
     writeStart(at);
     setNow(at);
     setStartedAt(at);
+    setOpen(true);
   };
   const cancel = () => {
     writeStart(null);
     setStartedAt(null);
+    setOpen(false);
   };
   const finish = () => {
     // From the clock itself, not the last tick shown.
@@ -512,8 +516,8 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
               <button type="button" className={styles.stop} onClick={finish}>
                 {t('home.now.timer.done')}
               </button>
-              <button type="button" onClick={cancel}>
-                {t('home.now.timer.cancel')}
+              <button type="button" onClick={() => setOpen(true)}>
+                {t('home.now.timer.show')}
               </button>
             </>
           ) : (
@@ -532,9 +536,72 @@ function PracticeTimer({ plan, style }: { plan: number; style: CSSProperties }) 
           )}
         </div>
       </div>
+      {running &&
+        open &&
+        createPortal(
+          <>
+            <div className={styles.timerScrim} aria-hidden="true" onClick={() => setOpen(false)} />
+            <section
+              className={styles.timerWindow}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('home.now.timer.running')}
+            >
+              <svg className={styles.bigTimer} viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="big-timer-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#4f2fd6" />
+                    <stop offset="0.6" stopColor="#7b5cf5" />
+                    <stop offset="1" stopColor="var(--cat, #a98bfa)" />
+                  </linearGradient>
+                </defs>
+                <circle className={styles.bigBg} cx="110" cy="110" r="96" />
+                <circle
+                  className={styles.bigFg}
+                  cx="110"
+                  cy="110"
+                  r="96"
+                  strokeDasharray={BIG_LENGTH.toFixed(0)}
+                  strokeDashoffset={(BIG_LENGTH * (1 - share)).toFixed(1)}
+                />
+                <circle
+                  className={styles.bigDot}
+                  cx={110 + 96 * Math.sin(share * 2 * Math.PI)}
+                  cy={110 - 96 * Math.cos(share * 2 * Math.PI)}
+                  r="8"
+                />
+              </svg>
+              <div className={styles.bigClock}>
+                <b className="num" dir="ltr">
+                  {clock}
+                </b>
+                <span>{t('home.now.timer.of', { count: plan })}</span>
+              </div>
+              <p className={styles.bigLeft} role="status">
+                {seconds >= plan * 60
+                  ? t('home.now.timer.over', { count: plan })
+                  : t('home.now.timer.left', { count: leftMinutes })}
+              </p>
+              <div className={styles.bigBtns}>
+                <button type="button" className={styles.bigDone} onClick={finish}>
+                  {t('home.now.timer.done')}
+                </button>
+                <button type="button" onClick={() => setOpen(false)}>
+                  {t('home.now.timer.hide')}
+                </button>
+                <button type="button" onClick={cancel}>
+                  {t('home.now.timer.cancel')}
+                </button>
+              </div>
+            </section>
+          </>,
+          document.body,
+        )}
     </div>
   );
 }
+
+const BIG_LENGTH = 2 * Math.PI * 96;
 
 const PARTICLES = 14;
 

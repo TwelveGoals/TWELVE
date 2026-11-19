@@ -196,7 +196,10 @@ function CheckInForm({
 
   const lowWeek = feeling != null && feeling <= 1;
   return (
-    <div className={styles.page} style={colors}>
+    <div className={styles.page} style={colors} data-layout="wide">
+      <Link to={paths.home} className={styles.leave} aria-label={t('checkin.leave')}>
+        <Icon name="x" />
+      </Link>
       <div className={styles.intro}>
         <h2 className={styles.title}>{t('checkin.title')}</h2>
         {saved && (
