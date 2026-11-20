@@ -363,12 +363,40 @@ describe('home, other months', () => {
     expect(screen.queryByText('Your pace')).not.toBeInTheDocument();
   });
 
-  it('on the 1st, says last month can still be logged until tonight', async () => {
+  it('in an empty month on the 1st, shows last month and a way to log it', async () => {
     at('2027-01-01T10:00:00Z');
+    seed([december, january], [log('2026-12-02', 31), log('2026-12-05', 28.5)]);
     renderHome();
+    const card = await screen.findByRole('region', { name: 'Running' });
+    expect(within(card).getByText('Last month · December')).toBeInTheDocument();
+    expect(within(card).getByText('Waiting for its result')).toBeInTheDocument();
+    expect(within(card).getByText('2')).toBeInTheDocument();
+    expect(within(card).getByText('28:30')).toBeInTheDocument();
     expect(
-      await screen.findByText('You can still log December sessions until tonight.'),
+      within(card).getByText(
+        'You can still log December sessions until tonight. Then its result is decided.',
+      ),
     ).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'Log a December session' })).toHaveAttribute(
+      'href',
+      paths.logPractice,
+    );
+    // On the strip, December waits for its result.
+    expect(screen.getByLabelText('December: waiting for its result')).toBeInTheDocument();
+  });
+
+  it("later in an empty month, shows last month's result", async () => {
+    at('2027-01-05T10:00:00Z');
+    seed([{ ...december, result: 'not_reached' }, january], [log('2026-12-02', 31)]);
+    renderHome();
+    const card = await screen.findByRole('region', { name: 'Running' });
+    expect(within(card).getByText('Not reached')).toBeInTheDocument();
+    expect(
+      within(card).getByText(
+        "December's goal was not reached this time. Next time is a fresh start.",
+      ),
+    ).toBeInTheDocument();
+    expect(within(card).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('is in Hebrew too', async () => {

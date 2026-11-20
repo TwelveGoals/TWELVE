@@ -342,7 +342,8 @@
         "missed": "not reached",
         "current": "this month",
         "planned": "planned",
-        "empty": "empty"
+        "empty": "empty",
+        "open": "waiting for its result"
       }
     },
     "now": {
@@ -405,6 +406,22 @@
       "todayDone": "Today is on the ring. Another one?",
       "more_two": "{{count}} more sessions",
       "left_two": "{{count}} more"
+    },
+    "lastMonth": {
+      "kicker": "Last month · {{month}}",
+      "states": {
+        "open": "Waiting for its result",
+        "reached": "Reached",
+        "missed": "Not reached"
+      },
+      "sessions": "Sessions",
+      "best": "Best",
+      "notes": {
+        "open": "You can still log {{month}} sessions until tonight. Then its result is decided.",
+        "reached": "Well done: {{month}}'s goal was reached.",
+        "missed": "{{month}}'s goal was not reached this time. Next time is a fresh start."
+      },
+      "log": "Log a {{month}} session"
     }
   },
   "theme": {
