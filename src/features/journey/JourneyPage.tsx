@@ -11,7 +11,7 @@ import { useAppNow } from '@/shared/lib/clock';
 import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { CATEGORY_ICONS } from './categoryIcons';
-import { goalConditions, goalSentence, localName } from './goalText';
+import { challengeIn, goalConditions, goalSentence, localName } from './goalText';
 import { type Library, useJourneyStatus, useSkillLibrary } from './journeySetup';
 import {
   type DayLog,
@@ -183,12 +183,8 @@ function MonthPanel({
     logs.map((log) => log.value),
     lower,
   );
-  const challenge =
-    station.challenge ??
-    (skill
-      ? ((language === 'he' ? skill.description_he : skill.description_en) ??
-        localName(skill, language))
-      : '');
+  // The challenge in the app's language, as on home (Miri, 19.11).
+  const challenge = challengeIn(station.challenge, skill, language).title;
   const month = formatDay(station.startsOn, i18n.language, { month: 'long', year: 'numeric' });
   const monthOnly = formatDay(station.startsOn, i18n.language, { month: 'long' });
 
