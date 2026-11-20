@@ -578,5 +578,56 @@
     "savedNote": "כבר נשלח השבוע. אפשר לעדכן עד יום שלישי.",
     "update": "עדכון השבוע",
     "leave": "יציאה בלי לשמור"
+  },
+  "journey": {
+    "page": {
+      "noJourney": "עוד אין מסע.",
+      "setUp": "להגדרת המסע",
+      "months_one": "חודש אחד הושלם",
+      "months_other": "{{count}} חודשים הושלמו",
+      "reached_one": "יעד אחד הושג",
+      "reached_other": "{{count}} יעדים הושגו",
+      "stations": "12 החודשים",
+      "stationLabel": "{{month}}: {{state}}",
+      "states": {
+        "reached": "הושג",
+        "missed": "לא הושג",
+        "open": "ממתין לתוצאה",
+        "current": "החודש",
+        "planned": "מתוכנן",
+        "empty": "חודש ריק",
+        "notChosen": "טרם נבחר"
+      },
+      "monthOf": "חודש {{index}} · {{month}}",
+      "notes": {
+        "notChosen": "האתגר של החודש הזה ייבחר בהמשך.",
+        "planned": "מתחיל ב-{{date}}.",
+        "open": "התוצאה נקבעת כשהתיעוד לחודש הזה נסגר, בסוף היום.",
+        "reached": "היעד הושג.",
+        "missed": "הפעם היעד לא הושג.",
+        "current": "בתהליך. כל אימון נחשב."
+      },
+      "sessions": "אימונים",
+      "best": "שיא",
+      "calendar": "ימי אימון, {{month}}",
+      "daySessions_one": "אימון אחד",
+      "daySessions_other": "{{count}} אימונים",
+      "noSession": "בלי אימון",
+      "legend": {
+        "done": "התאמנת",
+        "none": "בלי אימון",
+        "today": "היום"
+      },
+      "noSessionDay": "לא היה אימון ביום הזה.",
+      "minutes_one": "דקה",
+      "minutes_other": "{{count}} דקות",
+      "result": "תוצאה:",
+      "done": "בוצע",
+      "privateNote": "ההערה שלך, גלויה רק לך",
+      "months_two": "{{count}} חודשים הושלמו",
+      "reached_two": "{{count}} יעדים הושגו",
+      "daySessions_two": "{{count}} אימונים",
+      "minutes_two": "{{count}} דקות"
+    }
   }
 }
