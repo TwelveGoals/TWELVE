@@ -159,7 +159,8 @@
   fill: var(--cat);
   font-size: 15px;
   font-weight: var(--fw-heavy);
-  letter-spacing: 0.02em;
+  /* No letter-spacing: in Safari it turns off right-to-left order inside SVG text, and Hebrew
+     came out reversed ("עובשה" for "השבוע", Odelya's iPhone, 21.11). */
 }
 
 .ringNum {
