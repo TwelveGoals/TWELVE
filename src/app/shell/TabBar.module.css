@@ -6,7 +6,7 @@
   display: grid;
   height: 68px;
   border-radius: var(--r-tab);
-  background: var(--glass-bar);
+  background: var(--glass);
   backdrop-filter: var(--glass-bar-filter);
   -webkit-backdrop-filter: var(--glass-bar-filter);
   border: 1px solid var(--glass-line);
@@ -64,32 +64,8 @@
   stroke-width: 2.2;
 }
 
-/* Under the bar, the page fades and blurs softly, so cards leave the view before they pass behind
-   it (Odelya, 21.11). Decorative: it takes no taps. */
-.fade {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 9;
-  height: calc(128px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, var(--bg) 20%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  mask-image: linear-gradient(to top, #000 45%, transparent);
-  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
-  pointer-events: none;
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .fade {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
 @container app (min-width: 640px) {
-  .bar,
-  .fade {
+  .bar {
     display: none;
   }
 }

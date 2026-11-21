@@ -18,27 +18,24 @@ export function TabBar() {
   const slot = current > LOG_BUTTON_AFTER ? current + 1 : current;
 
   return (
-    <>
-      <div className={styles.fade} aria-hidden="true" />
-      <nav className={styles.bar} aria-label={t('nav.main')}>
-        <LiquidIndicator index={slot} count={SLOTS} />
-        {mainNav.map((item, index) => (
-          <Fragment key={item.to}>
-            <NavLink to={item.to} end className={styles.tab} aria-label={t(item.labelKey)}>
-              <Icon name={item.icon} />
-            </NavLink>
-            {index === LOG_BUTTON_AFTER && (
-              <Link
-                to={paths.logPractice}
-                className={styles.logButton}
-                aria-label={t('nav.logPractice')}
-              >
-                <Icon name="plus" className={styles.plusIcon} />
-              </Link>
-            )}
-          </Fragment>
-        ))}
-      </nav>
-    </>
+    <nav className={styles.bar} aria-label={t('nav.main')}>
+      <LiquidIndicator index={slot} count={SLOTS} />
+      {mainNav.map((item, index) => (
+        <Fragment key={item.to}>
+          <NavLink to={item.to} end className={styles.tab} aria-label={t(item.labelKey)}>
+            <Icon name={item.icon} />
+          </NavLink>
+          {index === LOG_BUTTON_AFTER && (
+            <Link
+              to={paths.logPractice}
+              className={styles.logButton}
+              aria-label={t('nav.logPractice')}
+            >
+              <Icon name="plus" className={styles.plusIcon} />
+            </Link>
+          )}
+        </Fragment>
+      ))}
+    </nav>
   );
 }
