@@ -27,7 +27,10 @@
   --glass: var(--glass-tint);
   --glass-strong: var(--glass-strong-tint);
   --glass-filter: blur(20px) saturate(170%);
-  --glass-bar-filter: blur(24px) saturate(170%);
+  --glass-bar-filter: blur(32px) saturate(180%);
+  /* The phone's bottom bar: frosted, so what scrolls under it reads as soft color, not as text
+     (Odelya, 21.11). Follows --surface in light and dark. */
+  --glass-bar: color-mix(in srgb, var(--surface) 80%, transparent);
   --glass-sheet-filter: blur(24px) saturate(170%);
 
   /* Text */
@@ -290,6 +293,7 @@
     --glass-filter: none;
     --glass-bar-filter: none;
     --glass-sheet-filter: none;
+    --glass-bar: var(--surface);
   }
 }
 
@@ -297,5 +301,6 @@
   :root {
     --glass: var(--surface);
     --glass-strong: var(--surface);
+    --glass-bar: var(--surface);
   }
 }
