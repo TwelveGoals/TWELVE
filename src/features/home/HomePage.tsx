@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
-import { goalSentence, challengeIn } from '@/features/journey/goalText';
+import { challengeIn, goalSentence, localName } from '@/features/journey/goalText';
 import {
   type Library,
   type SetupJourney,
@@ -18,7 +18,14 @@ import {
   usePracticeStatus,
 } from '@/features/practice/practice';
 import { daysUntil, localDate, nextJourneyStart } from '@/domain/journeyStart';
-import { addDays, openCheckinWeek, plannedHours } from '@/domain/practice';
+import {
+  addDays,
+  bestValue,
+  type ClockUnit,
+  openCheckinWeek,
+  plannedHours,
+  toClock,
+} from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
 import { COUNT_MS, STAGGER_MS, useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
@@ -188,7 +195,7 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
       style={confirmed ? categoryColors(library, confirmed.skillId) : undefined}
     >
       {confirmed && <Particles />}
-      {previousOpen && previous && (
+      {previousOpen && previous && confirmed && (
         <p
           className={`${styles.previous} ${styles.enter}`}
           style={{ ...order(0), gridArea: 'note' }}
@@ -219,6 +226,10 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
         </div>
       )}
 
+      {!confirmed && previous?.confirmedAt && (
+        <LastMonthCard station={previous} today={today} library={library} />
+      )}
+
       <div className={styles.aside} style={{ gridArea: 'aside' }}>
         {confirmed && (
           <MonthCards station={confirmed} today={today} pace={pace ?? null} status={status} />
@@ -226,6 +237,79 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
         <StationStrip months={status.months} monthStart={monthStart} t={t} />
       </div>
     </div>
+  );
+}
+
+const CLOCK_UNITS = new Set(['seconds', 'minutes', 'hours']);
+
+// In an empty month, last month (decision of 20.11, Odelya): on the 1st, while its sessions can still
+// be logged, where it stands and a way to log one; then its result, for the rest of the month.
+function LastMonthCard({
+  station,
+  today,
+  library,
+}: {
+  station: PracticeStation;
+  today: string;
+  library: Library;
+}) {
+  const { t, i18n } = useTranslation();
+  const language = i18n.language === 'he' ? 'he' : 'en';
+  const month = formatDay(station.startsOn, i18n.language, { month: 'long' });
+  const skill = library.skills.find((s) => s.id === station.skillId);
+  const unit = library.units.find((u) => u.id === station.unitId);
+  const lower = unit?.lower_is_harder ?? false;
+  const best = bestValue(
+    station.logs.map((log) => log.value),
+    lower,
+  );
+  const show = (value: number) => {
+    if (unit && CLOCK_UNITS.has(unit.code)) {
+      const [major, minor] = toClock(value, unit.code as ClockUnit);
+      return `${major}:${String(minor).padStart(2, '0')}`;
+    }
+    return new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 }).format(value);
+  };
+  // The window closes at the end of the 1st; until then the month can still be logged.
+  const open = station.result == null && today === `${today.slice(0, 8)}01`;
+  const state = station.result === 'reached' ? 'reached' : station.result ? 'missed' : 'open';
+
+  return (
+    <section
+      className={`${styles.card} ${styles.lastMonth} ${styles.enter}`}
+      // In the record's place: an empty month has no record of its own.
+      style={{ ...order(2), gridArea: 'record', ...categoryColors(library, station.skillId) }}
+      aria-labelledby="last-month-title"
+    >
+      <p className={styles.muted}>{t('home.lastMonth.kicker', { month })}</p>
+      <h2 id="last-month-title" className={styles.cardTitle}>
+        {skill ? localName(skill, language) : month}
+      </h2>
+      <p className={styles.lastGoal}>
+        {goalSentence(challengeOf(station, library, language), station, library.units, t, language)}
+      </p>
+      <p className={styles.lastState} data-state={state}>
+        {t(`home.lastMonth.states.${state}`)}
+      </p>
+      <dl className={styles.lastStats}>
+        <div>
+          <dt>{t('home.lastMonth.sessions')}</dt>
+          <dd className="num">{station.logs.length}</dd>
+        </div>
+        {best != null && (
+          <div>
+            <dt>{t('home.lastMonth.best')}</dt>
+            <dd className="num">{show(best)}</dd>
+          </div>
+        )}
+      </dl>
+      <p>{t(`home.lastMonth.notes.${open ? 'open' : state}`, { month })}</p>
+      {open && (
+        <Link to={paths.logPractice} className={styles.secondaryButton}>
+          {t('home.lastMonth.log', { month })}
+        </Link>
+      )}
+    </section>
   );
 }
 
@@ -379,7 +463,7 @@ function PaceCard({
   );
 }
 
-type StripState = 'reached' | 'missed' | 'current' | 'planned' | 'empty';
+type StripState = 'reached' | 'missed' | 'current' | 'open' | 'planned' | 'empty';
 
 // The journey's 12 months in a row: reached, not reached, this month, planned, or empty.
 function StationStrip({
@@ -398,7 +482,7 @@ function StationStrip({
     if (m.result === 'reached') return 'reached';
     if (m.result === 'not_reached') return 'missed';
     if (m.startsOn === monthStart) return m.confirmedAt ? 'current' : 'empty';
-    if (m.startsOn < monthStart) return m.confirmedAt ? 'planned' : 'empty';
+    if (m.startsOn < monthStart) return m.confirmedAt ? 'open' : 'empty';
     return m.skillId ? 'planned' : 'empty';
   };
 
