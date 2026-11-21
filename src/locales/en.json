@@ -342,7 +342,8 @@
         "missed": "not reached",
         "current": "this month",
         "planned": "planned",
-        "empty": "empty"
+        "empty": "empty",
+        "open": "waiting for its result"
       }
     },
     "now": {
@@ -405,6 +406,22 @@
       "todayDone": "Today is on the ring. Another one?",
       "more_two": "{{count}} more sessions",
       "left_two": "{{count}} more"
+    },
+    "lastMonth": {
+      "kicker": "Last month · {{month}}",
+      "states": {
+        "open": "Waiting for its result",
+        "reached": "Reached",
+        "missed": "Not reached"
+      },
+      "sessions": "Sessions",
+      "best": "Best",
+      "notes": {
+        "open": "You can still log {{month}} sessions until tonight. Then its result is decided.",
+        "reached": "Well done: {{month}}'s goal was reached.",
+        "missed": "{{month}}'s goal was not reached this time. Next time is a fresh start."
+      },
+      "log": "Log a {{month}} session"
     }
   },
   "theme": {
@@ -578,5 +595,56 @@
     "savedNote": "Already sent this week. You can change it until Tuesday.",
     "update": "Update the week",
     "leave": "Leave without saving"
+  },
+  "journey": {
+    "page": {
+      "noJourney": "There is no journey yet.",
+      "setUp": "Set up your journey",
+      "months_one": "1 month done",
+      "months_other": "{{count}} months done",
+      "reached_one": "1 goal reached",
+      "reached_other": "{{count}} goals reached",
+      "stations": "The 12 months",
+      "stationLabel": "{{month}}: {{state}}",
+      "states": {
+        "reached": "Reached",
+        "missed": "Not reached",
+        "open": "Waiting for its result",
+        "current": "This month",
+        "planned": "Planned",
+        "empty": "Empty month",
+        "notChosen": "Not chosen yet"
+      },
+      "monthOf": "Month {{index}} · {{month}}",
+      "notes": {
+        "notChosen": "The challenge for this month is chosen later.",
+        "planned": "Starts on {{date}}.",
+        "open": "The result is decided when logging for this month closes, at the end of today.",
+        "reached": "The goal was reached.",
+        "missed": "The goal was not reached this time.",
+        "current": "In progress. Every session counts."
+      },
+      "sessions": "Sessions",
+      "best": "Best",
+      "calendar": "Practice days, {{month}}",
+      "daySessions_one": "1 session",
+      "daySessions_other": "{{count}} sessions",
+      "noSession": "no session",
+      "legend": {
+        "done": "Practised",
+        "none": "No session",
+        "today": "Today"
+      },
+      "noSessionDay": "No session on this day.",
+      "minutes_one": "1 min",
+      "minutes_other": "{{count}} min",
+      "result": "Result:",
+      "done": "Done",
+      "privateNote": "Your note, only you see it",
+      "months_two": "{{count}} months done",
+      "reached_two": "{{count}} goals reached",
+      "daySessions_two": "{{count}} sessions",
+      "minutes_two": "{{count}} min"
+    }
   }
 }
