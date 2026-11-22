@@ -36,8 +36,8 @@ import styles from './HomePage.module.css';
 
 // Home (#70, decisions of 18.11, Odelya). Before the journey starts: the setup card of #64 and #66.
 // From the 1st, the current month as in Miri's demo 5 (MonthView.tsx), then "your pace" with one
-// wording per tone (rule 6), practice hours, the weekly check-in while it is open (Friday to
-// Tuesday) and the 12 stations strip. On the 1st, a line while last month can still be logged; an
+// wording per tone (rule 6), practice hours, the weekly check-in while it is open (Thursday to
+// Saturday) and the 12 stations strip. On the 1st, a line while last month can still be logged; an
 // empty month said plainly. Each width has its own layout (Miri, 18.11).
 // Motion (ideas 1 and 4 of 18.11): the parts come in one after another; this month's station
 // pulses on the strip; the pace card shimmers sea blue on track and warms in gold with a gap.
@@ -395,7 +395,7 @@ function MonthCards({
             </p>
             <p className={styles.muted}>
               {t(checkinDone ? 'home.checkin.editUntil' : 'home.checkin.until', {
-                date: formatDay(addDays(week, 9), i18n.language, { day: 'numeric', month: 'long' }),
+                date: formatDay(addDays(week, 6), i18n.language, { day: 'numeric', month: 'long' }),
               })}
             </p>
           </div>

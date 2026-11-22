@@ -168,13 +168,11 @@ export function plannedHours(startsOn: string, sessionsPerWeek: number, minutesP
   return (sessionsPerWeek * minutesPerSession * days) / 7 / 60;
 }
 
-// The week whose check-in is open today, by its Sunday: from its Friday until the Tuesday after
-// (decision of 16.11, #67). Null on Wednesday and Thursday.
+// The week whose check-in is open today, by its Sunday: from its Thursday to the end of its
+// Saturday (Miri and Odelya, 22.11, #86). Null from Sunday to Wednesday.
 export function openCheckinWeek(today: string) {
   const day = new Date(`${today}T00:00:00Z`).getUTCDay();
-  if (day === 5 || day === 6) return weekStart(today);
-  if (day <= 2) return addDays(weekStart(today), -7);
-  return null;
+  return day >= 4 ? weekStart(today) : null;
 }
 
 // Home as in Miri's demo 5 (18.11) ------------------------------------------------------------

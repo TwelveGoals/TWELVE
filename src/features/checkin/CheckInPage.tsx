@@ -66,7 +66,7 @@ export function CheckInPage() {
 
   if (!week) {
     const text = t('checkin.notOpen', {
-      date: date(nextFriday(today), { weekday: 'long', day: 'numeric', month: 'long' }),
+      date: date(nextThursday(today), { weekday: 'long', day: 'numeric', month: 'long' }),
     });
     return (
       <>
@@ -107,9 +107,9 @@ export function CheckInPage() {
   );
 }
 
-function nextFriday(today: string) {
+function nextThursday(today: string) {
   const day = new Date(`${today}T00:00:00Z`).getUTCDay();
-  return addDays(today, (5 - day + 7) % 7);
+  return addDays(today, (4 - day + 7) % 7);
 }
 
 const HELP = ['sameTime', 'startSmall', 'hadTime', 'someoneCheered', 'goodMusic'] as const;
