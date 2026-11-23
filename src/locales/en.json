@@ -76,7 +76,8 @@
       "title": "One last step",
       "intro": "Agree to the terms to start using Twelve.",
       "submit": "Continue"
-    }
+    },
+    "showPassword": "Show password"
   },
   "story": {
     "kicker": "Where it all started",
@@ -206,7 +207,7 @@
     },
     "goal": {
       "title": "Make it measurable",
-      "intro": "Turn {{skill}} into a goal you can check at the end of the month.",
+      "intro": "Turn your challenge into a goal you can check at the end of the month.",
       "challenge": "The challenge",
       "measure": "How will you measure it?",
       "under": "Within",
@@ -646,5 +647,37 @@
       "daySessions_two": "{{count}} sessions",
       "minutes_two": "{{count}} min"
     }
+  },
+  "feedback": {
+    "title": "Feedback for the team",
+    "intro": "Found a bug, or have an idea? We read everything.",
+    "kindLabel": "What kind of note",
+    "kinds": {
+      "bug": "Something broke",
+      "idea": "An idea",
+      "other": "Something else"
+    },
+    "messageLabel": {
+      "bug": "What happened, and what did you expect?",
+      "idea": "What would make Twelve better?",
+      "other": "What would you like to tell us?"
+    },
+    "count": "{{count}} / {{max}}",
+    "send": "Send",
+    "thanks": "Thank you. Your note reached the team.",
+    "another": "Write another",
+    "errors": {
+      "empty": "Write a few words first.",
+      "tooMany": "You have sent 5 notes today. You can send more tomorrow.",
+      "failed": "The note was not sent. Try again in a moment."
+    }
+  },
+  "invite": {
+    "title": "Invite friends",
+    "body": "A year of new skills is easier together.",
+    "button": "Invite",
+    "shareText": "A new skill every month, for a whole year. Join me on Twelve:",
+    "copied": "Link copied",
+    "manual": "Copy this link:"
   }
 }

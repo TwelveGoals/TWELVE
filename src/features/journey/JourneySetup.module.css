@@ -327,36 +327,16 @@
   box-shadow: var(--btn-highlight);
 }
 
-/* The number and its unit, side by side. */
+/* The number, then its unit as chips (#91). */
 .targetRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--sp-5);
   align-items: start;
 }
 
-.selectField {
-  display: grid;
-  gap: var(--sp-2);
-  min-width: 0;
-}
-
-.selectField .label {
-  margin-block-end: 0;
-}
-
-.select {
-  height: 46px;
-  padding-inline: var(--sp-6);
-  border: 1px solid var(--glass-line);
-  border-radius: var(--r-ctl);
-  background: var(--glass-strong);
-  color: var(--text);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
-  width: 100%;
-  min-width: 0;
-  font-size: 16px;
+/* The number keeps a modest width; the unit chips sit under it. */
+.targetRow > :first-child {
+  max-width: 240px;
 }
 
 /* The goal as one sentence, on the goal gradient. */

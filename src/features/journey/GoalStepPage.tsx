@@ -241,9 +241,7 @@ function GoalForm({ journey, skill, library }: GoalFormProps) {
 
       <header className={styles.header}>
         <h1 className={styles.title}>{t('journeySetup.goal.title')}</h1>
-        <p className={styles.muted}>
-          {t('journeySetup.goal.intro', { skill: localName(skill, language) })}
-        </p>
+        <p className={styles.muted}>{t('journeySetup.goal.intro')}</p>
       </header>
 
       <div className={styles.columns}>
@@ -295,22 +293,25 @@ function GoalForm({ journey, skill, library }: GoalFormProps) {
                   update({ target: event.target.value === '' ? null : Number(event.target.value) })
                 }
               />
-              <div className={styles.selectField}>
-                <label htmlFor={`${baseId}-unit`} className={styles.label}>
+              {/* Chips like the measure, instead of the system's select (#91). */}
+              <div role="radiogroup" aria-labelledby={`${baseId}-unit`}>
+                <p id={`${baseId}-unit`} className={styles.label}>
                   {t('journeySetup.goal.unit')}
-                </label>
-                <select
-                  id={`${baseId}-unit`}
-                  className={styles.select}
-                  value={goal.unitId ?? ''}
-                  onChange={(event) => update({ unitId: event.target.value })}
-                >
+                </p>
+                <div className={styles.chips}>
                   {units.map((u) => (
-                    <option key={u.id} value={u.id}>
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={goal.unitId === u.id}
+                      className={styles.choiceChip}
+                      onClick={() => update({ unitId: u.id })}
+                    >
                       {language === 'he' ? u.name_he : u.name_en}
-                    </option>
+                    </button>
                   ))}
-                </select>
+                </div>
               </div>
             </div>
           )}

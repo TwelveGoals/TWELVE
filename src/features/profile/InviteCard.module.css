@@ -1,0 +1,95 @@
+/* Invite friends (#91). Phone: one column, the button across the card.
+   Tablet: the text beside the button. Desktop: one column again, in the page's side column. */
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'icon text'
+    'button button'
+    'status status';
+  gap: var(--sp-4) var(--sp-5);
+  align-items: center;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.text {
+  grid-area: text;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.body {
+  margin: 0;
+  color: var(--muted);
+}
+
+.button {
+  grid-area: button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: var(--btn-primary-height);
+  padding-inline: var(--sp-8);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: var(--fw-heavy);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+  cursor: pointer;
+  transition: transform var(--dur-toggle);
+}
+
+.button:active {
+  transform: var(--pressed-shift);
+}
+
+.status {
+  grid-area: status;
+  margin: 0;
+  color: var(--accent-ink);
+  font-weight: var(--fw-bold);
+}
+
+.status:empty {
+  display: none;
+}
+
+.link {
+  font-weight: var(--fw-heavy);
+  overflow-wrap: anywhere;
+}
+
+@container app (min-width: 640px) and (max-width: 1023px) {
+  .card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon text button'
+      'status status status';
+  }
+}
