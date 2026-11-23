@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { checkinRoot } from '@/features/home/home';
 import { supabase } from '@/shared/lib/supabase';
 
-// The weekly check-in (#71). The database checks the week (Sunday, open Friday to Tuesday) and
+// The weekly check-in (#71). The database checks the week (Sunday, open Thursday to Saturday night, #86) and
 // fills in the user and the journey (#67).
 
 export const FEELINGS = ['hard', 'challenging', 'okay', 'good', 'great'] as const;
@@ -26,7 +26,7 @@ export type SavedCheckin = {
   hindered: string | null;
 };
 
-// The week's check-in if it was already sent: it can still change until Tuesday (Miri, 19.11).
+// The week's check-in if it was already sent: it can still change until Saturday night (Miri, 19.11).
 export function useWeekCheckin(userId: string | undefined, weekStartsOn: string | null) {
   return useQuery({
     queryKey: [...checkinRoot, userId, weekStartsOn, 'row'],

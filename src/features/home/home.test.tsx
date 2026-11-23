@@ -328,11 +328,11 @@ describe("home, during the month (Miri's demo 5)", () => {
 });
 
 describe('the weekly check-in card', () => {
-  it('shows from Friday, until the Tuesday after', async () => {
+  it('shows from Thursday, until Saturday', async () => {
     at('2026-12-11T10:00:00Z');
     renderHome();
     expect(await screen.findByText('Weekly check-in')).toBeInTheDocument();
-    expect(screen.getByText('Open until December 15')).toBeInTheDocument();
+    expect(screen.getByText('Open until December 12')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Check in' })).toHaveAttribute('href', paths.checkIn);
   });
 

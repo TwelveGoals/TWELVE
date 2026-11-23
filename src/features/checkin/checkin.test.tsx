@@ -209,15 +209,15 @@ describe('the weekly check-in', () => {
     vi.setSystemTime(new Date('2026-12-09T10:00:00Z'));
     renderAt(paths.checkIn);
     expect(
-      await screen.findByText('The weekly check-in opens on Friday, December 11.'),
+      await screen.findByText('The weekly check-in opens on Thursday, December 10.'),
     ).toBeInTheDocument();
   });
 
-  it('opens a week already sent with its answers, to change until Tuesday', async () => {
+  it('opens a week already sent with its answers, to change until Saturday night', async () => {
     seed([{ id: 'c-1', feeling: 2, helped: 'Started small · Ran with a friend', hindered: null }]);
     renderAt(paths.checkIn);
     expect(
-      await screen.findByText('Already sent this week. You can change it until Tuesday.'),
+      await screen.findByText('Already sent this week. You can change it until Saturday night.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Challenging' })).toHaveAttribute(
       'aria-checked',

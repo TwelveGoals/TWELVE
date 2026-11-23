@@ -163,13 +163,12 @@ describe('home (#70)', () => {
     expect(plannedHours('2027-02-01', 5, 30)).toBe(10);
   });
 
-  it('opens the check-in from Friday to the Tuesday after', () => {
+  it('opens the check-in from Thursday to the end of Saturday', () => {
+    expect(openCheckinWeek('2026-12-09')).toBeNull(); // Wednesday
+    expect(openCheckinWeek('2026-12-10')).toBe('2026-12-06'); // Thursday
     expect(openCheckinWeek('2026-12-11')).toBe('2026-12-06'); // Friday
     expect(openCheckinWeek('2026-12-12')).toBe('2026-12-06'); // Saturday
-    expect(openCheckinWeek('2026-12-13')).toBe('2026-12-06'); // Sunday
-    expect(openCheckinWeek('2026-12-15')).toBe('2026-12-06'); // Tuesday
-    expect(openCheckinWeek('2026-12-16')).toBeNull(); // Wednesday
-    expect(openCheckinWeek('2026-12-17')).toBeNull(); // Thursday
+    expect(openCheckinWeek('2026-12-13')).toBeNull(); // Sunday
   });
 });
 
