@@ -16,8 +16,10 @@ export const testClockKey = ['clock', 'status'] as const;
 export function useTestClock() {
   return useQuery({
     queryKey: testClockKey,
-    // The clock moves rarely and only by hand; a new page load or a minute later is soon enough.
+    // The clock moves rarely and only by hand; a new page load, a minute later, or coming back to
+    // the tab (after moving the clock in the SQL editor, #91) is soon enough.
     staleTime: 60_000,
+    refetchOnWindowFocus: 'always',
     queryFn: async (): Promise<TestClockStatus> => {
       const { data, error } = await supabase.rpc('test_clock_status');
       if (error) throw error;

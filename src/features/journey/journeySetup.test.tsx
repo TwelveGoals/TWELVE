@@ -410,7 +410,7 @@ describe('journey setup, step 2', () => {
     expect(screen.getByLabelText('The challenge')).toHaveValue('About Handstand');
     expect(screen.getByRole('radio', { name: 'Duration' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByLabelText('At least')).toHaveValue(30);
-    expect(screen.getByLabelText('Unit')).toHaveValue('u-seconds');
+    expect(screen.getByRole('radio', { name: 'seconds' })).toHaveAttribute('aria-checked', 'true');
     expect(preview()).toHaveTextContent('About Handstand · at least 30 seconds');
     expect(screen.getByText('About 11 hours in December 2026')).toBeInTheDocument();
   });
@@ -420,7 +420,7 @@ describe('journey setup, step 2', () => {
     await goalTitle();
     fireEvent.click(screen.getByRole('radio', { name: 'Time to finish' }));
     expect(screen.getByLabelText('Within')).toHaveValue(null);
-    expect(screen.getByLabelText('Unit')).toHaveValue('u-minutes');
+    expect(screen.getByRole('radio', { name: 'minutes' })).toHaveAttribute('aria-checked', 'true');
     fireEvent.change(screen.getByLabelText('Within'), { target: { value: '20' } });
     fireEvent.click(screen.getByRole('button', { name: 'In one go' }));
     fireEvent.click(screen.getByRole('button', { name: 'In front of an audience' }));

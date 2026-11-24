@@ -1,0 +1,133 @@
+/* Feedback to the developers (#91). A glass card in settings. */
+.card {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.form,
+.thanks {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.intro,
+.label,
+.count {
+  margin: 0;
+  color: var(--muted);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip {
+  min-height: var(--target-secondary);
+  padding: 0 var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+}
+
+.chip:hover,
+.secondary:hover {
+  filter: var(--hover-filter);
+}
+
+.message {
+  width: 100%;
+  min-height: 132px;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: max(16px, var(--fs-body-strong));
+  resize: vertical;
+}
+
+.message[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.count {
+  font-size: var(--fs-caption);
+  text-align: end;
+}
+
+.error {
+  margin: 0;
+  color: var(--warn-ink);
+  font-weight: var(--fw-bold);
+}
+
+.send {
+  min-height: var(--btn-primary-height);
+  padding-inline: var(--sp-9);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: var(--fw-heavy);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+  cursor: pointer;
+  transition: transform var(--dur-toggle);
+}
+
+.send:active,
+.secondary:active {
+  transform: var(--pressed-shift);
+}
+
+.secondary {
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+/* Phone: the send button spans the card. From 640px it sits at the end. */
+@container app (min-width: 640px) {
+  .send {
+    justify-self: end;
+  }
+}

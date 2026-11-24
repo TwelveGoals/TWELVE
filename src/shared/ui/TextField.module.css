@@ -43,3 +43,36 @@
 .error {
   color: var(--warn-ink);
 }
+
+/* A password field with the button that shows it (#91). The field keeps room for the button. */
+.withButton {
+  position: relative;
+}
+
+.withButton .input {
+  padding-inline-end: calc(var(--target-primary) + var(--sp-2));
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--sp-1);
+  display: grid;
+  place-items: center;
+  width: var(--target-primary);
+  min-height: var(--target-primary);
+  margin-block: auto;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.reveal:hover {
+  color: var(--text);
+}
+
+.reveal[aria-pressed='true'] {
+  color: var(--brand-ink);
+}
