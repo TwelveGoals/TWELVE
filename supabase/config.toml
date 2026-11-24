@@ -249,6 +249,16 @@ otp_expiry = 3600
 # subject = "You have been invited"
 # content_path = "./supabase/templates/invite.html"
 
+# Twelve (#46): sign-up and password emails in Hebrew or English, by the language chosen at sign-up.
+# The same files are pasted into the dashboard of staging and production (Authentication > Emails).
+[auth.email.template.confirmation]
+subject = "Twelve: אישור כתובת המייל · Confirm your email"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Twelve: סיסמה חדשה · A new password"
+content_path = "./supabase/templates/recovery.html"
+
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
 # enabled = true
