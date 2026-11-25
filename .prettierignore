@@ -7,3 +7,5 @@ package-lock.json
 CLAUDE.md
 DECISIONS.md
 src/shared/lib/database.types.ts
+# Email templates: hand-written HTML for email clients, kept compact.
+supabase/templates
