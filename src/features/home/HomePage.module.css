@@ -1,32 +1,854 @@
-.page {
+/* The invitation to set up the journey, until the first month's goal is confirmed. */
+.setup {
   display: grid;
-  gap: var(--card-gap);
-  max-width: var(--content-tablet);
-  margin-inline: auto;
+  gap: var(--sp-4);
+  padding: var(--card-padding);
+  border-radius: var(--r-card);
+  background: var(--grad-goal) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand);
 }
 
 .title {
-  font-size: var(--fs-heading);
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--r-btn);
+  background: var(--on-brand);
+  color: var(--brand);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  box-shadow: var(--btn-highlight);
+}
+
+.primary:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active {
+  transform: var(--pressed-shift);
+}
+
+/* Until when the confirmed goal can still change. */
+.note {
+  font-size: var(--fs-label);
+  opacity: 0.9;
+}
+
+.goal {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+/* A small glass pill on the card: days left, or "locked on". */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.secondary {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  color: var(--on-brand);
   font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--ls-heading);
+  text-decoration: underline;
+}
+
+/* An empty month: said plainly, in the gap color, never red. */
+.empty {
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--warn-glass);
+  color: var(--warn-ink);
+  font-weight: var(--fw-semibold);
+}
+
+/* On the 1st, while last month can still be logged. */
+.previous {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.previous svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.emptyNote {
+  margin-block-start: var(--sp-3);
+  color: var(--text);
+  font-weight: var(--fw-regular);
 }
 
 .card {
-  background: var(--surface);
-  border-radius: var(--r-card);
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  min-width: 0;
   padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
   box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
 }
 
-.number {
-  font-size: var(--fs-number);
-  font-weight: var(--fw-medium);
-  line-height: 1;
+.wide {
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.cardTitle {
+  font-weight: var(--fw-bold);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+/* Your pace: amber gold for a gap, sea blue on track; never red. */
+.paceGap {
+  background: var(--warn-glass);
+}
+
+.paceGood {
+  background: var(--accent-soft);
+}
+
+/* The goal reached: gold and the challenge's color, a small trophy (Miri, 19.11). */
+.paceReached {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  background:
+    radial-gradient(
+      circle at 15% 30%,
+      color-mix(in srgb, var(--gold) 30%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cat, var(--brand)) 26%, var(--glass)),
+      var(--glass)
+    );
+}
+
+.trophy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd66b, var(--gold)) border-box;
+  color: #5a3a00;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--gold) 22%, transparent),
+    0 0 24px color-mix(in srgb, var(--gold) 45%, transparent);
+  animation: trophy 3.6s ease-in-out infinite;
+}
+
+.trophy svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes trophy {
+  50% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.reachedTitle {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.reachedText {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.doneChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: var(--sp-3);
+  padding: 2px var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  vertical-align: middle;
+}
+
+.doneChip svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trophy {
+    animation: none;
+  }
+}
+
+.paceLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.paceGap .paceLabel {
+  color: var(--warn-ink);
+}
+
+.paceGood .paceLabel {
+  color: var(--accent-ink);
+}
+
+.paceLabel svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gapChip {
+  justify-self: start;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.secondaryButton:hover {
+  filter: var(--hover-filter);
+}
+
+.secondaryButton:active {
+  transform: var(--pressed-shift);
+}
+
+/* Practice hours. */
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+}
+
+/* The 12 stations: six in a row on a phone, all twelve from 640. */
+.stations {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @container app (min-width: 640px) {
-  .title {
-    font-size: var(--fs-title);
+  .stations {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+.station[data-state='reached'] .dot {
+  background: var(--grad-brand);
+  box-shadow: none;
+  color: var(--on-brand);
+}
+
+.station[data-state='missed'] .dot {
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1.5px var(--warn);
+  color: var(--warn-ink);
+}
+
+.station[data-state='current'] .dot {
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 2.5px var(--brand);
+  color: var(--brand-ink);
+}
+
+.station[data-state='empty'] .dot {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--line);
+  color: var(--faint);
+}
+
+.stationMonth {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.station[data-state='current'] .stationMonth {
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}
+
+/* ---- Entering (idea 1 of 18.11): one after another, then the fills ---- */
+.enter {
+  animation: enter var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+/* The hours bar grows from the start. */
+.bar i {
+  animation: bar-grow var(--dur-count) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + var(--dur-count) / 3);
+}
+
+@keyframes bar-grow {
+  from {
+    inline-size: 0;
+  }
+}
+
+/* Less motion: everything is in place at once, with no waiting either. */
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .bar i {
+    animation: none;
+  }
+}
+
+/* This month's station breathes on the strip: "you are here". */
+.station[data-state='current'] .dot {
+  position: relative;
+}
+
+.station[data-state='current'] .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--brand);
+  animation: here 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes here {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* The pace card: a sea blue shimmer passes on track; with a gap the gold warms and cools. */
+.paceGood,
+.paceGap {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.paceGood::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 35%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: shimmer 6s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  40%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.paceGap {
+  animation:
+    enter var(--dur-enter) var(--ease-spring) both,
+    warm 3.6s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger) + var(--dur-enter));
+}
+
+@keyframes warm {
+  to {
+    box-shadow:
+      var(--shadow),
+      inset 0 0 28px color-mix(in srgb, var(--warn) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station[data-state='current'] .dot::after,
+  .paceGood::after,
+  .paceGap {
+    animation: none;
+  }
+
+  .station[data-state='current'] .dot::after {
+    display: none;
+  }
+}
+
+/* ---- Layouts (Miri, 18.11: each width its own) ---- */
+/* Phone: one grid for every card (the wrappers step aside). The month and the record first, then
+   the pace, the hours, the timer, the check-in and the 12 months, and "I practised today" last,
+   where the page ends (Miri, 19.11). */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'note note'
+    'head head'
+    'month month'
+    'record record'
+    'pace pace'
+    'hours hours'
+    'timer timer'
+    'checkin checkin'
+    'strip strip'
+    'cta cta';
+  gap: var(--sp-4);
+}
+
+.layout:not(:has([data-slot='checkin'])) {
+  grid-template-areas:
+    'note note'
+    'head head'
+    'month month'
+    'record record'
+    'pace pace'
+    'hours hours'
+    'timer timer'
+    'strip strip'
+    'cta cta';
+}
+
+@container app (max-width: 639px) {
+  .layout:not(:has([data-slot='pace'])) [data-slot='hours'] {
+    grid-column: 1 / -1;
+  }
+}
+
+.layout :global(.homeSide),
+.aside {
+  display: contents;
+}
+
+.layout [data-slot='record'] {
+  grid-area: record;
+}
+
+.layout [data-slot='timer'] {
+  grid-area: timer;
+}
+
+.layout [data-slot='pace'] {
+  grid-area: pace;
+}
+
+.layout [data-slot='cta'] {
+  grid-area: cta;
+}
+
+.layout [data-slot='hours'] {
+  grid-area: hours;
+  align-content: center;
+}
+
+.layout [data-slot='checkin'] {
+  grid-area: checkin;
+}
+
+.layout [data-slot='strip'] {
+  grid-area: strip;
+}
+
+/* Tablet: the ring beside the record and the timer; the pace and the hours side by side; the
+   button last. */
+@container app (min-width: 640px) {
+  .layout,
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note'
+      'head head'
+      'month record'
+      'month timer'
+      'pace hours'
+      'checkin checkin'
+      'strip strip'
+      'cta cta';
+    gap: var(--card-gap);
+  }
+}
+
+@container app (min-width: 640px) and (max-width: 1023px) {
+  .layout:not(:has([data-slot='checkin'])) [data-slot='cta'] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop: a bento (Miri, 19.11). The ring tall on one side; beside it the record across two
+   columns, then the timer and the pace, then the button and the hours, the same height so they line
+   up; the check-in and the 12 months as a path across the whole width. The wrappers step aside
+   (display: contents) so every card is placed on the one grid. */
+@container app (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'checkin strip strip';
+    /* Room between the cards, and still one screen on a laptop (Miri, 19.11): the check-in sits
+       beside the 12 months instead of a row of its own. */
+    gap: var(--sp-6) var(--sp-8);
+    align-items: stretch;
+  }
+
+  .layout :global(.homeSide),
+  .aside {
+    display: contents;
+  }
+
+  .layout [data-slot='record'] {
+    grid-area: record;
+  }
+
+  .layout [data-slot='timer'] {
+    grid-area: timer;
+  }
+
+  .layout [data-slot='pace'] {
+    grid-area: pace;
+  }
+
+  .layout [data-slot='cta'] {
+    grid-area: cta;
+    height: auto;
+    min-height: 0;
+  }
+
+  .layout [data-slot='hours'] {
+    grid-area: hours;
+    align-content: center;
+  }
+
+  .layout [data-slot='checkin'] {
+    grid-area: checkin;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--sp-4);
+  }
+
+  .layout [data-slot='strip'] {
+    grid-area: strip;
+    gap: var(--sp-3);
+    padding-block: var(--sp-5);
+  }
+
+  /* The 12 months as a path: the stations joined by a line. */
+  .layout [data-slot='strip'] .stations {
+    position: relative;
+  }
+
+  .layout [data-slot='strip'] .stations::before {
+    content: '';
+    z-index: 0;
+    position: absolute;
+    inset-inline: calc(100% / 24);
+    top: 18px;
+    height: 2px;
+    background: color-mix(in srgb, var(--faint) 45%, transparent);
+  }
+
+  .layout [data-slot='strip'] .station {
+    position: relative;
+  }
+
+  /* Above the line, each on a solid disc so the line does not show through. */
+  .layout [data-slot='strip'] .dot {
+    position: relative;
+    z-index: 1;
+    background: color-mix(in srgb, var(--surface) 92%, var(--brand));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 45%, transparent);
+    color: var(--muted);
+  }
+
+  /* No empty rows: without the note of last month or the check-in, their rows go. */
+  .layout:not(:has(.previous)) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'checkin strip strip';
+  }
+
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout:not(:has(.previous)):not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+}
+
+.checkinIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-icon);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.checkinIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.checkinText {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Desktop: the check-in beside the hours, "I practised today" beside the 12 months (Miri, 19.11). */
+@container app (min-width: 1024px) {
+  .layout {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month checkin hours'
+      'cta strip strip';
+  }
+
+  .layout:not(:has(.previous)) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month checkin hours'
+      'cta strip strip';
+  }
+
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note note'
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout:not(:has(.previous)):not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'head head head'
+      'month record record'
+      'month timer pace'
+      'month cta hours'
+      'strip strip strip';
+  }
+
+  .layout [data-slot='checkin'] {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+}
+
+/* In an empty month, last month: where it stands, then its result (20.11). */
+.lastMonth {
+  justify-items: start;
+}
+
+/* Beside it, the empty month keeps the height of its words, not of the whole row. */
+.layout > .empty {
+  align-self: start;
+}
+
+.lastGoal {
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+}
+
+.lastState {
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.lastState[data-state='reached'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lastState[data-state='missed'] {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.lastStats {
+  display: flex;
+  gap: var(--sp-8);
+  margin: 0;
+}
+
+.lastStats dt {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.lastStats dd {
+  margin: 0;
+  font-size: var(--fs-subheading);
+}
+
+/* A past month waiting for its result, on the strip. */
+.station[data-state='open'] .dot {
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 2.5px var(--brand);
+  color: var(--brand-ink);
 }

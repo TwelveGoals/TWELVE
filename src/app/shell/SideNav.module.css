@@ -1,0 +1,149 @@
+/* Hidden on mobile, where the bottom bar takes over. */
+.side {
+  display: none;
+}
+
+@container app (min-width: 640px) {
+  .side {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    height: 100dvh;
+    padding-block: var(--sp-8);
+    padding-inline: var(--sp-4);
+    background: var(--glass);
+    border-inline-end: 1px solid var(--glass-line);
+    backdrop-filter: var(--glass-bar-filter);
+    -webkit-backdrop-filter: var(--glass-bar-filter);
+  }
+
+  .logoLink {
+    display: flex;
+    justify-content: center;
+    margin-block-end: 18px;
+    border-radius: var(--r-ctl);
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    width: 100%;
+    position: relative;
+    --liquid-pad: 0px;
+    --liquid-gap: var(--sp-1);
+    --liquid-size: var(--target-primary);
+    --liquid-radius: var(--r-ctl);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-5);
+    min-height: var(--target-primary);
+    padding: 11px;
+    border-radius: var(--r-ctl);
+    color: var(--muted);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    height: var(--target-primary);
+  }
+
+  .item:hover {
+    color: var(--text);
+    background: var(--glass);
+  }
+
+  .item[aria-current='page'] {
+    background: transparent;
+    color: var(--brand-ink);
+  }
+
+  /* Labels and the wordmark are read by screen readers but shown only on desktop. */
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .logButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 46px;
+    height: 46px;
+    margin-block-start: var(--sp-5);
+    border-radius: 50%;
+    background: var(--grad-brand) border-box;
+    color: var(--on-brand);
+    font-weight: var(--fw-bold);
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--glow-brand), var(--btn-highlight);
+  }
+
+  .logButton:hover {
+    filter: var(--hover-filter);
+  }
+
+  .logButton:active {
+    transform: var(--pressed-shift);
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    width: 100%;
+    margin-block-start: auto;
+  }
+
+  /* Settings sits outside the main group, so it has no moving indicator of its own. */
+  .footer .item[aria-current='page'] {
+    background: var(--glass-strong);
+  }
+}
+
+@container app (min-width: 1024px) {
+  .side {
+    align-items: stretch;
+    padding-block: 22px;
+    padding-inline: var(--sp-7);
+  }
+
+  .logoLink {
+    justify-content: flex-start;
+  }
+
+  .item {
+    justify-content: flex-start;
+    padding-block: 11px;
+    padding-inline: var(--sp-6);
+  }
+
+  .label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .logButton {
+    width: 100%;
+    border-radius: var(--r-btn);
+    padding-block: 11px;
+    padding-inline: var(--sp-6);
+  }
+}

@@ -1,0 +1,169 @@
+/* Shared by the sign-up, sign-in and verify screens. */
+.form {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: var(--target-secondary);
+  color: var(--text);
+  line-height: var(--lh-label);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.checkField {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.checkError {
+  color: var(--warn-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.link {
+  justify-self: start;
+  color: var(--brand-ink);
+}
+
+/* No disabled state (design rules): the button stays active and repeated clicks are ignored. */
+.primary {
+  min-height: var(--btn-primary-height);
+  padding-inline: var(--sp-7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+.secondary {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+/* Continue with Google: a secondary button with Google's logo (their branding guidelines). */
+.google {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+/* "or" between the Google button and the email form, with a line on each side. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin-block: var(--sp-6);
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--line);
+}
+
+.primary:hover,
+.secondary:hover,
+.google:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active,
+.secondary:active,
+.google:active {
+  transform: var(--pressed-shift);
+}
+
+.alert {
+  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--r-ctl);
+  background: var(--warn-glass);
+  color: var(--warn-ink);
+  border: 1px solid var(--glass-line);
+}
+
+.success {
+  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--glass-line);
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-6);
+  padding: var(--card-padding);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.title {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* An email address inside Hebrew text keeps its own direction. */
+.email {
+  font-weight: var(--fw-medium);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary:active,
+  .secondary:active,
+  .google:active {
+    transform: none;
+  }
+}

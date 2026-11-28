@@ -1,0 +1,53 @@
+/* Groups clip it at their edges (overflow: hidden), so the overshoot reads as water meeting a wall.
+   Slot geometry: pad = inner padding of the group, gap = space between slots, inner = extra inset
+   inside a slot (to make the drop narrower than the slot), size = slot height on the y axis. */
+.blob {
+  --pad: var(--liquid-pad, 4px);
+  --gap: var(--liquid-gap, 4px);
+  --inner: var(--liquid-inner, 0px);
+  --step: calc((100% - 2 * var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n) + var(--gap));
+
+  position: absolute;
+  z-index: 0;
+  inset-block: var(--liquid-pad-block, var(--pad));
+  inset-inline-start: calc(var(--pad) + var(--i) * var(--step) + var(--inner));
+  inset-inline-end: calc(var(--pad) + (var(--n) - 1 - var(--i)) * var(--step) + var(--inner));
+  border-radius: var(--liquid-radius, 12px);
+  background: var(--glass-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  transition-property: inset-inline-start, inset-inline-end, opacity;
+  transition-timing-function: var(--ease-spring), var(--ease-spring), ease;
+}
+
+/* The leading edge moves first, the trailing edge follows: the drop stretches, then settles. */
+.blob[data-dir='forward'] {
+  transition-duration: var(--dur-liquid-trail), var(--dur-liquid-lead), var(--dur-toggle);
+}
+
+.blob[data-dir='back'] {
+  transition-duration: var(--dur-liquid-lead), var(--dur-liquid-trail), var(--dur-toggle);
+}
+
+.blob[data-hidden] {
+  opacity: 0;
+}
+
+/* Vertical groups (the side nav): slots of a fixed height, stacked. */
+.y {
+  --step: calc(var(--liquid-size) + var(--gap));
+
+  inset-inline: var(--liquid-pad-inline, 0);
+  inset-block-start: calc(var(--pad) + var(--i) * var(--step));
+  inset-block-end: auto;
+  height: var(--liquid-size);
+  transition-property: inset-block-start, opacity;
+  transition-timing-function: var(--ease-spring), ease;
+}
+
+.y[data-dir='forward'],
+.y[data-dir='back'] {
+  transition-duration: var(--dur-liquid-trail), var(--dur-toggle);
+}

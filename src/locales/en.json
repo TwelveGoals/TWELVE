@@ -2,6 +2,116 @@
   "app": {
     "name": "Twelve"
   },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "journey": "Journey",
+    "milestones": "Milestones",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logPractice": "Log practice"
+  },
+  "placeholder": {
+    "comingSoon": "This screen is coming soon."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "verifyEmail": "Verify your email",
+    "signOut": "Sign out",
+    "modes": "Sign up or sign in",
+    "tagline": "Twelve skills. Twelve months. A community that keeps you going.",
+    "createAccount": "Create account",
+    "submitting": "One moment…",
+    "termsConsent": "I agree to the <terms>Terms of Use and Privacy Policy</terms>",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Maya Cohen",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least 8 characters"
+    },
+    "errors": {
+      "nameRequired": "Enter your name",
+      "nameTooLong": "Up to 50 characters",
+      "emailInvalid": "Enter a valid email address",
+      "passwordTooShort": "The password needs at least 8 characters",
+      "passwordRequired": "Enter your password",
+      "termsRequired": "Agree to the terms to continue",
+      "invalidCredentials": "The email or password is wrong",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "weakPassword": "This password is too weak. Try a longer one.",
+      "generic": "Something went wrong. Try again.",
+      "samePassword": "Choose a password different from the old one."
+    },
+    "verify": {
+      "sentTo": "We sent a link to <email>{{email}}</email>. Opening it finishes signing up.",
+      "sent": "We sent you a link by email. Opening it finishes signing up.",
+      "notArrived": "Not there? Check the spam folder, or send it again.",
+      "resend": "Send again",
+      "resent": "Sent. Check your inbox.",
+      "backToSignIn": "Back to sign in"
+    },
+    "terms": {
+      "title": "Terms of Use and Privacy Policy",
+      "draft": "The terms are being written and will be published before launch."
+    },
+    "google": "Continue with Google",
+    "or": "or",
+    "forgotPassword": "Forgot your password?",
+    "forgot": {
+      "title": "Reset your password",
+      "intro": "Enter the email of your account and we'll send a link to choose a new password.",
+      "submit": "Send link",
+      "sent": "If there is an account for <email>{{email}}</email>, a link to reset the password is on its way."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "newPassword": "New password",
+      "submit": "Save password",
+      "expired": "This link has expired or was already used.",
+      "requestNew": "Send a new link"
+    },
+    "complete": {
+      "title": "One last step",
+      "intro": "Agree to the terms to start using Twelve.",
+      "submit": "Continue"
+    },
+    "showPassword": "Show password"
+  },
+  "story": {
+    "kicker": "Where it all started",
+    "title": "What can you learn in one year? Way more than you'd think.",
+    "intro": "Max Deutsch picked 12 things he couldn't do, and gave each one exactly one month. Here's how it went:",
+    "stations": "One year, 12 skills",
+    "score": "{{reached}} / {{total}}",
+    "start": "November 1, 2016. Twelve months, twelve skills.",
+    "reveal": "Reveal {{month}}",
+    "stationLabel": "{{month}}: {{challenge}}. {{result}}",
+    "achieved": "Reached",
+    "notAchieved": "Not reached",
+    "months": {
+      "m1": "Memorize the order of a shuffled deck, all 52 cards, in under 2 minutes",
+      "m2": "Draw a self-portrait that looks real",
+      "m3": "Solve a Rubik's cube in under 20 seconds",
+      "m4": "Land a standing backflip",
+      "m5": "A 5-minute improvised blues solo on guitar",
+      "m6": "A 30-minute conversation in Hebrew about the future of tech",
+      "m7": "Build a self-driving car",
+      "m8": "Perfect pitch: name 20 random notes in a row",
+      "m9": "Finish the Saturday New York Times crossword, the hardest of the week, start to finish without a break",
+      "m10": "40 pull-ups in a row",
+      "m11": "3 minutes of freestyle rap, nonstop",
+      "m12": "Beat Magnus Carlsen, the world chess champion. He didn't, but what courage!"
+    },
+    "ending": {
+      "title": "11 out of 12",
+      "body": "And the only loss? Against the world chess champion, after just one month of training. Even that month taught him things he never knew before. The goal shows the way, but the journey is what changes you."
+    },
+    "cta": "Want to find out what you can learn in one year?",
+    "continue": "Now it's your turn",
+    "disclaimer": "Based on Max Deutsch's Month to Master. Twelve is independent and is not affiliated with or endorsed by him."
+  },
   "language": {
     "label": "Language",
     "en": "English",
@@ -10,5 +120,564 @@
   "notFound": {
     "title": "Page not found",
     "backHome": "Back to home"
+  },
+  "testClock": {
+    "banner": "Test clock:"
+  },
+  "tour": {
+    "progress": "{{step}} / {{total}}",
+    "progressLabel": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "failed": "Saving failed. Try again.",
+    "watchStory": "Watch the story again",
+    "steps": {
+      "journey": {
+        "title": "Your journey",
+        "text": "12 stations, one skill each month. The journey always starts on the 1st of next month."
+      },
+      "lock": {
+        "title": "A measurable goal, locked on the 1st",
+        "text": "Pick a number you can check: a time, a count, a distance. You confirm it before the 1st, and from the 1st nobody can change it, not even the app's admins. A month without a confirmed goal stays empty."
+      },
+      "log": {
+        "title": "Log practice, check in weekly",
+        "text": "Log every session and tick the goal's conditions. Once a week, a short check-in shows whether you're keeping to the plan."
+      },
+      "result": {
+        "title": "The result comes from your logs",
+        "text": "One session that meets the number and every condition is enough, and \"Reached\" shows right away. You can finish logging until one day after the month ends."
+      },
+      "follow": {
+        "title": "Follow and cheer",
+        "text": "Follow people on the same path, see their milestones and cheer them on."
+      }
+    }
+  },
+  "profileSetup": {
+    "title": "Set up your profile",
+    "intro": "Your username is how others find you on Twelve.",
+    "username": "Username",
+    "usernameHint": "3 to 20 characters: English letters, digits, dot or underscore",
+    "checking": "Checking…",
+    "available": "Available",
+    "taken": "Taken. Try another one.",
+    "checkFailed": "Couldn't check right now. It will be checked again when you continue.",
+    "errors": {
+      "required": "Choose a username",
+      "tooShort": "At least 3 characters",
+      "tooLong": "Up to 20 characters",
+      "characters": "Only English letters, digits, dot and underscore",
+      "edges": "Start and end with a letter or digit",
+      "dots": "No two dots in a row",
+      "notAvailable": "This username is not available"
+    },
+    "privacy": "Who can see your profile?",
+    "private": "Private",
+    "privateHint": "Your name is shown, but your milestones are visible only to followers you approve.",
+    "public": "Public",
+    "publicHint": "Anyone signed in can follow you and see your milestones.",
+    "privacyNote": "You can change this any time in settings.",
+    "submit": "Start my journey",
+    "failed": "Saving failed. Try again."
+  },
+  "journeySetup": {
+    "later": "Not now",
+    "back": "Back",
+    "step": "Step {{step}} of {{total}}",
+    "startsOn": "Your journey starts on {{date}}",
+    "continue": "Continue",
+    "skill": {
+      "title": "Choose a skill",
+      "intro": "One skill for your first month. Pick a category to see its skills.",
+      "count": "{{count}} skills",
+      "own": "Your own challenge",
+      "ownHint": "Not on the list? Give it a name and a category and carry on right away. How it is measured (time, distance, count...) is set in the next step.",
+      "ownName": "Name of the challenge",
+      "ownCategory": "Category",
+      "categories": "Categories",
+      "pickCategory": "Pick a category to see its skills.",
+      "suggested": "Suggestion",
+      "yourWording": "Your wording",
+      "wording": "The goal in your words",
+      "editWording": "Word the goal your way",
+      "saveWording": "Save the wording",
+      "nextStepHint": "In the next step you can change the number (such as 30 minutes), the unit and the conditions."
+    },
+    "goal": {
+      "title": "Make it measurable",
+      "intro": "Turn your challenge into a goal you can check at the end of the month.",
+      "challenge": "The challenge",
+      "measure": "How will you measure it?",
+      "under": "Within",
+      "atLeast": "At least",
+      "unit": "Unit",
+      "conditions": "Conditions (optional)",
+      "audienceSize": "Audience size, at least",
+      "preview": "Your goal",
+      "levelHint": "A different number or condition counts as a different level of the same skill.",
+      "plan": "Practice plan",
+      "sessions": "Sessions per week",
+      "minutes": "Minutes per session",
+      "hours": "About {{hours}} hours in {{month}}",
+      "blocked": {
+        "title": "This exact goal is not available yet",
+        "reached": "You reached it, so it is closed for 12 months. It opens again in {{month}}.",
+        "not_reached": "It was not reached last month, so it needs a one-month gap. It opens again in {{month}}.",
+        "in_progress": "It is already in another month of your journey. It opens once that month has a result.",
+        "fix": "Change the number or a condition to make it a new level."
+      },
+      "errors": {
+        "metric": "Choose how to measure it",
+        "target": "Enter a number above 0",
+        "whole": "Enter a whole number",
+        "audience": "At least 2 people",
+        "blocked": "This goal is not available yet. The reason is above."
+      }
+    },
+    "errors": {
+      "chooseSkill": "Choose a skill to continue",
+      "ownName": "Give the challenge a name",
+      "ownCategory": "Choose a category"
+    },
+    "confirm": {
+      "title": "Ready for {{month}}?",
+      "intro": "The first station of your journey",
+      "sessions": "{{n}} sessions a week",
+      "minutes": "{{n}} minutes a session",
+      "lock": "Confirm. It locks on {{date}}",
+      "errors": {
+        "blocked": "This goal is not available any more.",
+        "backToGoal": "Back to the goal",
+        "inside": "Confirm \"I'm in\" first."
+      },
+      "done": {
+        "kicker": "{{month}} is ready",
+        "title": "You're on your way!",
+        "text": "Your goal is set. On {{date}} it locks and the month begins, and until then you can still change it.",
+        "home": "To the home screen",
+        "change": "Change the goal",
+        "announce": "Goal confirmed"
+      },
+      "countdown": "Starts in {{days}} days ·",
+      "inside": "From {{date}} the goal is locked, and there's no going back.",
+      "note": "Until {{date}} you can still change the goal. From then on nobody can change it, not even the app's admins.",
+      "insideTitle": "I'm in",
+      "hours": "In {{month}} that is about {{hours}} hours of practice. Enough to see real change."
+    }
+  },
+  "goal": {
+    "chooseLater": "Measure chosen in the next step",
+    "summary": "{{metric}} · {{target}}",
+    "under": "within {{value}} {{unit}}",
+    "atLeast": "at least {{value}} {{unit}}",
+    "metrics": {
+      "time": "Time to finish",
+      "count": "Count",
+      "duration": "Duration",
+      "distance": "Distance",
+      "score": "Score",
+      "weight": "Weight",
+      "pace": "Pace",
+      "streak": "Days",
+      "done": "Done or not"
+    },
+    "conditions": {
+      "one_go": "In one go",
+      "no_mistakes": "No mistakes",
+      "no_help": "No help or notes",
+      "witness": "In front of a witness",
+      "audience": "In front of an audience"
+    },
+    "inSentence": {
+      "one_go": "in one go",
+      "no_mistakes": "with no mistakes",
+      "no_help": "with no help or notes",
+      "witness": "in front of a witness",
+      "audience_one": "in front of at least {{count}} person",
+      "audience_other": "in front of at least {{count}} people",
+      "audience_two": "in front of at least {{count}} people"
+    }
+  },
+  "home": {
+    "setup": {
+      "text": "All that is left is choosing the challenge for your first month.",
+      "start": "Choose a challenge",
+      "continue": "Continue setting up",
+      "daysLeft": "Days left to confirm your goal for {{month}}: {{count}}",
+      "readyTitle": "Your goal is ready. We start on {{date}}",
+      "change": "Change the goal",
+      "locked": "Locked on {{date}}",
+      "empty": "{{month}} stays an empty month: the goal was not confirmed by the 1st.",
+      "changeUntil": "You can change it until {{until}}. On {{date}} it locks."
+    },
+    "previous": "You can still log {{month}} sessions until tonight.",
+    "emptyNote": "An empty month counts as not reached. Next month is a fresh start.",
+    "pace": {
+      "title": "Your pace",
+      "onTrack": "You're right on plan. Keep it going.",
+      "gentle": "You're a little behind this month. A short session today gets you back on track.",
+      "balanced": "You're {{gap}} sessions behind your plan. {{minutes}} minutes today makes it smaller. You set this goal, so keep it.",
+      "firm": "{{gap}} sessions missed. Time to practise today.",
+      "reached": "Every session from now on is a bonus. Enjoy the ride!",
+      "chip": "{{gap}} behind",
+      "reachedTitle": "Goal reached!"
+    },
+    "hours": {
+      "title": "Practice hours"
+    },
+    "checkin": {
+      "title": "Weekly check-in",
+      "until": "Open until {{date}}",
+      "action": "Check in",
+      "done": "Done",
+      "editUntil": "You can change it until {{date}}",
+      "edit": "Change"
+    },
+    "strip": {
+      "title": "Your 12 months",
+      "label": "{{month}}: {{state}}",
+      "states": {
+        "reached": "reached",
+        "missed": "not reached",
+        "current": "this month",
+        "planned": "planned",
+        "empty": "empty",
+        "open": "waiting for its result"
+      }
+    },
+    "now": {
+      "goalLine": "{{month}} · Goal: {{goal}}",
+      "cta": "I practised today",
+      "weekLabel": "This week",
+      "sessionsLabel": "sessions",
+      "ringLabel": "{{month}}: {{count}} of {{plan}} sessions this week",
+      "legend": {
+        "trained": "Practised",
+        "bonus": "Bonus",
+        "none": "No session"
+      },
+      "more_one": "one more session",
+      "more_other": "{{count}} more sessions",
+      "left_one": "one more",
+      "left_other": "{{count}} more",
+      "ordinal": {
+        "1": "first",
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "fifth",
+        "6": "sixth",
+        "7": "seventh",
+        "8": "{{count}}th"
+      },
+      "line": {
+        "reached": "{{month}}'s goal is <b>reached</b>. Every session from now on is a bonus.",
+        "over": "<b>{{count}} sessions</b> this week, more than you planned. Well done!",
+        "complete": "<b>{{count}} of {{plan}} sessions</b> you planned this week. The week is complete!",
+        "loggedToday": "Your {{ordinal}} session this week is logged. <b>{{more}}</b> and the week is on plan.",
+        "progress": "<b>{{count}} of {{plan}} sessions</b> you planned this week. {{left}} to keep to the plan."
+      },
+      "record": {
+        "fastest": "Your fastest time in {{month}}",
+        "best": "Your best in {{month}}",
+        "empty": "No result yet. When you try the challenge, it shows here.",
+        "reached": "<b>You reached the goal!</b>",
+        "gap": "Only <b>{{gap}}</b>, and you reach the goal."
+      },
+      "timer": {
+        "title": "Practice timer",
+        "running": "The timer is running",
+        "hint": "Start it when you begin, and the time goes into your log by itself.",
+        "left_one": "One more minute by your plan",
+        "left_other": "{{count}} more minutes by your plan",
+        "over_one": "You passed the minute you planned!",
+        "over_other": "You passed the {{count}} minutes you planned!",
+        "start": "Start",
+        "done": "I'm done",
+        "cancel": "Cancel",
+        "hide": "Hide",
+        "show": "Open",
+        "of": "of {{count}} minutes",
+        "left_two": "{{count}} more minutes by your plan",
+        "over_two": "You passed the {{count}} minutes you planned!"
+      },
+      "todayOpen": "You haven't logged today yet",
+      "todayDone": "Today is on the ring. Another one?",
+      "more_two": "{{count}} more sessions",
+      "left_two": "{{count}} more"
+    },
+    "lastMonth": {
+      "kicker": "Last month · {{month}}",
+      "states": {
+        "open": "Waiting for its result",
+        "reached": "Reached",
+        "missed": "Not reached"
+      },
+      "sessions": "Sessions",
+      "best": "Best",
+      "notes": {
+        "open": "You can still log {{month}} sessions until tonight. Then its result is decided.",
+        "reached": "Well done: {{month}}'s goal was reached.",
+        "missed": "{{month}}'s goal was not reached this time. Next time is a fresh start."
+      },
+      "log": "Log a {{month}} session"
+    }
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode",
+    "label": "Light or dark",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Follow the device"
+  },
+  "log": {
+    "title": "Great session!",
+    "close": "Close",
+    "day": {
+      "label": "Which day?",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "other": "Another day",
+      "pick": "Day of the session"
+    },
+    "minutes": {
+      "question": "How long did you practise in total?",
+      "hint": "The whole session, warm-up included",
+      "unit": "min",
+      "plan": "plan",
+      "timer": "timer",
+      "other": "Other",
+      "custom": "Minutes",
+      "fromTimer": "The timer counted the time. You can change it:"
+    },
+    "attempt": {
+      "title": "Did you try the challenge today?",
+      "hint": "Optional. If so, we'll note your result and see if you reached the goal."
+    },
+    "result": {
+      "time": "How long did it take?",
+      "duration": "How long did you hold it?",
+      "count": "How many?",
+      "distance": "How far?",
+      "score": "What was your score?",
+      "weight": "How much weight?",
+      "pace": "What pace?",
+      "done": "Did you do it?",
+      "hint": "Only the attempt itself, without the warm-up"
+    },
+    "wheel": {
+      "hours": "hours",
+      "minutes": "minutes",
+      "seconds": "seconds"
+    },
+    "condition": {
+      "one_go": "In one go, without stopping?",
+      "no_mistakes": "Without mistakes?",
+      "no_help": "Without help or hints?",
+      "witness": "In front of a witness?",
+      "audience_one": "In front of at least {{count}} person?",
+      "audience_other": "In front of at least {{count}} people?",
+      "audience_two": "In front of at least {{count}} people?"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "feedback": {
+      "reached": "That's the goal!",
+      "numberOk": "This result meets the goal.",
+      "almost": "Your session is saved as usual. The result already meets the goal; what is left: {{missing}}. Next time!",
+      "gap": "Just {{gap}}, and you reach the goal.",
+      "recordGap": "A new best this month! Just {{gap}}, and you reach the goal.",
+      "notYet": "Saved as a practice session. Keep going!"
+    },
+    "gap": {
+      "faster": "{{amount}} faster",
+      "more": "{{amount}} more"
+    },
+    "parts": {
+      "hours_one": "an hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "a minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "a second",
+      "seconds_other": "{{count}} seconds",
+      "and": " and ",
+      "hours_two": "{{count}} hours",
+      "minutes_two": "{{count}} minutes",
+      "seconds_two": "{{count}} seconds"
+    },
+    "note": {
+      "add": "Add a note",
+      "label": "Note",
+      "hint": "Private, only for you"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "errors": {
+      "closed": "Logging for this month has closed.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "none": {
+      "noJourney": "There's no journey yet, so there's nothing to log.",
+      "setup": "Set up your journey",
+      "beforeStart": "Your journey starts on {{date}}. From then you can log.",
+      "empty": "{{month}} has no goal, so there is nothing to log this month.",
+      "home": "Back home"
+    },
+    "moment": {
+      "weekKicker": "This week, on plan",
+      "weekTitle": "A full week!",
+      "weekText": "{{count}} sessions, just as you planned. That is how a habit is built.",
+      "recordKicker": "New personal best",
+      "recordTitle": "Your best this month!",
+      "recordText": "Just {{gap}}, and you reach the goal.",
+      "reachedKicker": "{{month}} · goal reached",
+      "reachedTitle": "You did it!",
+      "reachedText": "Your {{month}} goal is reached. Every session from now on is a bonus.",
+      "reachedButton": "So good"
+    }
+  },
+  "checkin": {
+    "title": "How was your week?",
+    "range": "{{from}} to {{to}}",
+    "weekLabel": "Your week",
+    "sessions": "sessions",
+    "sessionsOf": "sessions of {{plan}}",
+    "hours": "practice hours",
+    "feelQuestion": "How did the week feel?",
+    "feelHint": "Pick one. There's no wrong answer.",
+    "feel": {
+      "hard": "Hard",
+      "challenging": "Challenging",
+      "okay": "Okay",
+      "good": "Good",
+      "great": "Great"
+    },
+    "line": {
+      "hard": "Weeks like this happen to everyone. Well done for stopping to check how it went.",
+      "challenging": "It wasn't easy, and you kept going anyway. That counts for a lot.",
+      "okay": "Another week on the way. Keep going at your own pace.",
+      "good": "So good to hear! Keep it up.",
+      "great": "So good! Well done on this week."
+    },
+    "helped": "What helped?",
+    "hindered": "What got in the way?",
+    "optional": "You can note it for yourself, optional",
+    "help": {
+      "sameTime": "Practised at the same time",
+      "startSmall": "Started small",
+      "hadTime": "I had time",
+      "someoneCheered": "Someone cheered me on",
+      "goodMusic": "Good music"
+    },
+    "hinder": {
+      "noTime": "No time",
+      "tired": "Tired",
+      "busy": "Too busy",
+      "weather": "Weather",
+      "noMood": "Not in the mood"
+    },
+    "ownPlaceholder": "Or in your own words…",
+    "add": "Add",
+    "remove": "Remove: {{note}}",
+    "save": "I'm done with the week",
+    "errors": {
+      "feeling": "Pick how the week felt first.",
+      "closed": "This week's check-in has closed.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "doneTitle": "The week is closed!",
+    "doneTitleLow": "The week is closed, and the next one starts fresh",
+    "doneText": "See you next week.",
+    "next": "On to next week",
+    "notOpen": "The weekly check-in opens on {{date}}.",
+    "savedNote": "Already sent this week. You can change it until Saturday night.",
+    "update": "Update the week",
+    "leave": "Leave without saving"
+  },
+  "journey": {
+    "page": {
+      "noJourney": "There is no journey yet.",
+      "setUp": "Set up your journey",
+      "months_one": "1 month done",
+      "months_other": "{{count}} months done",
+      "reached_one": "1 goal reached",
+      "reached_other": "{{count}} goals reached",
+      "stations": "The 12 months",
+      "stationLabel": "{{month}}: {{state}}",
+      "states": {
+        "reached": "Reached",
+        "missed": "Not reached",
+        "open": "Waiting for its result",
+        "current": "This month",
+        "planned": "Planned",
+        "empty": "Empty month",
+        "notChosen": "Not chosen yet"
+      },
+      "monthOf": "Month {{index}} · {{month}}",
+      "notes": {
+        "notChosen": "The challenge for this month is chosen later.",
+        "planned": "Starts on {{date}}.",
+        "open": "The result is decided when logging for this month closes, at the end of today.",
+        "reached": "The goal was reached.",
+        "missed": "The goal was not reached this time.",
+        "current": "In progress. Every session counts."
+      },
+      "sessions": "Sessions",
+      "best": "Best",
+      "calendar": "Practice days, {{month}}",
+      "daySessions_one": "1 session",
+      "daySessions_other": "{{count}} sessions",
+      "noSession": "no session",
+      "legend": {
+        "done": "Practised",
+        "none": "No session",
+        "today": "Today"
+      },
+      "noSessionDay": "No session on this day.",
+      "minutes_one": "1 min",
+      "minutes_other": "{{count}} min",
+      "result": "Result:",
+      "done": "Done",
+      "privateNote": "Your note, only you see it",
+      "months_two": "{{count}} months done",
+      "reached_two": "{{count}} goals reached",
+      "daySessions_two": "{{count}} sessions",
+      "minutes_two": "{{count}} min"
+    }
+  },
+  "feedback": {
+    "title": "Feedback for the team",
+    "intro": "Found a bug, or have an idea? We read everything.",
+    "kindLabel": "What kind of note",
+    "kinds": {
+      "bug": "Something broke",
+      "idea": "An idea",
+      "other": "Something else"
+    },
+    "messageLabel": {
+      "bug": "What happened, and what did you expect?",
+      "idea": "What would make Twelve better?",
+      "other": "What would you like to tell us?"
+    },
+    "count": "{{count}} / {{max}}",
+    "send": "Send",
+    "thanks": "Thank you. Your note reached the team.",
+    "another": "Write another",
+    "errors": {
+      "empty": "Write a few words first.",
+      "tooMany": "You have sent 5 notes today. You can send more tomorrow.",
+      "failed": "The note was not sent. Try again in a moment."
+    }
+  },
+  "invite": {
+    "title": "Invite friends",
+    "body": "A year of new skills is easier together.",
+    "button": "Invite",
+    "shareText": "A new skill every month, for a whole year. Join me on Twelve:",
+    "copied": "Link copied",
+    "manual": "Copy this link:"
   }
 }

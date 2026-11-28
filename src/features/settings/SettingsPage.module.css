@@ -1,0 +1,23 @@
+/* Settings and the profile, until they are built (sprint 6): the page's card, and beside it
+   feedback (settings) or inviting friends (profile), #91.
+   Phone and tablet: one column. Desktop: two columns under the title, on the wider page. */
+.page {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+/* The grid's gap already spaces the title from the cards. */
+.page > header {
+  margin-block-end: 0;
+}
+
+@container app (min-width: 1024px) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page > header {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,90 @@
+/* The tour (mockup 3): one centred step at a time, progress dots, back and next. */
+.tour {
+  justify-items: center;
+  text-align: center;
+}
+
+.progress {
+  justify-self: end;
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.number {
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.illustration {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow);
+}
+
+.illustration .icon {
+  width: 52px;
+  height: 52px;
+}
+
+.title {
+  outline-offset: var(--focus-offset);
+}
+
+.text {
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+.storyLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  color: var(--brand-ink);
+}
+
+.dots {
+  display: flex;
+  gap: var(--sp-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dot,
+.dotOn {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--grad-brand) border-box;
+}
+
+.dotOn {
+  width: 22px;
+  background: var(--brand);
+}
+
+.actions {
+  display: flex;
+  gap: var(--sp-5);
+  width: 100%;
+}
+
+.actions > button {
+  flex: 1;
+}
+
+.actions > button:last-child {
+  flex: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dotOn {
+    transition: width 0.2s ease;
+  }
+}

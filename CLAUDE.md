@@ -1,66 +1,68 @@
 # Twelve
 
-פלטפורמת קהילה לאתגר "12 מיומנויות ב-12 חודשים", בהשראת Month to Master של מקס דויטש (עצמאית, לא קשורה אליו). משתמש בונה מסע של 12 תחנות, מיומנות אחת בחודש עם יעד מדיד שננעל מראש, מתעד אימונים ומדווח שבועית. פירוט מלא ב-`DECISIONS.md`.
+A community platform for the "12 skills in 12 months" challenge, inspired by Max Deutsch's Month to Master (independent, not affiliated with him). A user builds a journey of 12 stations, one skill per month with a measurable goal locked in advance, logs practice sessions and checks in weekly. Full details in `DECISIONS.md`.
 
-## איך עובדים (כללים מחייבים)
+## How we work (binding rules)
 
-- **שפה:** המשתמשות דוברות עברית ופונים אליהן בלשון נקבה. כתיבה לתוכנית ולמשתמשות בעברית. קוד, שמות משתנים והערות קוד באנגלית.
-- **צוות:** שתי שותפות שוות ערך מקצועית. Claude כותב את רוב הקוד. הן מריצות, פורסות ומאשרות.
-- **כלל ברזל:** כל מה שהוא הנדסה, ארכיטקטורה, תבניות עיצוב או כל דבר שאינו כתיבת הקוד עצמו אינו נקבע בלי התייעצות. התייעצות = להסביר את המצב, להציג את כל האפשרויות עם יתרונות, חסרונות ועלות, להמליץ, ולחכות להחלטה. אין לבנות מבנה תיקיות, בחירת ספרייה, סכמת מסד נתונים או תבנית חדשה בלי זה.
-- **היקף:** לא בונים שום דבר שמחוץ להיקף שמופיע למטה. ספק = שואלים.
-- **עלויות:** כרגע לא משלמים כלום. לכל כלי מציינים עלות, ולכלי עתידי מציינים מתי כדאי לעבור אליו.
-- **אמת:** לא ממציאים נתונים, מחירים או מכסות. מה שלא נבדק מסומן "לאמת".
+- **Language:** the partners speak Hebrew. Talk to them in Hebrew, in the feminine form. Everything written in the repo and on GitHub (docs, code, comments, commits, PRs, issues, labels, board) is in English. The app itself is fully bilingual (Hebrew and English).
+- **Team:** two partners with equal professional standing. Claude writes most of the code. They run, deploy and approve.
+- **Iron rule:** anything that is engineering, architecture, design patterns, or anything other than writing the code itself is not decided without consultation. Consultation = explain the situation, present all options with pros, cons and cost, recommend, and wait for a decision. No new folder structure, library choice, database schema or pattern without it.
+- **Scope:** build nothing outside the scope below. When in doubt, ask.
+- **Costs:** we pay nothing for now. State the cost of every tool, and for future tools say when it is worth switching.
+- **Truth:** never invent data, prices or quotas. Anything not verified is marked "to verify".
 
-## היקף (מעודכן 18.10.2026, הבהרה שנייה)
+## Scope (updated 18.10.2026, second clarification; 24.10.2026)
 
-**הוחלט להוריד בשלב זה:** שותפים לאתגר ומנטורים (הזמנות, התאמה אוטומטית, תזכורות בין שותפים, כרטיס שותף), ותקשורת חופשית בין משתמשים: תגובות טקסט, צ'אט והודעות. **אין לבנות אותם, ואין ליצור להם טבלאות, מסכים או התראות.**
+**Removed for now:** challenge partners and mentors (invitations, automatic matching, partner reminders, partner card), and free-form communication between users: text comments, chat and messages. **Do not build them, and do not create tables, screens or notifications for them.**
 
-**נשאר כמו שתוכנן במקור:** פרופיל ציבורי או פרטי, מעקב ובקשות מעקב (אישור או דחייה, בקשה חוזרת אחרי 7 ימים), פיד אבני דרך עם שמות (של מי שעוקבים אחריו), עידוד (cheer) עם התראה מרוכזת, והתראות מעקב ועידוד.
+**Kept as originally planned:** public or private profile, follows and follow requests (approve or reject, re-request after 7 days), a milestone feed with names (of people you follow), cheers with an aggregated notification, and follow and cheer notifications.
 
-**דף מחזור:** נשאר, אבל **נתונים מצטברים וסטטיסטיקות בלבד**. בלי רשימת משתתפים ובלי שמות.
+**Cohort page:** kept, but **aggregate data and statistics only**. No participant list and no names.
 
-**בהיקף:** הרשמה והתחברות (Google ואימייל וסיסמה, אימות אימייל חוסם), שחזור סיסמה, סיפור השראה מונפש, סיור חובה, הגדרת מסע ויעד מובנה, נעילת יעד, בית, תיעוד אימון, צ'ק-אין שבועי, איחור וטון אוטומטי, ציר מסע ולוח שנה, סיכום חודש, כללי חזרה וחסימה, בחירת האתגר הבא, חודש ריק ותזכורת לאתגר קליל, סיום שנה והיסטוריה, הצעות מיומנות והמסך למנהלים, התראות בפעמון (מערכת, מעקב, עידוד, מחזור), הגדרות (שפה, מראה, התראות, פרטיות), מחיקת חשבון עם 14 ימי שחזור, עברית ואנגלית זהות, תמונות והקלטות ביומן החודשי. סרטונים: גרסה מתקדמת לפני ההשקה, לא בגרסה הראשונה.
+**In scope:** sign-up and sign-in (Google, and email and password, with blocking email verification), password reset, animated inspiration story, mandatory tour, journey and structured goal setup, goal lock, home, practice logging, weekly check-in, automatic gap and tone, journey timeline and calendar, month summary, repeat and block rules, choosing the next challenge, empty month and light-challenge reminder, year end and history, skill suggestions and the admin screen, bell notifications (system, follow, cheer, cohort), phone notifications (Web Push; added 16.11, see `DECISIONS.md`), settings (language, theme, notifications, privacy), account deletion with 14 days to restore, identical Hebrew and English, unique username. Photos and recordings in the journal: a later version. Videos: not before launch (24.10). No user reporting or blocking.
 
-**פירוש "אינטראקציה" שהוסרה (לפי המייסדת):** תוכן חופשי שמשתמש כותב לאחר (תגובות, צ'אט). פעולות מובנות כמו מעקב ועידוד אינן בכלל הזה.
+**Meaning of the removed "interaction" (per the founder):** free-form content one user writes to another (comments, chat). Structured actions like follows and cheers are not included.
 
-## סטאק מאושר לגרסה הראשונה
+## Approved stack for the first version
 
-- **שפה:** TypeScript (strict). **אתר:** React + Vite, React Router, TanStack Query, react-hook-form + zod, CSS Modules עם משתני עיצוב ממערכת העיצוב. **תרגום:** react-i18next עם en.json ו-he.json.
-- **שרת:** Supabase בשכבה החינמית (Postgres, Auth, Storage, Realtime, Edge Functions, pg_cron). הרשאות ברמת השורה (RLS) בכל טבלה.
-- **אירוח:** Cloudflare Pages (pages.dev בינתיים). **אימייל:** Resend, רק לאימות, שחזור, מנהלים ומחיקה. **ניטור:** Sentry, UptimeRobot, Cloudflare Web Analytics. **בדיקות:** Vitest ו-Playwright.
-- **סביבות:** מקומי, בדיקות (staging) וייצור. ב-Supabase החינמי יש שני פרויקטים בלבד, ולכן הפיתוח המקומי עובד מול פרויקט הבדיקות.
-- **Git:** `main` = ייצור, `develop` = בדיקות, ענף לכל משימה, Pull request עם בדיקות אוטומטיות ואישור של השנייה. VS Code עם הרחבות והגדרות משותפות בתיקיית `.vscode`.
+- **Language:** TypeScript (strict). **Site:** React + Vite, React Router, TanStack Query, react-hook-form + zod, CSS Modules with design system variables. **Translation:** react-i18next with en.json and he.json.
+- **Backend:** Supabase free tier (Postgres, Auth, Storage, Realtime, Edge Functions, pg_cron). Row level security (RLS) on every table.
+- **Hosting:** Cloudflare Pages (pages.dev for now). **Email:** Resend, only for verification, reset, admins and deletion. **Phone notifications:** Web Push of our own (VAPID keys, a service worker, sent from an Edge Function), no third-party push service. **Monitoring:** Sentry, UptimeRobot, Cloudflare Web Analytics. **Tests:** Vitest and Playwright.
+- **Environments:** local, staging and production. Free Supabase allows only two projects, so local development works against the staging project.
+- **Git:** `main` = production, `develop` = staging, a branch per task, a pull request with automated checks and the other partner's approval. VS Code with shared extensions and settings in `.vscode`.
 
-## כללי מוצר שהקוד חייב לאכוף
+## Product rules the code must enforce
 
-1. **מסע:** 12 תחנות, חודש לכל תחנה. מתחיל תמיד ב-1 לחודש הבא (לפי אזור הזמן של המשתמש), גם למי שנרשם באמצע חודש.
-2. **יעד מובנה, לא טקסט חופשי:** אתגר, סוג מדד (זמן, כמות, משך, מרחק, ציון, משקל, קצב, ימים ברצף, בוצע או לא), מספר, יחידה, תנאים (ברצף אחד, בלי טעויות, בלי עזרה, מול עד, מול קהל של לפחות N אנשים).
-3. **נעילה:** ב-1 לחודש, לא ניתן לעריכה, גם למנהלים. לפני כן המשתמש מאשר במפורש.
-4. **תוצאה:** בסוף החודש לפי היעד הנעול: הושג או לא הושג.
-5. **חסימות:** "יעד זהה" = אותו מפתח (מיומנות, מדד, מספר, יחידה, תנאים). יעד שהושג נחסם ל-12 חודשים מחודש ההשגה (לא איפוס בינואר). יעד שלא הושג: אפשר שוב רק אחרי פער של חודש. אותה מיומנות ברמה אחרת היא אתגר חדש (קשה יותר אחרי הצלחה, קל יותר אחרי כישלון).
-6. **איחור וטון:** פער = אימונים מתוכננים עד היום פחות אימונים שבוצעו. עד 1: עדין. 2 עד 3: מאוזן. 4 ומעלה: תקיף. ביום הראשון אין הודעה. מחושב פעם ביום ובכל תיעוד.
-7. **חודש ריק:** מותר, נחשב לא הושג. תזכורת לאתגר קליל שבוע לפני סוף החודש ושוב שלושה ימים לפני.
-8. **אזור זמן:** לכל משתמש, מזוהה בשקט מהדפדפן (מזהה בלבד, בלי מיקום). שינוי באמצע חודש נכנס לתוקף מהחודש הבא. משימות מתוזמנות רצות כל שעה ובודקות לפי השעון המקומי.
-9. **הצעות מיומנות:** משתמש שמגדיר מיומנות חדשה ממשיך מיד. המנהלים מקבלים התראה. פרסום לספרייה חסום עד שהשם והתיאור מלאים בעברית ובאנגלית.
-10. **מנהלים:** הרשאה לפי חשבון, גישה למסך הניהול דרך ההגדרות.
-11. **מחיקת חשבון:** סגירה מיידית, 14 ימי שחזור, אז מחיקה סופית של הכל.
-12. **שפות:** עברית ואנגלית זהות. כל מפתח תרגום קיים בשתי השפות (בדיקה אוטומטית). שדות של שתי השפות בחובה בנתונים שנוצרים מהמשתמשים והמנהלים.
+1. **Journey:** 12 stations, one month each. Always starts on the 1st of next month (in the user's time zone), even for someone who signs up mid-month.
+2. **Structured goal, not free text:** challenge, metric type (time, count, duration, distance, score, weight, pace, streak days, done or not), number, unit, conditions (in one go, no mistakes, no help, in front of a witness, in front of an audience of at least N people).
+3. **Lock:** on the 1st of the month, not editable, not even by admins. Before that the user confirms explicitly.
+4. **Result:** automatic from the logs, against the locked goal: achieved when one session in the month met the number and every condition (conditions are ticked on each log). "Achieved" shows immediately. Logs can be completed until one day after the month ends, then the result locks. A goal not confirmed by the 1st = empty month.
+5. **Blocks:** "same goal" = same key (skill, metric, number, unit, conditions). An achieved goal is blocked for 12 months from the month it was achieved (no January reset). A goal not achieved: allowed again only after a one-month gap. The same skill at a different level is a new challenge (harder after success, easier after failure).
+6. **Gap and tone:** gap = sessions planned up to today minus sessions done. Up to 1: gentle. 2 to 3: balanced. 4 or more: firm. No message on the first day. Calculated once a day and on every log.
+7. **Empty month:** allowed, counts as not achieved. Light-challenge reminder a week before month end and again three days before. In a month with a goal: reminders to log on time in the last three days.
+8. **Time zone:** per user, detected silently from the browser (identifier only, no location). A change mid-month takes effect next month. Scheduled jobs run hourly and check each user's local clock.
+9. **Skill suggestions:** a user who defines a new skill continues immediately. Admins are notified. Publishing to the library is blocked until name and description exist in Hebrew and English.
+10. **Admins:** per-account permission, admin screen reached through settings.
+11. **Account deletion:** closed immediately, 14 days to restore, then everything is permanently deleted.
+12. **Languages:** Hebrew and English are identical. Every translation key exists in both languages (automated check). Both-language fields are required in data created by users and admins.
 
-## עיצוב ונגישות
+## Design and accessibility
 
-- מקור האמת: מערכת העיצוב (קישור ב-`DECISIONS.md`). פלטה A: `#1B76FF` ו-`#0DCDB7`. בקוד משתמשים בשמות תפקיד (`--brand`, `--surface`...), לא בערכים קבועים.
-- Rubik לכל הטקסט, DM Mono למספרים. מינימום 12px. כרטיסים רכים ברדיוס 20. זכוכית רק בסרגל התחתון ובהתראות.
-- מטרות מגע: 44px לפעולות עיקריות, 36px למשניות. מיקוד נראה 2px. אין מצב מושבת: משאירים פעיל ומציגים סיבה. מצבי hover/pressed מוגדרים במערכת העיצוב. תנועה מופחתת למי שמבקש.
-- פריסה לפי container queries: מתחת ל-640, 640 עד 1023, 1024 ומעלה. RTL: תכונות לוגיות בלבד (`inset-inline`, `margin-inline`), חצים מתהפכים, מספרים וזמנים בבידוד כיוון.
+- Source of truth: the design system 2.0 (link in `DECISIONS.md`), decided 9.11: option 6 with glassmorphism. Purple brand `#5B3FD9` with a gradient for the primary action and progress, sea blue for success, amber gold for a gap (never red; colors changed 10.11 by both partners). In code use role names (`--brand`, `--grad-brand`, `--glass`...), never raw values.
+- Plus Jakarta Sans for English, Rubik for Hebrew (Plus Jakarta Sans has no Hebrew, to verify). Numbers in the text font, weight 800, tabular. Minimum 12px. Glass surfaces (cards, bars, inputs) over a background of three color blobs, radius 18 to 26, with a solid fallback for reduced transparency. The 12-station ring is the recurring motif. No points, streaks or emoji.
+- Touch targets: 44px for primary actions, 36px for secondary. Visible 2px focus. No disabled state: keep it active and show the reason. Hover and pressed states are defined in the design system. Reduced motion for those who ask.
+- Layout by container queries: below 640, 640 to 1023, 1024 and up. RTL: logical properties only (`inset-inline`, `margin-inline`), arrows flip, numbers and times direction-isolated.
 
-## מצב נוכחי והשלב הבא
+## Current status and next step
 
-- האפיון, המוקאפים, מערכת העיצוב, הזרימות והתשתית מוכנים (קישורים ב-`DECISIONS.md`).
-- **שלד הקוד קיים ב-`develop` (19-20.10):** Vite + React 19 + TypeScript 6 (לא 7: typescript-eslint תומך עד 6.0), React Router 8, TanStack Query, משתני עיצוב (`src/styles/tokens.css`), גופנים מאוחסנים אצלנו (@fontsource), i18n עם בדיקת התאמה, CI ב-GitHub Actions, לקוח Supabase (`src/shared/lib/supabase.ts`).
-- **Supabase:** `twelve-staging` ו-`twelve-prod`, שניהם ב-`eu-central-1`. כל שינוי מבנה רק דרך `supabase/migrations`. טבלאות חדשות לא נחשפות אוטומטית (צריך GRANT מפורש) ו-RLS מופעל אוטומטית (migration ראשון).
-- **עבודה עם PR:** PR-ים נפתחים מהחשבון של אודליה, ולכן היא לא יכולה לאשר אותם רשמית. ממזגים רק עם "Create a merge commit".
-- **תאריך יעד:** השקה עד 31.12.2026, והמחזור האמיתי הראשון מתחיל ב-1.1.2027.
-- **ריפו:** פרטי ב-GitHub בארגון `TwelveGoals` (`TwelveGoals/TWELVE`). שתי השותפות בעלים.
-- **ארכיטקטורה ושיטת עבודה אושרו ב-18.10** (סעיף 11 ב-`DECISIONS.md`): מבנה תיקיות, ענפים, בדיקות, ו-Scrum מוקטן עם XP בספרינטים של שבוע. אין branch protection (ריפו פרטי חינמי): Claude לא ממזג PR בעצמו.
-- **שלב 0, יעד סיום 23.10:** צעדים 1 עד 6 הושלמו. צעד 7 (חיבור Supabase) ב-PR. נשארו: 8 Cloudflare Pages, 9 התייעצות על סכמת מסד הנתונים, 10 לוח משימות, ספרינט 1 ועדכון תוכנית העבודה.
-- התכנית המלאה לפי שלבים ושערים נמצאת באפיון. היא עוד לא עודכנה להורדת החלקים החברתיים.
+- Spec, mockups, design system, flows and infrastructure are ready (links in `DECISIONS.md`).
+- **The code skeleton exists in `develop` (19-20.10):** Vite + React 19 + TypeScript 6 (not 7: typescript-eslint supports up to 6.0), React Router 8, TanStack Query, design tokens (`src/styles/tokens.css`), self-hosted fonts (@fontsource), i18n with a parity check, CI on GitHub Actions, Supabase client (`src/shared/lib/supabase.ts`).
+- **Supabase:** `twelve-staging` and `twelve-prod`, both in `eu-central-1`. Schema changes only through `supabase/migrations`. New tables are not exposed automatically (explicit GRANT needed) and RLS is enabled automatically (first migration).
+- **Driver rotation (24.10, days swapped from sprint 3 on 7.11):** work is split equally. The partners alternate days: one drives Claude (answers, decides, does manual setup, runs commands), the other reviews and approves. Miri drives Sunday, Tuesday, Thursday; Odelya drives Monday, Wednesday, Friday. Saturday off. Sprint review, retro and planning together on Sunday morning.
+- **PRs:** a PR is opened from the driver's account, and the other partner is added as reviewer (`OdelyaGil` or `MiriYaakobi`; check with `gh api user`). An author cannot approve her own PR. Every PR body includes `Closes #N`. Merge only with "Create a merge commit".
+- **Target date:** launch by 31.12.2026, and the first real cohort starts on 1.1.2027.
+- **Repo:** private on GitHub in the `TwelveGoals` org (`TwelveGoals/TWELVE`). Both partners are owners.
+- **Architecture and way of working approved on 18.10** (section 11 in `DECISIONS.md`): folder structure, branches, tests, and Scrum-lite with XP in one-week sprints. No branch protection (free private repo): Claude never merges a PR itself.
+- **Phase 0 done (24.10):** Cloudflare Pages live, database schema decided (section 12 in `DECISIONS.md`: 15 tables, 16 with `push_subscriptions` from 16.11), work plan updated (section 9): 10 sprints, test clock on staging, alpha 14.11, beta on production 26.11, feature freeze 13.12, launch 31.12.
+- **Board:** GitHub Projects "Twelve" (org project 1). Each sprint is a milestone. Sprint 1 issues: #10 to #15.
+- The updated plan is in `DECISIONS.md` section 9 (the plan in the spec is outdated).

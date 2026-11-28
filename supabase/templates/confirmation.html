@@ -1,0 +1,27 @@
+<!-- Twelve: confirm the email address at sign-up (#46). Hebrew or English by the language chosen at
+     sign-up (user metadata). Pasted into Supabase: Authentication > Emails > Confirm sign up. -->
+{{ if eq .Data.language "en" }}
+<div dir="ltr" lang="en" style="margin:0;padding:32px 16px;background:#f1ecff;font-family:Arial,Helvetica,sans-serif;color:#15132b">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:24px">
+    <tr><td style="padding:32px 28px">
+      <p style="margin:0 0 20px;font-size:18px;font-weight:bold;color:#5b3fd9">Twelve</p>
+      <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3">One step to start your journey</h1>
+      <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#3e3a5c">Confirm your email address, and we'll take you straight to the story of the year.</p>
+      <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 28px;border-radius:16px;background:#5b3fd9;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">Confirm my email</a></p>
+      <p style="margin:0;font-size:13px;line-height:1.5;color:#6b6790">If you didn't sign up for Twelve, you can ignore this email.</p>
+    </td></tr>
+  </table>
+</div>
+{{ else }}
+<div dir="rtl" lang="he" style="margin:0;padding:32px 16px;background:#f1ecff;font-family:Arial,Helvetica,sans-serif;color:#15132b;text-align:right">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:24px">
+    <tr><td style="padding:32px 28px">
+      <p style="margin:0 0 20px;font-size:18px;font-weight:bold;color:#5b3fd9">Twelve</p>
+      <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3">עוד צעד אחד ויוצאים לדרך</h1>
+      <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#3e3a5c">מאשרים את כתובת המייל, ומשם ממשיכים ישר לסיפור של השנה.</p>
+      <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 28px;border-radius:16px;background:#5b3fd9;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">אישור כתובת המייל</a></p>
+      <p style="margin:0;font-size:13px;line-height:1.5;color:#6b6790">אם לא נרשמת ל-Twelve, אפשר להתעלם מהמייל הזה.</p>
+    </td></tr>
+  </table>
+</div>
+{{ end }}

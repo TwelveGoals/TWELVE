@@ -1,0 +1,474 @@
+/* The journey page (#72). Each width its own layout (Miri, 18.11). */
+
+/* Phone: one column, the stations four in a row. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'summary'
+    'stations'
+    'detail'
+    'calendar'
+    'day';
+  gap: var(--card-gap);
+  align-items: start;
+}
+
+/* Tablet: the twelve in one row; the month beside its calendar; the day below. */
+@container app (min-width: 640px) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'summary summary'
+      'stations stations'
+      'detail calendar'
+      'day day';
+  }
+}
+
+/* Desktop: a wider page; the stations and the month beside the calendar and the day. */
+@container app (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      'summary summary'
+      'stations calendar'
+      'detail calendar'
+      'detail day';
+    column-gap: var(--sp-8);
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.summary {
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+}
+
+.link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  color: var(--brand-ink);
+  font-weight: var(--fw-bold);
+}
+
+.cardTitle {
+  font-weight: var(--fw-bold);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* The 12 stations. */
+.stations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container app (min-width: 640px) {
+  .stations {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@container app (min-width: 1024px) {
+  .stations {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: var(--target-primary);
+  padding: var(--sp-1) 0;
+  border: 0;
+  border-radius: var(--r-tile);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+.station[data-state='reached'] .dot {
+  background: var(--grad-brand);
+  box-shadow: none;
+  color: var(--on-brand);
+}
+
+.station[data-state='missed'] .dot {
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1.5px var(--warn);
+  color: var(--warn-ink);
+}
+
+.station[data-state='current'] .dot,
+.station[data-state='open'] .dot {
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 2.5px var(--brand);
+  color: var(--brand-ink);
+}
+
+.station[data-state='planned'] .dot {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
+.station[data-state='empty'] .dot,
+.station[data-state='notChosen'] .dot {
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--faint);
+}
+
+/* This month breathes: "you are here" (as on home). */
+.station[data-state='current'] .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--brand);
+  animation: here 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes here {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* The month opened. */
+.station[aria-pressed='true'] .dot {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.stationMonth {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.station[aria-pressed='true'] .stationMonth {
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}
+
+/* Skill names only where there is room: on desktop. */
+.stationSkill {
+  display: none;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container app (min-width: 1024px) {
+  .stationSkill {
+    display: block;
+  }
+}
+
+/* The month opened: challenge, state, goal and numbers. */
+.detailHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cat-grad) border-box;
+  color: #fff;
+}
+
+.icon[data-empty='true'] {
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  color: var(--faint);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.title {
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+.chip {
+  justify-self: start;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.chip[data-state='reached'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.chip[data-state='missed'],
+.chip[data-state='empty'] {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.chip[data-state='notChosen'] {
+  background: var(--glass-strong);
+  color: var(--muted);
+}
+
+.goal {
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+}
+
+.note {
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  gap: var(--sp-8);
+  margin: 0;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--fs-subheading);
+}
+
+/* The calendar: Sunday to Saturday. */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekday {
+  padding-block-end: 2px;
+  color: var(--faint);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+button.day {
+  cursor: pointer;
+}
+
+.day[data-kind='none'] {
+  background: var(--glass-strong);
+}
+
+.day[data-kind='done'],
+.day[data-kind='today'][data-done='true'] {
+  background: var(--cat-grad, var(--grad-brand));
+  color: #fff;
+  font-weight: var(--fw-bold);
+}
+
+.day[data-kind='today'] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}
+
+.day[data-kind='future'] {
+  color: var(--faint);
+}
+
+.day[aria-pressed='true'] {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.legend b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 5px;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+
+.legend b[data-key='done'] {
+  background: var(--cat-grad, var(--grad-brand));
+}
+
+.legend b[data-key='none'] {
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+.legend b[data-key='today'] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* The day opened: its sessions and private notes. */
+.sessions {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--glass-strong);
+}
+
+.sessionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  font-weight: var(--fw-semibold);
+}
+
+.conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  color: var(--accent-ink);
+  font-size: var(--fs-label);
+}
+
+.conditions span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.conditions svg {
+  width: 14px;
+  height: 14px;
+}
+
+.noteText {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding-inline-start: var(--sp-4);
+  border-inline-start: 3px solid var(--cat, var(--brand));
+  white-space: pre-wrap;
+}
+
+.private {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.private svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station[data-state='current'] .dot::after {
+    display: none;
+  }
+}

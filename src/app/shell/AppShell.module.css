@@ -1,0 +1,42 @@
+.shell {
+  min-height: 100dvh;
+}
+
+.main {
+  min-width: 0;
+  padding-block: var(--sp-8);
+  padding-inline: var(--gutter);
+  /* Room for the floating bottom bar (62px + 14px offset + breathing space). */
+  padding-block-end: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+.content {
+  max-width: var(--content-tablet);
+  margin-inline: auto;
+}
+
+@container app (min-width: 640px) {
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-tablet) minmax(0, 1fr);
+  }
+
+  .main {
+    padding-block: var(--sp-9) var(--sp-11);
+  }
+}
+
+@container app (min-width: 1024px) {
+  .shell {
+    grid-template-columns: var(--sidebar-desktop) minmax(0, 1fr);
+  }
+
+  .content {
+    max-width: var(--content-desktop);
+  }
+
+  /* A screen laid out in columns on desktop (home) asks for a wider page. */
+  .content:has([data-layout='wide']) {
+    max-width: var(--content-wide);
+  }
+}

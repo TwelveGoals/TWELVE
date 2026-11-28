@@ -1,73 +1,102 @@
 # Twelve
 
-פלטפורמה לאתגר "12 מיומנויות ב-12 חודשים". הרקע, ההחלטות והכללים נמצאים ב-[CLAUDE.md](CLAUDE.md) וב-[DECISIONS.md](DECISIONS.md).
+A platform for the "12 skills in 12 months" challenge. Background, decisions and rules live in [CLAUDE.md](CLAUDE.md) and [DECISIONS.md](DECISIONS.md).
 
-## הפעלה במחשב
+## Running locally
 
-דרישות: Node.js 24 (LTS), Git, VS Code.
+Requirements: Node.js 24 (LTS), Git, VS Code.
 
 ```bash
 npm install
-cp .env.example .env.local   # ולמלא את הערכים מ-Supabase (staging)
-npm run dev                  # האתר עולה בכתובת שמודפסת בטרמינל
+cp .env.example .env.local   # then fill in the values from Supabase (staging)
+npm run dev                  # the site runs at the address printed in the terminal
 ```
 
-## פקודות
+## Commands
 
-| פקודה                    | מה היא עושה                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------- |
-| `npm run dev`            | שרת פיתוח עם רענון אוטומטי                                                    |
-| `npm run build`          | בדיקת טיפוסים ובנייה לתיקייה `dist`                                           |
-| `npm run typecheck`      | בדיקת טיפוסים בלבד                                                            |
-| `npm run lint`           | ESLint                                                                        |
-| `npm run format`         | סידור קוד עם Prettier                                                         |
-| `npm run i18n:check`     | בדיקה ש-en.json ו-he.json זהים במפתחות                                        |
-| `npm test`               | בדיקות יחידה (Vitest)                                                         |
-| `npm run test:e2e`       | בדיקות קצה לקצה (Playwright). בפעם הראשונה: `npx playwright install chromium` |
-| `npm run supabase:check` | בדיקה ש-.env.local מחובר לפרויקט Supabase                                     |
-| `npm run db:types`       | יצירת טיפוסי TypeScript ממבנה מסד הנתונים (staging)                           |
-| `npm run db:push`        | הרצת migrations חדשים על הפרויקט המקושר                                       |
+| Command                  | What it does                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| `npm run dev`            | Dev server with hot reload                                                   |
+| `npm run build`          | Type check and build to `dist`                                               |
+| `npm run typecheck`      | Type check only                                                              |
+| `npm run lint`           | ESLint                                                                       |
+| `npm run format`         | Format code with Prettier                                                    |
+| `npm run i18n:check`     | Check that en.json and he.json have the same keys                            |
+| `npm test`               | Unit tests (Vitest)                                                          |
+| `npm run test:e2e`       | End-to-end tests (Playwright). First time: `npx playwright install chromium` |
+| `npm run supabase:check` | Check that .env.local connects to a Supabase project                         |
+| `npm run db:types`       | Generate TypeScript types from the database schema (staging)                 |
+| `npm run db:push`        | Apply new migrations to the linked project                                   |
+| `npm run db:test`        | Database tests (pgTAP) against the local Supabase                            |
 
 ## Supabase
 
-הפיתוח המקומי עובד מול פרויקט הבדיקות (`twelve-staging`). שינויים במבנה מסד הנתונים נכתבים רק כקבצים ב-`supabase/migrations`, עוברים PR, ורק אחרי המיזוג מורצים:
+Local development works against the staging project (`twelve-staging`). Database schema changes are written only as files in `supabase/migrations`, go through a PR, and are applied only after merging:
 
 ```bash
-npx supabase login                                         # פעם אחת בכל מחשב
-npx supabase link --project-ref dwzzubsghxkvvnwgzslf       # פעם אחת, מבקש את סיסמת מסד הנתונים של staging
-npm run db:push                                            # אחרי כל מיזוג שכולל migration
-npm run db:types                                           # ואז לעדכן את הטיפוסים
+npx supabase login                                         # once per computer
+npx supabase link --project-ref dwzzubsghxkvvnwgzslf       # once, asks for the staging database password
+npm run db:push                                            # after every merge that includes a migration
+npm run db:types                                           # then regenerate the types
 ```
 
-לא יוצרים ולא משנים טבלאות בממשק של Supabase.
+Never create or change tables in the Supabase dashboard.
 
-**רשת:** פקודות שמתחברות למסד הנתונים (`db push`, `migration list`, `link`) צריכות פורטים 5432 ו-6543. רשת האורחים של האוניברסיטה (HUJI-guest) חוסמת אותם. מריצים מהבית או מנקודה חמה.
+**Database tests:** every rule in the database (RLS, triggers, functions) has a pgTAP test in `supabase/tests/database`, written before the migration. They run against a local Supabase in Docker, never against staging:
 
-## אתרים
+```bash
+npx supabase start     # Docker Desktop must be running. The first run downloads a few GB
+npm run db:test
+npx supabase stop      # when done, frees the memory
+```
 
-| סביבה       | ענף        | כתובת                                  | Supabase         |
-| ----------- | ---------- | -------------------------------------- | ---------------- |
-| ייצור       | `main`     | https://twelve-goals.pages.dev         | `twelve-prod`    |
-| בדיקות      | `develop`  | https://develop.twelve-goals.pages.dev | `twelve-staging` |
-| תצוגה של PR | כל ענף אחר | קישור שמופיע ב-PR                      | `twelve-staging` |
+CI runs the same tests on every PR that changes `supabase/`.
 
-האירוח ב-Cloudflare Pages (פרויקט `twelve-goals`). המשתנים `VITE_SUPABASE_*` מוגדרים שם בנפרד ל-Production ול-Preview.
+**Adding an admin:** admins are added by hand in each environment (staging and production), never in a migration, so no emails are committed. In the Supabase dashboard, SQL Editor:
 
-## מבנה
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'name@example.com';
+```
+
+The user must have signed up first.
+
+**Test clock (staging only):** product rules read the time from `app_now()`, never from `now()` or the browser clock. On staging the clock can jump forward to test the lock on the 1st, month end, reminders and results. Ready-made lines are in `supabase/snippets/test-clock.sql`; paste them into the SQL Editor of `twelve-staging`:
+
+```sql
+select private.set_test_clock('2026-11-30 23:50 Asia/Jerusalem');  -- jump there, time keeps running
+select private.reset_test_clock();                                 -- back to the real time
+```
+
+The clock moves all of staging for everyone, and the site shows a banner while it is moved. It works only where `private.environment` holds `staging`, a row added by hand on staging once and never in production. The "Production test clock" GitHub Action checks every day that production reports it off (repository variables `PROD_SUPABASE_URL` and `PROD_SUPABASE_PUBLISHABLE_KEY`).
+
+**Network:** commands that connect to the database (`db push`, `migration list`, `link`) need ports 5432 and 6543. The university guest Wi-Fi (HUJI-guest) blocks them. Run them from home or a phone hotspot.
+
+## Sites
+
+| Environment | Branch       | URL                                    | Supabase         |
+| ----------- | ------------ | -------------------------------------- | ---------------- |
+| Production  | `main`       | https://twelve-goals.pages.dev         | `twelve-prod`    |
+| Staging     | `develop`    | https://develop.twelve-goals.pages.dev | `twelve-staging` |
+| PR preview  | other branch | Link shown in the PR                   | `twelve-staging` |
+
+Hosted on Cloudflare Pages (project `twelve-goals`). The `VITE_SUPABASE_*` variables are set there separately for Production and Preview.
+
+## Structure
 
 ```
 src/
-  app/        נקודת כניסה, מסלולים, providers
-  features/   תיקייה לכל פיצ'ר
-  domain/     כללי המוצר כחישובים טהורים עם בדיקות
+  app/        entry point, routes, providers
+  features/   one folder per feature
+  domain/     product rules as pure, tested calculations
   shared/     ui, hooks, lib
   locales/    en.json, he.json
   styles/     tokens.css, global.css
 supabase/     migrations, functions, seed
-e2e/          בדיקות Playwright
-scripts/      כלים (למשל בדיקת התאמת תרגומים)
+e2e/          Playwright tests
+scripts/      tooling (e.g. translation key parity check)
 ```
 
-## זרימת עבודה
+## Workflow
 
-`main` = ייצור, `develop` = בדיקות. ענף לכל משימה (`feat/`, `fix/`, `chore/`), Pull request אל `develop`, בדיקות אוטומטיות ירוקות ואישור של השנייה לפני מיזוג.
+`main` = production, `develop` = staging. One branch per task (`feat/`, `fix/`, `chore/`), a pull request into `develop`, green checks and the other partner's approval before merging.

@@ -1,0 +1,38 @@
+name: Production test clock
+
+# The test clock must be off in production (#32). Asks production every day and after every push to main.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Test clock is off in production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask production
+        env:
+          URL: ${{ vars.PROD_SUPABASE_URL }}
+          KEY: ${{ vars.PROD_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::error::Repository variables PROD_SUPABASE_URL and PROD_SUPABASE_PUBLISHABLE_KEY are missing"
+            exit 1
+          fi
+          status=$(curl -sS --fail-with-body -X POST "$URL/rest/v1/rpc/test_clock_status" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}') || {
+            echo "::error::Production did not answer. Is the test clock migration applied there? $status"
+            exit 1
+          }
+          echo "Production: $status"
+          if [ "$(echo "$status" | jq '.enabled')" != "false" ]; then
+            echo "::error::The test clock is ON in production. Remove the row from private.environment now."
+            exit 1
+          fi

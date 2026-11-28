@@ -1,0 +1,53 @@
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  min-height: var(--target-primary);
+  margin-block-end: var(--sp-7);
+}
+
+/* Mobile: visually hidden, still the page's heading for screen readers. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container app (min-width: 640px) {
+  .mobileLogo {
+    display: none;
+  }
+
+  .title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: var(--fs-title);
+    font-weight: var(--fw-heavy);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+  }
+
+  /* A page's name, not another line of text (Miri, 19.11): a short stroke in the brand gradient. */
+  .title::after {
+    content: '';
+    display: block;
+    width: 34px;
+    height: 4px;
+    margin-block-start: var(--sp-2);
+    border-radius: var(--r-pill);
+    background: var(--grad-brand) border-box;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}

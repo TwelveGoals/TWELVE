@@ -14,6 +14,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  /* The three color blobs the glass needs behind it are in Backdrop (shared/ui), and breathe. */
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -57,14 +58,28 @@ textarea {
   opacity: 1;
 }
 
+/* Liquid feel: controls squeeze when pressed and spring back when released. */
+button,
+a,
+[role='button'] {
+  transition: transform var(--dur-press) var(--ease-spring);
+}
+
+button:active,
+[role='button']:active,
+nav a:active {
+  transform: var(--pressed-shift);
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-/* Numbers, times and units: monospace digits, isolated direction inside Hebrew text. */
+/* Numbers, times and units: the text font, heavy, fixed-width digits, isolated direction
+   inside Hebrew text. */
 .num {
-  font-family: var(--font-mono);
+  font-weight: var(--fw-heavy);
   font-variant-numeric: tabular-nums;
   direction: ltr;
   unicode-bidi: isolate;
@@ -75,7 +90,58 @@ textarea {
 @container app (min-width: 640px) {
   #root > * {
     --gutter: var(--sp-10);
-    --card-gap: var(--sp-6);
+    --card-gap: var(--sp-7);
+  }
+}
+
+/* Entering a screen (idea 1 of 18.11, on every screen): the screen fades in, and its parts come in
+   one after another. The frames (AppShell, AuthLayout) wrap each screen in .screen. A screen with
+   its own entrance (the story, home's month) says data-motion="own". */
+.screen {
+  display: contents;
+}
+
+.screen > :not([data-motion='own']) {
+  animation: screen-fade var(--dur-enter) var(--ease-out) both;
+}
+
+.screen > :not([data-motion='own']) > * {
+  animation: screen-enter var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.screen > * > :nth-child(2) {
+  --i: 1;
+}
+.screen > * > :nth-child(3) {
+  --i: 2;
+}
+.screen > * > :nth-child(4) {
+  --i: 3;
+}
+.screen > * > :nth-child(5) {
+  --i: 4;
+}
+.screen > * > :nth-child(6) {
+  --i: 5;
+}
+.screen > * > :nth-child(7) {
+  --i: 6;
+}
+.screen > * > :nth-child(n + 8) {
+  --i: 7;
+}
+
+@keyframes screen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
   }
 }
 
@@ -87,5 +153,10 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .screen > *,
+  .screen > * > * {
+    animation: none !important;
   }
 }

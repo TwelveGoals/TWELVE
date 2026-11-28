@@ -1,0 +1,78 @@
+.field {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-label);
+}
+
+.input {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: max(16px, var(--fs-body-strong));
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  height: 46px;
+  width: 100%;
+  min-width: 0;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.hint,
+.error {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--warn-ink);
+}
+
+/* A password field with the button that shows it (#91). The field keeps room for the button. */
+.withButton {
+  position: relative;
+}
+
+.withButton .input {
+  padding-inline-end: calc(var(--target-primary) + var(--sp-2));
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--sp-1);
+  display: grid;
+  place-items: center;
+  width: var(--target-primary);
+  min-height: var(--target-primary);
+  margin-block: auto;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.reveal:hover {
+  color: var(--text);
+}
+
+.reveal[aria-pressed='true'] {
+  color: var(--brand-ink);
+}

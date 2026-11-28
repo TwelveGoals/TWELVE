@@ -14,13 +14,482 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      feedback: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          language: string
+          message: string
+          route: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          language: string
+          message: string
+          route?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          language?: string
+          message?: string
+          route?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      journeys: {
+        Row: {
+          created_at: string
+          id: string
+          starts_on: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          starts_on: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          starts_on?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      practice_logs: {
+        Row: {
+          conditions_met: string[]
+          created_at: string
+          done: boolean
+          id: string
+          minutes: number
+          note: string | null
+          practiced_on: string
+          station_id: string
+          updated_at: string
+          user_id: string
+          value: number | null
+        }
+        Insert: {
+          conditions_met?: string[]
+          created_at?: string
+          done?: boolean
+          id?: string
+          minutes: number
+          note?: string | null
+          practiced_on: string
+          station_id: string
+          updated_at?: string
+          user_id: string
+          value?: number | null
+        }
+        Update: {
+          conditions_met?: string[]
+          created_at?: string
+          done?: boolean
+          id?: string
+          minutes?: number
+          note?: string | null
+          practiced_on?: string
+          station_id?: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "practice_logs_station_id_fkey"
+            columns: ["station_id"]
+            isOneToOne: false
+            referencedRelation: "stations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          closed_at: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          is_private: boolean
+          language: string
+          pending_time_zone: string | null
+          story_seen_at: string | null
+          theme: string
+          time_zone: string
+          tour_done_at: string | null
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          closed_at?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          is_private?: boolean
+          language?: string
+          pending_time_zone?: string | null
+          story_seen_at?: string | null
+          theme?: string
+          time_zone?: string
+          tour_done_at?: string | null
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          closed_at?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          is_private?: boolean
+          language?: string
+          pending_time_zone?: string | null
+          story_seen_at?: string | null
+          theme?: string
+          time_zone?: string
+          tour_done_at?: string | null
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      skill_categories: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          name_en?: string
+          name_he?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      skills: {
+        Row: {
+          category_id: string
+          code: string | null
+          created_at: string
+          default_metric_type: string | null
+          default_target: number | null
+          default_unit_id: string | null
+          description_en: string | null
+          description_he: string | null
+          id: string
+          is_light: boolean
+          name_en: string | null
+          name_he: string | null
+          status: string
+          suggested_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          category_id: string
+          code?: string | null
+          created_at?: string
+          default_metric_type?: string | null
+          default_target?: number | null
+          default_unit_id?: string | null
+          description_en?: string | null
+          description_he?: string | null
+          id?: string
+          is_light?: boolean
+          name_en?: string | null
+          name_he?: string | null
+          status?: string
+          suggested_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string
+          code?: string | null
+          created_at?: string
+          default_metric_type?: string | null
+          default_target?: number | null
+          default_unit_id?: string | null
+          description_en?: string | null
+          description_he?: string | null
+          id?: string
+          is_light?: boolean
+          name_en?: string | null
+          name_he?: string | null
+          status?: string
+          suggested_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skills_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "skills_default_unit_id_default_metric_type_fkey"
+            columns: ["default_unit_id", "default_metric_type"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id", "metric_type"]
+          },
+        ]
+      }
+      stations: {
+        Row: {
+          audience_size: number | null
+          challenge: string | null
+          conditions: string[]
+          confirmed_at: string | null
+          created_at: string
+          goal_key: string | null
+          id: string
+          journey_id: string
+          metric_type: string | null
+          minutes_per_session: number | null
+          month_index: number
+          result: string | null
+          sessions_per_week: number | null
+          skill_id: string | null
+          starts_on: string
+          target: number | null
+          unit_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audience_size?: number | null
+          challenge?: string | null
+          conditions?: string[]
+          confirmed_at?: string | null
+          created_at?: string
+          goal_key?: string | null
+          id?: string
+          journey_id: string
+          metric_type?: string | null
+          minutes_per_session?: number | null
+          month_index: number
+          result?: string | null
+          sessions_per_week?: number | null
+          skill_id?: string | null
+          starts_on: string
+          target?: number | null
+          unit_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audience_size?: number | null
+          challenge?: string | null
+          conditions?: string[]
+          confirmed_at?: string | null
+          created_at?: string
+          goal_key?: string | null
+          id?: string
+          journey_id?: string
+          metric_type?: string | null
+          minutes_per_session?: number | null
+          month_index?: number
+          result?: string | null
+          sessions_per_week?: number | null
+          skill_id?: string | null
+          starts_on?: string
+          target?: number | null
+          unit_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stations_journey_id_fkey"
+            columns: ["journey_id"]
+            isOneToOne: false
+            referencedRelation: "journeys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stations_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stations_unit_id_metric_type_fkey"
+            columns: ["unit_id", "metric_type"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id", "metric_type"]
+          },
+        ]
+      }
+      terms_acceptances: {
+        Row: {
+          accepted_at: string
+          id: string
+          terms_version: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string
+          id?: string
+          terms_version: string
+          user_id?: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          terms_version?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      units: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          lower_is_harder: boolean
+          metric_type: string
+          name_en: string
+          name_he: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          lower_is_harder?: boolean
+          metric_type: string
+          name_en: string
+          name_he: string
+          sort_order?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          lower_is_harder?: boolean
+          metric_type?: string
+          name_en?: string
+          name_he?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      weekly_checkins: {
+        Row: {
+          created_at: string
+          feeling: number
+          helped: string | null
+          hindered: string | null
+          id: string
+          journey_id: string
+          updated_at: string
+          user_id: string
+          week_starts_on: string
+        }
+        Insert: {
+          created_at?: string
+          feeling: number
+          helped?: string | null
+          hindered?: string | null
+          id?: string
+          journey_id: string
+          updated_at?: string
+          user_id?: string
+          week_starts_on: string
+        }
+        Update: {
+          created_at?: string
+          feeling?: number
+          helped?: string | null
+          hindered?: string | null
+          id?: string
+          journey_id?: string
+          updated_at?: string
+          user_id?: string
+          week_starts_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekly_checkins_journey_id_fkey"
+            columns: ["journey_id"]
+            isOneToOne: false
+            referencedRelation: "journeys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      app_now: { Args: never; Returns: string }
+      goal_availability: {
+        Args: {
+          audience_size: number
+          conditions: string[]
+          metric_type: string
+          skill_id: string
+          station_id: string
+          target: number
+          unit_id: string
+        }
+        Returns: Json
+      }
+      is_admin: { Args: never; Returns: boolean }
+      station_pace: {
+        Args: { station_id: string }
+        Returns: {
+          done: number
+          gap: number
+          planned: number
+          tone: string
+        }[]
+      }
+      test_clock_status: { Args: never; Returns: Json }
+      username_available: { Args: { candidate: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

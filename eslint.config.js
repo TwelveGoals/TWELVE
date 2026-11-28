@@ -22,6 +22,14 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/consistent-type-imports': 'error',
+      // XSS defence alongside the CSP (#25): React escapes text, this would bypass it.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Do not use dangerouslySetInnerHTML (XSS, see #25).',
+        },
+      ],
     },
   },
   {

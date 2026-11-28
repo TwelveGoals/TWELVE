@@ -1,0 +1,86 @@
+/* Profile setup: username with a live check, then the privacy choice. */
+.muted,
+.ok,
+.warn {
+  min-height: var(--lh-caption);
+  margin-block-start: calc(-1 * var(--sp-3));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.ok {
+  color: var(--accent-ink);
+}
+
+.warn {
+  color: var(--warn-ink);
+}
+
+.privacy {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-medium);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  min-height: var(--target-primary);
+  padding: var(--sp-6);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  cursor: pointer;
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.option:has(input:checked) {
+  box-shadow:
+    inset 0 0 0 2px var(--brand),
+    0 10px 28px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.option:hover {
+  filter: var(--hover-filter);
+}
+
+.option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+
+.optionTitle {
+  display: block;
+  font-weight: var(--fw-bold);
+}
+
+.optionHint {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}

@@ -1,6 +1,6 @@
 ## What changed
 
-<!-- One or two sentences. Link the issue: Closes #123 -->
+<!-- One or two sentences. Link the issue: Closes #N -->
 
 ## How to check
 
