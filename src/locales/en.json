@@ -82,7 +82,7 @@
   "story": {
     "kicker": "Where it all started",
     "title": "What can you learn in one year? Way more than you'd think.",
-    "intro": "Max Deutsch picked 12 things he couldn't do, and gave each one exactly one month. Here's how it went:",
+    "intro": "One person picked 12 things he couldn't do, and gave each one exactly one month. Here's how it went:",
     "stations": "One year, 12 skills",
     "score": "{{reached}} / {{total}}",
     "start": "November 1, 2016. Twelve months, twelve skills.",
@@ -102,7 +102,7 @@
       "m9": "Finish the Saturday New York Times crossword, the hardest of the week, start to finish without a break",
       "m10": "40 pull-ups in a row",
       "m11": "3 minutes of freestyle rap, nonstop",
-      "m12": "Beat Magnus Carlsen, the world chess champion. He didn't, but what courage!"
+      "m12": "Beat the world chess champion. He didn't, but what courage!"
     },
     "ending": {
       "title": "11 out of 12",
@@ -110,7 +110,7 @@
     },
     "cta": "Want to find out what you can learn in one year?",
     "continue": "Now it's your turn",
-    "disclaimer": "Based on Max Deutsch's Month to Master. Twelve is independent and is not affiliated with or endorsed by him."
+    "disclaimer": "Inspired by a true story of one year and 12 skills. Twelve is independent."
   },
   "language": {
     "label": "Language",
