@@ -130,11 +130,20 @@ describe('inspiration story', () => {
     ).toBeInTheDocument();
   });
 
-  it('has no skip: "continue" appears only after all 12 months', async () => {
+  it('"continue" appears only after all 12 months', async () => {
     renderStory();
     fireEvent.click(await screen.findByRole('button', { name: 'Reveal March 2017' }));
     expect(screen.queryByRole('button', { name: "Now it's your turn" })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /skip/i })).not.toBeInTheDocument();
+  });
+
+  it('can be skipped straight to the ending (#103)', async () => {
+    renderStory();
+    fireEvent.click(await screen.findByRole('button', { name: 'Skip' }));
+    expect(screen.getByRole('heading', { name: '11 out of 12' })).toBeInTheDocument();
+    expect(hiddenStations()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: "Now it's your turn" })).toBeInTheDocument();
+    // Once at the ending, the skip is gone.
+    expect(screen.queryByRole('button', { name: 'Skip' })).not.toBeInTheDocument();
   });
 
   it('reveals a tapped month and every month before it', async () => {

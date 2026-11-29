@@ -22,7 +22,8 @@ const TOTAL = STORY_MONTHS.length;
 // Everything follows the reader: the opening types itself out first, then the stations light up
 // one by one once they are in view, each after its month's text is typed. Tapping a station
 // reveals it and every month before it, so the story stays in order. The ending types out and only
-// then "continue" appears, with no skip. Reduced motion shows everything at once. The look is a
+// then "continue" appears. A quiet "Skip" at the top goes straight to the ending (Miri and Odelya,
+// 29.11, #103). Reduced motion shows everything at once. The look is a
 // first version: an illustrated animation can replace the stations without changing this logic.
 export function StoryPage() {
   const { t, i18n } = useTranslation();
@@ -42,6 +43,8 @@ export function StoryPage() {
   const [endingReady, setEndingReady] = useState(false);
   const [endingTyped, setEndingTyped] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  // Skipped: everything shown at once, the ending and "continue" included.
+  const [skipped, setSkipped] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const stationsRef = useRef<HTMLOListElement>(null);
@@ -112,17 +115,35 @@ export function StoryPage() {
 
   return (
     <section className={styles.story} data-motion="own">
+      {!(endingReady && endingTyped) && (
+        <button
+          type="button"
+          className={styles.skip}
+          onClick={() => {
+            setSkipped(true);
+            setInView(true);
+            setRevealed(TOTAL);
+            setSelected(null);
+            setEndingReady(true);
+            setEndingTyped(true);
+          }}
+        >
+          {t('story.skip')}
+        </button>
+      )}
       <header className={styles.intro}>
         <p className={styles.kicker}>{t('story.kicker')}</p>
         <Typewriter
-          key={`title-${i18n.language}`}
+          key={`title-${i18n.language}-${skipped}`}
+          instant={skipped}
           as="h1"
           className={styles.title}
           text={t('story.title')}
           onDone={() => setTitleTyped(true)}
         />
         <Typewriter
-          key={`intro-${i18n.language}`}
+          key={`intro-${i18n.language}-${skipped}`}
+          instant={skipped}
           as="p"
           className={styles.lead}
           text={t('story.intro')}
@@ -176,7 +197,8 @@ export function StoryPage() {
       <div className={styles.caption} aria-live="polite">
         {shown < 0 ? (
           <Typewriter
-            key={`start-${i18n.language}`}
+            key={`start-${i18n.language}-${skipped}`}
+            instant={skipped}
             as="p"
             className={styles.muted}
             text={t('story.start')}
@@ -196,7 +218,8 @@ export function StoryPage() {
               </span>
             </div>
             <Typewriter
-              key={`month-${shown}-${i18n.language}`}
+              key={`month-${shown}-${i18n.language}-${skipped}`}
+              instant={skipped}
               as="p"
               text={t(`story.months.${STORY_MONTHS[shown]!.key}`)}
               onDone={() => setCaptionTyped(shown)}
@@ -209,7 +232,8 @@ export function StoryPage() {
         <div className={styles.ending}>
           <h2 className={styles.endingTitle}>{t('story.ending.title')}</h2>
           <Typewriter
-            key={`ending-${i18n.language}`}
+            key={`ending-${i18n.language}-${skipped}`}
+            instant={skipped}
             as="p"
             text={t('story.ending.body')}
             onDone={() => setEndingTyped(true)}
