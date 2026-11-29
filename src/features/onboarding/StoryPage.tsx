@@ -17,7 +17,8 @@ import styles from './StoryPage.module.css';
 const STEP_MS = 1200;
 const TOTAL = STORY_MONTHS.length;
 
-// The animated story of Max Deutsch's year (DECISIONS.md section 5, issue #33).
+// The animated story of one person's year of 12 skills (DECISIONS.md section 5, #33), without his
+// name until he agrees (#41).
 // Everything follows the reader: the opening types itself out first, then the stations light up
 // one by one once they are in view, each after its month's text is typed. Tapping a station
 // reveals it and every month before it, so the story stays in order. The ending types out and only

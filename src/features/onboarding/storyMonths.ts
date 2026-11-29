@@ -1,4 +1,5 @@
-// Max Deutsch's Month to Master, one entry per month from November 2016 (DECISIONS.md section 5).
+// The year of 12 skills told in the story, one entry per month from November 2016 (DECISIONS.md
+// section 5). Told without the person's name until he agrees (#41, decided 22.11).
 // Challenges checked against ChessBase, 18.11.2017. "11 of 12" is still to verify with Max.
 // The text of each month is in the translations, under story.months.
 export const STORY_START = { year: 2016, monthIndex: 10 } as const;
