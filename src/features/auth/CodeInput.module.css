@@ -1,0 +1,42 @@
+.boxes {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-3);
+  /* The code reads left to right in both languages. */
+  direction: ltr;
+}
+
+.box {
+  width: 46px;
+  height: 56px;
+  padding: 0;
+  border: 1.5px solid var(--glass-line);
+  border-radius: var(--r-icon);
+  background: var(--glass-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 26px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.box:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.filled {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.box[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+@container app (max-width: 359px) {
+  .box {
+    width: 40px;
+    height: 50px;
+  }
+}

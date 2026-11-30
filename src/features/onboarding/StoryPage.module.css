@@ -308,3 +308,30 @@
   line-height: var(--lh-caption);
   text-align: center;
 }
+
+/* A quiet way past the story, at the top corner (Miri and Odelya, 29.11, #103). */
+.story {
+  position: relative;
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  min-height: var(--target-secondary);
+  padding: 0 var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.skip:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
