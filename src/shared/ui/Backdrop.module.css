@@ -80,56 +80,102 @@
   }
 }
 
+/* Flowing wave lines, top and bottom, each with a soft glow behind it (Miri, 19.11). */
+.wavesTop,
+.wavesBottom {
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+  height: 240px;
+  overflow: visible;
+}
+
+.wavesTop {
+  top: -10px;
+}
+
+.wavesBottom {
+  bottom: 0;
+}
+
+.wave {
+  animation: wave-flow 12s ease-in-out infinite alternate;
+}
+
+.reverse {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes wave-flow {
+  to {
+    transform: translateX(-90px);
+  }
+}
+
+.wave path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line {
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+
+.glow {
+  stroke-width: 10;
+  opacity: 0.18;
+  filter: blur(6px);
+}
+
+.c1 path {
+  stroke: #7b5cf5;
+}
+
+.c2 path {
+  stroke: #22d3ee;
+}
+
+.c3 path {
+  stroke: #ff9a62;
+}
+
+:root[data-theme='dark'] .line {
+  opacity: 0.75;
+}
+
+:root[data-theme='dark'] .glow {
+  opacity: 0.3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .line {
+    opacity: 0.75;
+  }
+
+  :root:not([data-theme='light']) .glow {
+    opacity: 0.3;
+  }
+}
+
+/* A phone: smaller waves, so they stay at the edges. */
+@media (max-width: 639px) {
+  .wavesTop,
+  .wavesBottom {
+    height: 150px;
+  }
+
+  .wavesTop {
+    top: -40px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blob1,
   .blob2,
-  .blob3 {
-    animation: none;
-  }
-}
-
-/* On wide screens, the app's 12-station ring, large and faint behind the page, turning very slowly:
-   life in the empty space without anything to read (Miri, 19.11). */
-.ring {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .ring {
-    position: absolute;
-    display: block;
-    width: 54vmin;
-    height: 54vmin;
-    /* Its upper half in the empty band above the cards, the lower half behind them (Miri, 19.11). */
-    top: 2vmin;
-    inset-inline-end: 6vw;
-    /* The stations as soft dots joined by a fine dashed track, like the logo. */
-    fill: color-mix(in srgb, var(--brand) 16%, transparent);
-    stroke: none;
-    opacity: 0.8;
-    animation: ring-turn 160s linear infinite;
-  }
-
-  .ring .ringNow {
-    fill: color-mix(in srgb, var(--brand) 32%, transparent);
-  }
-
-  .ring .ringTrack {
-    fill: none;
-    stroke: color-mix(in srgb, var(--brand) 18%, transparent);
-    stroke-width: 0.8;
-    stroke-dasharray: 2 4;
-  }
-}
-
-@keyframes ring-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ring {
+  .blob3,
+  .wave {
     animation: none;
   }
 }
