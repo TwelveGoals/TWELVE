@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type ElementType } from 'react';
 import { prefersReducedMotion } from '@/shared/lib/motion';
 import styles from './Typewriter.module.css';
 
-// About reading pace, so the text finishes as the reader does.
-const CHAR_MS = 65;
+// About 28 letters a second: still reads as typing, without making the reader wait
+// (was 65 ms; Odelya, 1.12, #106).
+export const CHAR_MS = 35;
 
 type TypewriterProps = {
   text: string;
