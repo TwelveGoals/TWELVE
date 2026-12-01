@@ -132,7 +132,9 @@ function LogForm({
   const timerMinutes = (location.state as { timerMinutes?: number } | null)?.timerMinutes ?? null;
 
   const [day, setDay] = useState(choices[0]!.day);
-  const { station } = choices.find((choice) => choice.day === day)!;
+  // The chosen day can leave the list (midnight passes, or the month changes after a save): fall
+  // back to the first day still open instead of failing.
+  const { station } = choices.find((choice) => choice.day === day) ?? choices[0]!;
   const plan = station.minutesPerSession ?? 30;
   const unit = library.units.find((u) => u.id === station.unitId);
   const lower = unit?.lower_is_harder ?? false;
