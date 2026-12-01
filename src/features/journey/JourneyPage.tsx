@@ -56,8 +56,11 @@ export function JourneyPage() {
 
   const today = localDate(appNow(), status.timeZone);
   const monthStart = `${today.slice(0, 8)}01`;
-  const opened = chosen ?? defaultMonth(timeline, monthStart)!;
-  const station = timeline.find((s) => s.monthIndex === opened)!;
+  // Without a default month (the clock outside the journey), the first station.
+  const station =
+    timeline.find((s) => s.monthIndex === (chosen ?? defaultMonth(timeline, monthStart))) ??
+    timeline[0]!;
+  const opened = station.monthIndex;
   const states = new Map(timeline.map((s) => [s.monthIndex, stationState(s, monthStart)]));
   const past = timeline.filter((s) => s.startsOn < monthStart).length;
   const reached = timeline.filter((s) => s.result === 'reached').length;
