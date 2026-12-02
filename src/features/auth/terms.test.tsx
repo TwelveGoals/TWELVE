@@ -4,6 +4,9 @@ import i18n from '@/shared/lib/i18n';
 import { TermsPage } from './TermsPage';
 import { TERMS_VERSION } from './terms';
 
+// terms.ts reads acceptances through Supabase; this page needs none of it (and CI has no keys).
+vi.mock('@/shared/lib/supabase', () => ({ supabase: {} }));
+
 describe('the terms page (#100)', () => {
   afterEach(async () => {
     await i18n.changeLanguage('en');
