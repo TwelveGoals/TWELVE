@@ -2,8 +2,11 @@ import type { Session } from '@supabase/supabase-js';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/shared/lib/supabase';
 
-// The terms are still being written. Bump the version when they are published.
-export const TERMS_VERSION = 'draft-2026-10';
+// The version every user accepts. A new version asks everyone to accept again on their next
+// sign-in (the complete-account screen). Beta terms published on 3.12 (#100); a lawyer reviews
+// them before launch, and that review brings a new version.
+export const TERMS_VERSION = 'beta-2026-12';
+export const TERMS_PUBLISHED_ON = '2026-12-03';
 
 export type TermsStatus = {
   accepted: boolean;

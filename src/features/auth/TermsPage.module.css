@@ -1,0 +1,158 @@
+/* The terms and privacy policy (#100): a document to read.
+   Phone: one glass card, its contents as two links under the title.
+   Tablet: more room inside, numbered sections.
+   Desktop: the title and its links on the side, sticky, and the text beside them. */
+.page {
+  display: grid;
+  gap: var(--sp-8);
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  line-height: var(--lh-body, 1.6);
+}
+
+.header {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.note {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-ctl);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+}
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  filter: var(--hover-filter);
+}
+
+.part {
+  display: grid;
+  gap: var(--sp-5);
+  scroll-margin-block-start: var(--sp-8);
+}
+
+.partTitle {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.sections {
+  display: grid;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: section;
+}
+
+.sections > li {
+  counter-increment: section;
+}
+
+.sections p {
+  margin: var(--sp-1) 0 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-bold);
+}
+
+.sectionTitle::before {
+  content: counter(section) '. ';
+  color: var(--brand-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.items {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+  padding-inline-start: var(--sp-6);
+}
+
+.page a[href^='mailto:'] {
+  color: var(--brand-ink);
+  font-weight: var(--fw-bold);
+  unicode-bidi: isolate;
+}
+
+@container app (min-width: 640px) {
+  .page {
+    padding: var(--sp-10);
+  }
+}
+
+@container app (min-width: 1024px) {
+  .page {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+      'header terms'
+      'header privacy';
+    column-gap: var(--sp-10);
+  }
+
+  .header {
+    grid-area: header;
+    position: sticky;
+    inset-block-start: var(--sp-8);
+    align-self: start;
+  }
+
+  .contents {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .terms {
+    grid-area: terms;
+  }
+
+  .privacy {
+    grid-area: privacy;
+  }
+}
