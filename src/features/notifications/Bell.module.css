@@ -1,0 +1,394 @@
+/* The bell (#92): a round glass button like light and dark, with a badge; its list is a full
+   screen on a phone and a glass panel under the bell from 640px. */
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-icon);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  transition: transform var(--dur-press) var(--ease-spring);
+}
+
+.bell:hover {
+  filter: var(--hover-filter);
+}
+
+.bell:active {
+  transform: var(--pressed-shift);
+}
+
+/* Something new: the bell sways a little now and then. Still for reduced motion (global rule). */
+.ringing {
+  transform-origin: 50% 12%;
+  animation: sway 4s var(--ease-out) 0.6s infinite;
+}
+
+@keyframes sway {
+  0%,
+  16%,
+  100% {
+    transform: rotate(0);
+  }
+  4% {
+    transform: rotate(14deg);
+  }
+  8% {
+    transform: rotate(-11deg);
+  }
+  12% {
+    transform: rotate(6deg);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border: 2px solid var(--bg);
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  box-shadow: var(--glow-brand);
+  color: var(--on-brand);
+  font-size: 12px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  animation: pop var(--dur-pop) var(--ease-spring) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Phone: the whole screen, the app's background behind the glass. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Frosted glass over the screen it opened from, so the app's colors still show through. */
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  outline: none;
+  animation: screen-in 0.35s var(--ease-out) both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: calc(var(--sp-5) + env(safe-area-inset-top)) var(--gutter) var(--sp-4);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.back,
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-icon);
+  background: var(--glass);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.back:hover,
+.close:hover {
+  filter: var(--hover-filter);
+}
+
+.back:active,
+.close:active {
+  transform: var(--pressed-shift);
+}
+
+/* The chevron points down; back points to where the page starts. */
+.back svg {
+  rotate: -90deg;
+}
+
+:global([dir='rtl']) .back svg {
+  rotate: 90deg;
+}
+
+.close {
+  display: none;
+}
+
+.list {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  flex: 1;
+  margin: 0;
+  padding: var(--sp-2) var(--gutter) calc(var(--sp-8) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.item {
+  animation: rise 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  min-height: var(--target-primary);
+  padding: var(--sp-4);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+  text-decoration: none;
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  transition: transform var(--dur-press) var(--ease-spring);
+}
+
+.link:hover {
+  filter: var(--hover-filter);
+}
+
+.link:active {
+  transform: var(--pressed-shift);
+}
+
+/* New since the last look: stronger glass, bolder words and a glowing dot. */
+.isNew {
+  background: var(--glass-strong);
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-ctl);
+}
+
+.toneBrand {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+}
+
+.toneSoft {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.toneGold {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.body {
+  display: grid;
+  gap: var(--sp-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.isNew .text {
+  font-weight: var(--fw-semibold);
+}
+
+.when {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-block-start: 6px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Nothing yet: a warm word, not an empty box. */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-10) var(--gutter);
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-block-end: var(--sp-2);
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+
+.emptyTitle {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-heavy);
+}
+
+.emptyText {
+  max-width: 30ch;
+  color: var(--muted);
+}
+
+.retry {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+/* From 640px: a glass panel under the bell; a click outside closes it. */
+@media (min-width: 640px) {
+  .panel {
+    inset: auto;
+    top: var(--bell-top);
+    inset-inline-end: var(--bell-end);
+    width: min(400px, calc(100vw - 32px));
+    max-height: min(70dvh, 620px);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--r-sheet);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    box-shadow: 0 24px 60px rgba(40, 20, 120, 0.28);
+    animation: drop-in 0.28s var(--ease-out) both;
+  }
+
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+
+  .head {
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  }
+
+  .title {
+    font-size: var(--fs-subheading);
+  }
+
+  .back {
+    display: none;
+  }
+
+  .close {
+    display: grid;
+    width: var(--target-secondary);
+    height: var(--target-secondary);
+  }
+
+  .list {
+    padding: var(--sp-1) var(--sp-4) var(--sp-5);
+  }
+
+  .empty {
+    padding: var(--sp-8) var(--sp-6) var(--sp-9);
+  }
+}
+
+/* Solid glass for those who asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .link,
+  .panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+  }
+}
