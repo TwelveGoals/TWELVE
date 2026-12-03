@@ -35,6 +35,7 @@ vi.mock('@/shared/lib/supabase', () => ({
       signUp: vi.fn(),
       signInWithPassword: vi.fn(),
       resend: vi.fn(),
+      verifyOtp: vi.fn(),
       signOut: vi.fn(),
       signInWithOAuth: vi.fn(),
       resetPasswordForEmail: vi.fn(),
@@ -207,6 +208,60 @@ describe('sign-in', () => {
 });
 
 describe('verify email', () => {
+  // The code in the email (#103): typed where she signed up, whichever device read the email.
+  async function signUpAndWait() {
+    vi.mocked(supabase.auth.signUp).mockResolvedValue({ data: {}, error: null } as never);
+    renderAt(paths.signUp);
+    await screen.findByRole('button', { name: 'Create account' });
+    type('Name', 'Maya Cohen');
+    type('Email', 'maya@example.com');
+    type('Password', 'long enough');
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await screen.findByRole('heading', { name: 'Verify your email' });
+  }
+  const box = (n: number) => screen.getByRole('textbox', { name: `Code digit ${n}` });
+
+  it('takes the six digits, one box after another, and confirms', async () => {
+    vi.mocked(supabase.auth.verifyOtp).mockResolvedValue({
+      data: { session: verifiedSession() },
+      error: null,
+    } as never);
+    await signUpAndWait();
+    expect(screen.getByText(/A 6-digit code was sent to/)).toBeInTheDocument();
+    '482913'
+      .split('')
+      .forEach((digit, i) => fireEvent.change(box(i + 1), { target: { value: digit } }));
+    await waitFor(() =>
+      expect(supabase.auth.verifyOtp).toHaveBeenCalledWith({
+        email: 'maya@example.com',
+        token: '482913',
+        type: 'signup',
+      }),
+    );
+  });
+
+  it('fills every box from a pasted code', async () => {
+    vi.mocked(supabase.auth.verifyOtp).mockResolvedValue({
+      data: { session: verifiedSession() },
+      error: null,
+    } as never);
+    await signUpAndWait();
+    fireEvent.paste(box(1), { clipboardData: { getData: () => ' 482 913 ' } });
+    expect(box(6)).toHaveValue('3');
+    await waitFor(() => expect(supabase.auth.verifyOtp).toHaveBeenCalled());
+  });
+
+  it('says plainly when the code does not match', async () => {
+    vi.mocked(supabase.auth.verifyOtp).mockResolvedValue({
+      data: { session: null },
+      error: { code: 'otp_expired', status: 403, message: 'expired' },
+    } as never);
+    await signUpAndWait();
+    fireEvent.paste(box(1), { clipboardData: { getData: () => '111111' } });
+    expect(await screen.findByRole('alert')).toHaveTextContent("That code doesn't match.");
+  });
+
   it('sends the link again', async () => {
     vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue(authError('email_not_confirmed'));
     vi.mocked(supabase.auth.resend).mockResolvedValue({ data: {}, error: null } as never);
@@ -216,7 +271,7 @@ describe('verify email', () => {
     type('Password', 'secret');
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Send again' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Send a new code' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Sent. Check your inbox.');
     expect(supabase.auth.resend).toHaveBeenCalledWith({
       type: 'signup',
@@ -227,8 +282,8 @@ describe('verify email', () => {
 
   it('without an address, offers the way back to sign in', async () => {
     renderAt(paths.verifyEmail);
-    expect(await screen.findByText(/We sent you a link by email/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Send again' })).not.toBeInTheDocument();
+    expect(await screen.findByText(/We emailed you a code/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Send a new code' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to sign in' })).toHaveAttribute(
       'href',
       paths.signIn,

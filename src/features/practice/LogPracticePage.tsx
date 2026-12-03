@@ -131,8 +131,11 @@ function LogForm({
   const location = useLocation();
   const timerMinutes = (location.state as { timerMinutes?: number } | null)?.timerMinutes ?? null;
 
-  const [day, setDay] = useState(choices[0]!.day);
-  const { station } = choices.find((choice) => choice.day === day)!;
+  const [picked, setDay] = useState(choices[0]!.day);
+  // The chosen day can leave the list (midnight passes, or the month changes after a save): fall
+  // back to the first day still open instead of failing. The day and its station come from the
+  // same choice, so a save never pairs a day with another month's station.
+  const { day, station } = choices.find((choice) => choice.day === picked) ?? choices[0]!;
   const plan = station.minutesPerSession ?? 30;
   const unit = library.units.find((u) => u.id === station.unitId);
   const lower = unit?.lower_is_harder ?? false;

@@ -46,11 +46,15 @@
     },
     "verify": {
       "sentTo": "We sent a link to <email>{{email}}</email>. Opening it finishes signing up.",
-      "sent": "We sent you a link by email. Opening it finishes signing up.",
+      "sent": "We emailed you a code. Enter it here, or open the link in the email.",
       "notArrived": "Not there? Check the spam folder, or send it again.",
-      "resend": "Send again",
+      "resend": "Send a new code",
       "resent": "Sent. Check your inbox.",
-      "backToSignIn": "Back to sign in"
+      "backToSignIn": "Back to sign in",
+      "codeSentTo": "A 6-digit code was sent to <email>{{email}}</email>. Please enter it here:",
+      "codeLabel": "Code digit",
+      "wrongCode": "That code doesn't match. Check the email and try again, or send a new code.",
+      "verified": "Confirmed! On to the story…"
     },
     "terms": {
       "title": "Terms of Use and Privacy Policy",
@@ -110,7 +114,8 @@
     },
     "cta": "Want to find out what you can learn in one year?",
     "continue": "Now it's your turn",
-    "disclaimer": "Inspired by a true story of one year and 12 skills. Twelve is independent."
+    "disclaimer": "Inspired by a true story of one year and 12 skills. Twelve is independent.",
+    "skip": "Skip"
   },
   "language": {
     "label": "Language",
