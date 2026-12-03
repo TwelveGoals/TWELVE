@@ -163,22 +163,29 @@ export function Bell() {
                   <p className={styles.emptyText}>{t('bell.emptyText')}</p>
                 </div>
               ) : (
-                <ul className={styles.list}>
-                  {list?.map((item, index) => (
-                    <Item
-                      key={item.id}
-                      item={item}
-                      isNew={fresh.has(item.id)}
-                      index={index}
-                      text={t(`bell.types.${item.type}`, {
-                        month: monthName(item.params, i18n.language),
-                      })}
-                      when={whenText(item.createdAt, now(), i18n.language)}
-                      newLabel={t('bell.new')}
-                      onOpen={() => close(false)}
-                    />
+                <div className={styles.list}>
+                  {groupByDay(list ?? [], now()).map((group) => (
+                    <div key={group.key} className={styles.group}>
+                      <h3 className={styles.groupTitle}>{t(`bell.${group.key}`)}</h3>
+                      <ul className={styles.stack}>
+                        {group.items.map(({ item, index }) => (
+                          <Item
+                            key={item.id}
+                            item={item}
+                            isNew={fresh.has(item.id)}
+                            index={index}
+                            text={t(`bell.types.${item.type}`, {
+                              month: monthName(item.params, i18n.language),
+                            })}
+                            when={whenText(item.createdAt, now(), i18n.language)}
+                            newLabel={t('bell.new')}
+                            onOpen={() => close(false)}
+                          />
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
+                </div>
               )}
             </section>
           </>,
@@ -186,6 +193,20 @@ export function Bell() {
         )}
     </>
   );
+}
+
+// "Today" and "Earlier" (Miri, 3.12, option A2 of the demo), by the day on the user's clock.
+function groupByDay(list: Notification[], now: Date) {
+  const today = now.toDateString();
+  const groups: { key: 'today' | 'earlier'; items: { item: Notification; index: number }[] }[] = [
+    { key: 'today', items: [] },
+    { key: 'earlier', items: [] },
+  ];
+  list.forEach((item, index) => {
+    const isToday = new Date(item.createdAt).toDateString() === today;
+    groups[isToday ? 0 : 1]!.items.push({ item, index });
+  });
+  return groups.filter((group) => group.items.length > 0);
 }
 
 type ItemProps = {
@@ -209,12 +230,12 @@ function Item({ item, isNew, index, text, when, newLabel, onOpen }: ItemProps) {
         <span className={`${styles.tile} ${TONES[item.type] ?? ''}`} aria-hidden="true">
           <Icon name={ICONS[item.type]} />
         </span>
-        <span className={styles.body}>
+        <span className={styles.text}>
           {isNew && <span className={styles.srOnly}>{newLabel}: </span>}
-          <span className={styles.text}>{text}</span>
-          <span className={styles.when}>{when}</span>
+          {text}
         </span>
         {isNew && <span className={styles.dot} aria-hidden="true" />}
+        <span className={styles.when}>{when}</span>
       </Link>
     </li>
   );

@@ -698,6 +698,8 @@
     "emptyText": "Reminders and news about your journey will show up here.",
     "failed": "We couldn't load your notifications.",
     "retry": "Try again",
+    "today": "Today",
+    "earlier": "Earlier",
     "types": {
       "checkin_open": "This week's check-in is open until Saturday night. How did the week go?",
       "empty_month_7": "{{month}} starts in a week and has no goal yet. Pick a skill?",

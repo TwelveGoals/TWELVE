@@ -83,6 +83,8 @@ describe('the bell (#92)', () => {
     expect(links[1]).toHaveTextContent('November ends in 2 days.');
     expect(links[1]).not.toHaveTextContent('New:');
     expect(links[1]).toHaveAttribute('href', '/log');
+    // Grouped by day: yesterday's is under Earlier.
+    expect(within(panel).getByRole('heading', { name: 'Earlier' })).toBeInTheDocument();
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalledWith('mark_notifications_read'));
     // The badge clears at once.
     expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
