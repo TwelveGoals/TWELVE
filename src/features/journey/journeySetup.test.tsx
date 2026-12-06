@@ -151,6 +151,8 @@ function withStation(station: object = {}) {
         {
           id: 'st-1',
           month_index: 1,
+          starts_on: '2026-12-01',
+          result: null,
           skill_id: 's-handstand',
           challenge: null,
           confirmed_at: null,
@@ -333,6 +335,7 @@ describe('journey setup, step 1', () => {
           {
             id: 'st-1',
             month_index: 1,
+            starts_on: '2026-12-01',
             skill_id: 's-handstand',
             challenge: 'Hold it for a whole song',
             confirmed_at: null,
@@ -662,6 +665,116 @@ describe('journey setup, step 3', () => {
       screen.getByRole('switch', { name: /אני בפנים.*מ-1 בדצמבר היעד נעול/ }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'אישור. ננעל ב-1 בדצמבר' })).toBeInTheDocument();
+  });
+});
+
+// Choosing the next challenge (#94, decisions of 6.12): once the journey has begun, the setup
+// screens work on the next month only.
+describe('choosing the next challenge', () => {
+  function journeyUnderway(next: object = {}, current: object = {}) {
+    const station = {
+      challenge: null,
+      metric_type: null,
+      target: null,
+      unit_id: null,
+      conditions: [],
+      audience_size: null,
+      sessions_per_week: null,
+      minutes_per_session: null,
+    };
+    rows.journeys = [
+      {
+        id: 'j-1',
+        starts_on: '2026-11-01',
+        stations: [
+          {
+            ...station,
+            id: 'st-1',
+            month_index: 1,
+            starts_on: '2026-11-01',
+            skill_id: 's-handstand',
+            confirmed_at: '2026-10-20T10:00:00Z',
+            result: null,
+            ...current,
+          },
+          {
+            ...station,
+            id: 'st-2',
+            month_index: 2,
+            starts_on: '2026-12-01',
+            skill_id: null,
+            confirmed_at: null,
+            result: null,
+            ...next,
+          },
+        ],
+      },
+    ];
+  }
+
+  beforeEach(() => {
+    rows.units = [
+      ...(rows.units ?? []),
+      {
+        id: 'u-seconds',
+        metric_type: 'duration',
+        name_en: 'seconds',
+        name_he: 'שניות',
+        lower_is_harder: false,
+      },
+    ];
+  });
+
+  it('names the next month on step 1', async () => {
+    journeyUnderway();
+    renderAt(paths.journeySetup);
+    await title();
+    expect(
+      screen.getByText('One skill for December. Pick a category to see its skills.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('December starts on December 1, 2026')).toBeInTheDocument();
+  });
+
+  it('suggests raising the bar on step 2 once this month is reached', async () => {
+    journeyUnderway({ skill_id: 's-handstand' }, { result: 'reached' });
+    renderAt(paths.journeySetupGoal);
+    await screen.findByRole('heading', { level: 1, name: 'Make it measurable' });
+    expect(
+      screen.getByText(
+        'Turn your challenge for December into a goal you can check at the end of the month.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("You reached this month's goal. Want to raise the bar?"),
+    ).toBeInTheDocument();
+  });
+
+  it('does not suggest it while this month has no result', async () => {
+    journeyUnderway({ skill_id: 's-handstand' });
+    renderAt(paths.journeySetupGoal);
+    await screen.findByRole('heading', { level: 1, name: 'Make it measurable' });
+    expect(screen.queryByText(/raise the bar/)).not.toBeInTheDocument();
+  });
+
+  it('calls it the next station on step 3', async () => {
+    journeyUnderway({
+      skill_id: 's-handstand',
+      metric_type: 'duration',
+      target: 30,
+      unit_id: 'u-seconds',
+      sessions_per_week: 4,
+      minutes_per_session: 20,
+    });
+    renderAt(paths.journeySetupConfirm);
+    await screen.findByRole('heading', { level: 1, name: 'Ready for December?' });
+    expect(screen.getByText('Station 2 of your journey')).toBeInTheDocument();
+  });
+
+  it('goes to the journey page when there is no next month', async () => {
+    journeyUnderway();
+    rows.journeys = [{ ...(rows.journeys as object[])[0], stations: [] }];
+    const router = renderAt(paths.journeySetup);
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.journey));
   });
 });
 

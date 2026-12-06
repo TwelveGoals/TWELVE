@@ -1,5 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { useQuery } from '@tanstack/react-query';
+import { localDate, nextJourneyStart } from '@/domain/journeyStart';
 import type { Database } from '@/shared/lib/database.types';
 import { supabase } from '@/shared/lib/supabase';
 
@@ -52,7 +53,13 @@ export type GoalFields = {
 
 export type SetupJourney = {
   id: string;
+  // The first day of the month being set up (#94): the journey's first month before it starts,
+  // then the next month.
   startsOn: string;
+  // 1 to 12. The first month's screens say so; later ones name the month.
+  monthIndex: number;
+  // This month's goal is already reached: step 2 suggests raising the bar (rule 5).
+  raiseBar: boolean;
   station: {
     id: string;
     skillId: string | null;
@@ -63,6 +70,8 @@ export type SetupJourney = {
 };
 
 export type JourneyStatus = { timeZone: string; journey: SetupJourney | null };
+// The month the setup screens work on (#94). ended: the journey has started and has no next month.
+export type SetupStatus = JourneyStatus & { ended: boolean };
 
 export const libraryKey = ['library'] as const;
 
@@ -132,21 +141,88 @@ export function useJourneyStatus(session: Session | null | undefined) {
             ? {
                 id: row.id,
                 startsOn: row.starts_on,
-                station: {
-                  id: station.id,
-                  skillId: station.skill_id,
-                  challenge: station.challenge,
-                  confirmedAt: station.confirmed_at,
-                  metricType: station.metric_type as MetricType | null,
-                  target: station.target,
-                  unitId: station.unit_id,
-                  conditions: (station.conditions ?? []) as ConditionCode[],
-                  audienceSize: station.audience_size,
-                  sessionsPerWeek: station.sessions_per_week,
-                  minutesPerSession: station.minutes_per_session,
-                },
+                monthIndex: 1,
+                raiseBar: false,
+                station: stationFields(station),
               }
             : null,
+      };
+    },
+  });
+}
+
+type StationRow = {
+  id: string;
+  skill_id: string | null;
+  challenge: string | null;
+  confirmed_at: string | null;
+  metric_type: string | null;
+  target: number | null;
+  unit_id: string | null;
+  conditions: string[] | null;
+  audience_size: number | null;
+  sessions_per_week: number | null;
+  minutes_per_session: number | null;
+};
+
+function stationFields(station: StationRow): SetupJourney['station'] {
+  return {
+    id: station.id,
+    skillId: station.skill_id,
+    challenge: station.challenge,
+    confirmedAt: station.confirmed_at,
+    metricType: station.metric_type as MetricType | null,
+    target: station.target,
+    unitId: station.unit_id,
+    conditions: (station.conditions ?? []) as ConditionCode[],
+    audienceSize: station.audience_size,
+    sessionsPerWeek: station.sessions_per_week,
+    minutesPerSession: station.minutes_per_session,
+  };
+}
+
+// The month the setup screens work on (#94, decisions of 6.12): before the journey starts, its
+// first month; once it has started, only the next month. `now` is the app's clock.
+export function useSetupJourney(session: Session | null | undefined, now: () => Date) {
+  const userId = session?.user.id;
+
+  return useQuery({
+    queryKey: [...journeyKey(userId), 'setup'] as const,
+    enabled: Boolean(userId),
+    queryFn: async (): Promise<SetupStatus> => {
+      const [profile, journeys] = await Promise.all([
+        supabase.from('profiles').select('time_zone').eq('id', userId!),
+        supabase
+          .from('journeys')
+          .select(
+            'id, starts_on, stations(id, month_index, starts_on, result, skill_id, challenge, confirmed_at, metric_type, target, unit_id, conditions, audience_size, sessions_per_week, minutes_per_session)',
+          )
+          .order('starts_on', { ascending: false })
+          .limit(1),
+      ]);
+      if (profile.error) throw profile.error;
+      if (journeys.error) throw journeys.error;
+      const timeZone = profile.data[0]?.time_zone ?? 'UTC';
+      const row = journeys.data[0];
+      if (!row) return { timeZone, journey: null, ended: false };
+
+      const today = localDate(now(), timeZone);
+      const started = today >= row.starts_on;
+      const thisMonth = `${today.slice(0, 8)}01`;
+      const targetStart = started ? nextJourneyStart(now(), timeZone) : row.starts_on;
+      const target = row.stations.find((s) => s.starts_on === targetStart);
+      if (!target) return { timeZone, journey: null, ended: started };
+      const current = row.stations.find((s) => s.starts_on === thisMonth);
+      return {
+        timeZone,
+        ended: false,
+        journey: {
+          id: row.id,
+          startsOn: target.starts_on,
+          monthIndex: target.month_index,
+          raiseBar: started && current?.result === 'reached',
+          station: stationFields(target),
+        },
       };
     },
   });

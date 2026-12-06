@@ -136,6 +136,12 @@ function monthName(day: string, language: string, month: 'long' | 'short') {
   );
 }
 
+// The first day of the month after today's ("2026-12-14" → "2027-01-01").
+function nextMonthOf(today: string) {
+  const [year, month] = today.split('-').map(Number) as [number, number];
+  return month === 12 ? `${year + 1}-01-01` : `${year}-${String(month + 1).padStart(2, '0')}-01`;
+}
+
 function formatDay(day: string, language: string, options: Intl.DateTimeFormatOptions) {
   return new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
     new Date(`${day}T00:00:00Z`),
@@ -242,6 +248,12 @@ function MonthPanel({
           </p>
         )}
         <p className={styles.note}>{note}</p>
+        {/* The next month's challenge is chosen here or from home (#94): only the next month. */}
+        {station.startsOn === nextMonthOf(today) && (
+          <Link to={paths.journeySetup} className={styles.setNext}>
+            {station.confirmedAt ? t('home.nextMonth.change') : t('home.nextMonth.cta')}
+          </Link>
+        )}
         {logs.length > 0 && (
           <dl className={styles.stats}>
             <div>
