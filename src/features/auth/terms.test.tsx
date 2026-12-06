@@ -25,6 +25,13 @@ describe('the terms page (#100)', () => {
     expect(within(terms).getAllByRole('heading', { level: 3 })).toHaveLength(12);
     expect(within(privacy).getAllByRole('heading', { level: 3 })).toHaveLength(8);
     expect(within(privacy).getByText(/^Sentry: reports of errors/)).toBeInTheDocument();
+    // Miri's review of 3.12: feedback reaches us, Resend's servers, the bell's 90 days.
+    expect(within(privacy).getByText(/Feedback reaches only us\./)).toBeInTheDocument();
+    expect(within(privacy).getByText(/^Resend: .*in the US\.$/)).toBeInTheDocument();
+    expect(
+      within(privacy).getByText(/Bell notifications are deleted after 90 days\./),
+    ).toBeInTheDocument();
+    expect(within(privacy).getByText(/^Sentry: .*\(Germany\)\.$/)).toBeInTheDocument();
   });
 
   it('links the contact address, and names no one else and no minimum age', () => {

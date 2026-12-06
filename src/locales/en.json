@@ -702,7 +702,7 @@
       },
       "content": {
         "title": "Your goals and content",
-        "body": "Your goals, logs, notes and check-ins are yours. We use them only to run the app for you. Your notes, check-ins and feedback are private: no other user sees them."
+        "body": "Your goals, logs, notes and check-ins are yours. We use them only to run the app for you. Who sees what is in the privacy policy."
       },
       "lock": {
         "title": "The goal lock",
@@ -757,18 +757,18 @@
         "items": {
           "supabase": "Supabase: database and sign-in. Its servers are in the EU (Frankfurt).",
           "cloudflare": "Cloudflare: hosting, and counting visits (Web Analytics) without cookies or personal data.",
-          "resend": "Resend: the confirmation and password reset emails.",
-          "sentry": "Sentry: reports of errors in the app, without your name, email or anything else that identifies you, and without what you wrote. Its servers are in the EU (Frankfurt).",
+          "resend": "Resend: the confirmation and password reset emails. Its servers are in the US.",
+          "sentry": "Sentry: reports of errors in the app, without your name, email or anything else that identifies you, and without what you wrote. Its servers are in the EU (Germany).",
           "google": "Google: only if you sign in with Google."
         }
       },
       "who": {
         "title": "Who sees what",
-        "body": "Your notes, check-ins and feedback are private. A profile is private by default. When sharing arrives (following and milestones), you will choose who sees what."
+        "body": "Notes and check-ins are private: other users don't see them. Feedback reaches only us. A profile is private by default. When sharing arrives (following and milestones), you will choose who sees what."
       },
       "keep": {
         "title": "How long we keep it",
-        "body": "As long as your account exists. After you delete your account, you have 14 days to restore it, and then everything is permanently deleted. Error reports are deleted by Sentry after 30 days."
+        "body": "As long as your account exists. After you delete your account, you have 14 days to restore it, and then everything is permanently deleted. Error reports are deleted by Sentry after 30 days. Bell notifications are deleted after 90 days."
       },
       "rights": {
         "title": "Your rights",
