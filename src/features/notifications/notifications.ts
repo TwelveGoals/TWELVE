@@ -99,8 +99,8 @@ export function notificationLink(type: NotificationType) {
     case 'log_on_time':
       return paths.logPractice;
     default:
-      // Choosing the next month's goal comes with #94; until then, the journey shows the empty month.
-      return paths.journey;
+      // An empty month: straight to choosing its challenge (#94, #119).
+      return paths.journeySetup;
   }
 }
 
