@@ -12,7 +12,7 @@ import {
   checkGoal,
   journeyKey,
   saveGoal,
-  useJourneyStatus,
+  useSetupJourney,
   useSkillLibrary,
   type ConditionCode,
   type GoalFields,
@@ -58,7 +58,7 @@ export function GoalStepPage() {
   const { data: session } = useSession();
   const userId = session?.user.id;
   const library = useSkillLibrary(userId);
-  const status = useJourneyStatus(session);
+  const status = useSetupJourney(session, appNow);
 
   if (library.isPending || status.isPending) return null;
   if (library.isError || status.isError) {
@@ -69,7 +69,9 @@ export function GoalStepPage() {
     );
   }
 
-  const { journey, timeZone } = status.data;
+  const { journey, timeZone, ended } = status.data;
+  // The journey has begun and has no next month to choose (#94).
+  if (ended) return <Navigate to={paths.journey} replace />;
   const skill = library.data.skills.find((s) => s.id === journey?.station.skillId);
   if (!journey || !skill) return <Navigate to={paths.journeySetup} replace />;
   if (hasJourneyStarted(journey.startsOn, appNow(), timeZone)) {
@@ -241,7 +243,18 @@ function GoalForm({ journey, skill, library }: GoalFormProps) {
 
       <header className={styles.header}>
         <h1 className={styles.title}>{t('journeySetup.goal.title')}</h1>
-        <p className={styles.muted}>{t('journeySetup.goal.intro')}</p>
+        <p className={styles.muted}>
+          {journey.monthIndex === 1
+            ? t('journeySetup.goal.intro')
+            : t('journeySetup.goal.introNext', {
+                month: new Intl.DateTimeFormat(i18n.language, {
+                  month: 'long',
+                  timeZone: 'UTC',
+                }).format(startDate),
+              })}
+        </p>
+        {/* Rule 5: after a reached goal, a harder one (decision of 6.12, #94). */}
+        {journey.raiseBar && <p className={styles.raiseBar}>{t('journeySetup.goal.raiseBar')}</p>}
       </header>
 
       <div className={styles.columns}>

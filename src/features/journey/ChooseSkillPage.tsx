@@ -15,7 +15,7 @@ import {
   journeyKey,
   libraryKey,
   suggestSkill,
-  useJourneyStatus,
+  useSetupJourney,
   useSkillLibrary,
   type Library,
   type Skill,
@@ -23,6 +23,13 @@ import {
 import styles from './JourneySetup.module.css';
 
 const OWN = 'own';
+
+// "January", in the screen's language.
+function monthName(date: string, language: string) {
+  return new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+}
 const NAME_MAX = 60;
 const CHALLENGE_MAX = 120;
 
@@ -43,7 +50,7 @@ export function ChooseSkillPage() {
   const { data: session } = useSession();
   const userId = session?.user.id;
   const library = useSkillLibrary(userId);
-  const status = useJourneyStatus(session);
+  const status = useSetupJourney(session, appNow);
 
   if (library.isPending || status.isPending) return null;
   if (library.isError || status.isError) {
@@ -54,8 +61,10 @@ export function ChooseSkillPage() {
     );
   }
 
-  const { journey, timeZone } = status.data;
-  // Setup is for a journey that has not begun. Later months are chosen elsewhere (sprint 5).
+  const { journey, timeZone, ended } = status.data;
+  // The journey has begun and has no next month to choose (#94).
+  if (ended) return <Navigate to={paths.journey} replace />;
+  // The month being set up has not begun (its goal is locked from its 1st).
   if (journey && hasJourneyStarted(journey.startsOn, appNow(), timeZone)) {
     return <Navigate to={paths.journey} replace />;
   }
@@ -69,6 +78,7 @@ export function ChooseSkillPage() {
       initialSkillId={journey?.station.skillId ?? null}
       initialChallenge={journey?.station.challenge ?? null}
       startsOn={startsOn}
+      monthIndex={journey?.monthIndex ?? 1}
       language={language}
       onContinue={async (choice) => {
         let skillId = choice.skillId;
@@ -113,6 +123,7 @@ type SkillChooserProps = {
   initialSkillId: string | null;
   initialChallenge: string | null;
   startsOn: string;
+  monthIndex: number;
   language: 'he' | 'en';
   onContinue: (choice: Choice) => Promise<void>;
   formatDate: (date: string) => string;
@@ -123,6 +134,7 @@ function SkillChooser({
   initialSkillId,
   initialChallenge,
   startsOn,
+  monthIndex,
   language,
   onContinue,
   formatDate,
@@ -209,10 +221,19 @@ function SkillChooser({
 
       <header className={styles.header}>
         <h1 className={styles.title}>{t('journeySetup.skill.title')}</h1>
-        <p className={styles.muted}>{t('journeySetup.skill.intro')}</p>
+        <p className={styles.muted}>
+          {monthIndex === 1
+            ? t('journeySetup.skill.intro')
+            : t('journeySetup.skill.introNext', { month: monthName(startsOn, language) })}
+        </p>
         <p className={styles.start}>
           <Icon name="calendar" />
-          {t('journeySetup.startsOn', { date: formatDate(startsOn) })}
+          {monthIndex === 1
+            ? t('journeySetup.startsOn', { date: formatDate(startsOn) })
+            : t('journeySetup.monthStartsOn', {
+                month: monthName(startsOn, language),
+                date: formatDate(startsOn),
+              })}
         </p>
       </header>
 

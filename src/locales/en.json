@@ -204,7 +204,8 @@
       "wording": "The goal in your words",
       "editWording": "Word the goal your way",
       "saveWording": "Save the wording",
-      "nextStepHint": "In the next step you can change the number (such as 30 minutes), the unit and the conditions."
+      "nextStepHint": "In the next step you can change the number (such as 30 minutes), the unit and the conditions.",
+      "introNext": "One skill for {{month}}. Pick a category to see its skills."
     },
     "goal": {
       "title": "Make it measurable",
@@ -235,7 +236,9 @@
         "whole": "Enter a whole number",
         "audience": "At least 2 people",
         "blocked": "This goal is not available yet. The reason is above."
-      }
+      },
+      "introNext": "Turn your challenge for {{month}} into a goal you can check at the end of the month.",
+      "raiseBar": "You reached this month's goal. Want to raise the bar?"
     },
     "errors": {
       "chooseSkill": "Choose a skill to continue",
@@ -265,8 +268,10 @@
       "inside": "From {{date}} the goal is locked, and there's no going back.",
       "note": "Until {{date}} you can still change the goal. From then on nobody can change it, not even the app's admins.",
       "insideTitle": "I'm in",
-      "hours": "In {{month}} that is about {{hours}} hours of practice. Enough to see real change."
-    }
+      "hours": "In {{month}} that is about {{hours}} hours of practice. Enough to see real change.",
+      "introNext": "Station {{n}} of your journey"
+    },
+    "monthStartsOn": "{{month}} starts on {{date}}"
   },
   "goal": {
     "chooseLater": "Measure chosen in the next step",
@@ -424,6 +429,14 @@
         "missed": "{{month}}'s goal was not reached this time. Next time is a fresh start."
       },
       "log": "Log a {{month}} session"
+    },
+    "nextMonth": {
+      "choose_one": "{{month}} starts tomorrow and has no goal yet.",
+      "choose_other": "{{month}} starts in {{count}} days and has no goal yet.",
+      "ready": "{{month}}'s goal is ready.",
+      "cta": "Choose the challenge",
+      "change": "Change the goal",
+      "choose_two": "{{month}} starts in 2 days and has no goal yet."
     }
   },
   "theme": {

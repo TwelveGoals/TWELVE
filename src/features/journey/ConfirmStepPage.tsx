@@ -12,7 +12,7 @@ import { goalConditions, goalTarget, localName } from './goalText';
 import {
   confirmGoal,
   journeyKey,
-  useJourneyStatus,
+  useSetupJourney,
   useSkillLibrary,
   type Library,
   type SetupJourney,
@@ -38,7 +38,7 @@ export function ConfirmStepPage() {
   const appNow = useAppNow();
   const { data: session } = useSession();
   const library = useSkillLibrary(session?.user.id);
-  const status = useJourneyStatus(session);
+  const status = useSetupJourney(session, appNow);
 
   if (library.isPending || status.isPending) return null;
   if (library.isError || status.isError) {
@@ -49,7 +49,9 @@ export function ConfirmStepPage() {
     );
   }
 
-  const { journey, timeZone } = status.data;
+  const { journey, timeZone, ended } = status.data;
+  // The journey has begun and has no next month to choose (#94).
+  if (ended) return <Navigate to={paths.journey} replace />;
   if (!journey?.station.skillId) return <Navigate to={paths.journeySetup} replace />;
   if (hasJourneyStarted(journey.startsOn, appNow(), timeZone)) {
     return <Navigate to={paths.journey} replace />;
@@ -222,7 +224,11 @@ function Confirm({ journey, library, timeZone }: ConfirmProps) {
 
       <header className={styles.hero}>
         <h1 className={styles.heroTitle}>{t('journeySetup.confirm.title', { month })}</h1>
-        <p className={styles.heroText}>{t('journeySetup.confirm.intro')}</p>
+        <p className={styles.heroText}>
+          {journey.monthIndex === 1
+            ? t('journeySetup.confirm.intro')
+            : t('journeySetup.confirm.introNext', { n: journey.monthIndex })}
+        </p>
         <Countdown startsOn={journey.startsOn} timeZone={timeZone} />
       </header>
 
