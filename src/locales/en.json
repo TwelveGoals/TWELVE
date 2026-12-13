@@ -56,10 +56,6 @@
       "wrongCode": "That code doesn't match. Check the email and try again, or send a new code.",
       "verified": "Confirmed! On to the story…"
     },
-    "terms": {
-      "title": "Terms of Use and Privacy Policy",
-      "draft": "The terms are being written and will be published before launch."
-    },
     "google": "Continue with Google",
     "or": "or",
     "forgotPassword": "Forgot your password?",
@@ -684,6 +680,109 @@
     "shareText": "A new skill every month, for a whole year. Join me on Twelve:",
     "copied": "Link copied",
     "manual": "Copy this link:"
+  },
+  "legal": {
+    "title": "Terms of Use and Privacy Policy",
+    "updated": "Last updated: {{date}}",
+    "contents": "On this page",
+    "beta": "This is the beta version. A lawyer reviews these terms before launch, and when they change we will ask you to accept them again.",
+    "terms": {
+      "title": "Terms of use",
+      "what": {
+        "title": "What Twelve is",
+        "body": "Twelve is an app that helps you learn a new skill every month, for 12 months: you choose a measurable goal, log your practice and check in every week. It is run by Miri Yaakobi and Odelya Gil (\"we\") as an independent project."
+      },
+      "beta": {
+        "title": "Beta",
+        "body": "The app is being tested. It may have bugs, change, or include unfinished features. The beta is free."
+      },
+      "account": {
+        "title": "Your account",
+        "body": "Your account is personal: don't share your sign-in details. You can sign up with an email and a password, and confirm your email with a code we send to it, or with Google. You are responsible for keeping your details correct and your password safe."
+      },
+      "content": {
+        "title": "Your goals and content",
+        "body": "Your goals, logs, notes and check-ins are yours. We use them only to run the app for you. Who sees what is in the privacy policy."
+      },
+      "lock": {
+        "title": "The goal lock",
+        "body": "From the 1st of the month, that month's goal is locked and cannot be changed, not even by us. This is part of the method."
+      },
+      "fair": {
+        "title": "Fair use",
+        "body": "Don't try to break into the app, overload it, impersonate others, or use it for anything unlawful. We may suspend an account that breaks these terms."
+      },
+      "health": {
+        "title": "Health and safety",
+        "body": "Some challenges are physical. Twelve does not give medical advice: you decide what to practise and how hard. If you have a medical condition, ask a professional before you start."
+      },
+      "delete": {
+        "title": "Deleting your account",
+        "body": "During the beta, ask us at {{mail}} to delete your account. Deleting it from settings comes later. Once deleted, the account closes at once, you have 14 days to restore it, and then everything is permanently deleted."
+      },
+      "liability": {
+        "title": "Liability",
+        "body": "The app is provided \"as is\". As far as the law allows, we are not liable for indirect damage from using it."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "If these terms change, we'll ask you to accept them again the next time you sign in."
+      },
+      "law": {
+        "title": "Law",
+        "body": "These terms are governed by Israeli law."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "For any question: {{mail}}."
+      }
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "collect": {
+        "title": "What we collect",
+        "items": {
+          "account": "Account details: name, email, username and password. Supabase stores the password encrypted, and we can't see it. With Google sign-in: your name and email from your Google account.",
+          "prefs": "Preferences: language, light or dark mode, time zone (only its name, such as Asia/Jerusalem, never your location), and your profile's privacy setting.",
+          "entered": "What you enter: goals, practice logs, notes, weekly check-ins, and the feedback you send us, with the screen and language it was sent from.",
+          "terms": "Terms acceptance: which version you accepted, and when."
+        }
+      },
+      "why": {
+        "title": "Why",
+        "body": "To run the app: keep your journey, work out results and your pace, send the email confirmation and password reset, fix bugs, and improve the app from your feedback. We don't sell data and don't show ads."
+      },
+      "providers": {
+        "title": "Who else processes it",
+        "items": {
+          "supabase": "Supabase: database and sign-in. Its servers are in the EU (Frankfurt).",
+          "cloudflare": "Cloudflare: hosting, and counting visits (Web Analytics) without cookies or personal data.",
+          "resend": "Resend: the confirmation and password reset emails. Its servers are in the US.",
+          "sentry": "Sentry: reports of errors in the app, without your name, email or anything else that identifies you, and without what you wrote. Its servers are in the EU (Germany).",
+          "google": "Google: only if you sign in with Google."
+        }
+      },
+      "who": {
+        "title": "Who sees what",
+        "body": "Notes and check-ins are private: other users don't see them. Feedback reaches only us. A profile is private by default. When sharing arrives (following and milestones), you will choose who sees what."
+      },
+      "keep": {
+        "title": "How long we keep it",
+        "body": "As long as your account exists. After you delete your account, you have 14 days to restore it, and then everything is permanently deleted. Error reports are deleted by Sentry after 30 days. Bell notifications are deleted after 90 days."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "You can see your data, correct it, and delete your account. For requests: {{mail}}."
+      },
+      "storage": {
+        "title": "Browser storage",
+        "body": "We keep only what's needed in your browser: your sign-in, language, display mode and practice timer. No advertising cookies."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "If this policy changes, we'll ask you to accept it again the next time you sign in."
+      }
+    }
   },
   "bell": {
     "label": "Notifications",
