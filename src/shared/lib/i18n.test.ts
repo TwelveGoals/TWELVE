@@ -1,4 +1,4 @@
-import i18n, { directionOf, isLanguage, setLanguage } from './i18n';
+import i18n, { directionOf, isLanguage, setAddress, setLanguage } from './i18n';
 
 describe('i18n', () => {
   afterEach(async () => {
@@ -42,4 +42,32 @@ it('gives Hebrew a form for two wherever it has a form for one', async () => {
     }
   })(he, '');
   expect(missing).toEqual([]);
+});
+
+describe('Hebrew forms of address (#95)', () => {
+  afterEach(async () => {
+    await setAddress(null);
+    await i18n.changeLanguage('en');
+  });
+
+  it('speaks to her, to him, or to everyone, and falls back to neutral where nothing changes', async () => {
+    await i18n.changeLanguage('he');
+    expect(i18n.t('checkin.feelHint')).toBe('בוחרים אחד. אין תשובה לא נכונה.');
+    await setAddress('female');
+    expect(i18n.t('checkin.feelHint')).toBe('בחרי אחד. אין תשובה לא נכונה.');
+    expect(i18n.t('journeySetup.confirm.title', { month: 'ינואר' })).toBe('מוכנה לינואר?');
+    // Not in the override file: the neutral sentence.
+    expect(i18n.t('checkin.title')).toBe('איך היה השבוע?');
+    await setAddress('male');
+    expect(i18n.t('checkin.feelHint')).toBe('בחר אחד. אין תשובה לא נכונה.');
+    await setAddress(null);
+    expect(i18n.t('checkin.feelHint')).toBe('בוחרים אחד. אין תשובה לא נכונה.');
+    expect(i18n.language).toBe('he');
+  });
+
+  it('leaves English as it is', async () => {
+    await setAddress('female');
+    await i18n.changeLanguage('en');
+    expect(i18n.t('checkin.feelHint')).toBe("Pick one. There's no wrong answer.");
+  });
 });
