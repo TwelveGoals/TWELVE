@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -39,6 +40,7 @@ export type Database = {
           route: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -66,6 +68,7 @@ export type Database = {
           starts_on: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -76,6 +79,37 @@ export type Database = {
           created_at?: string
           id?: string
           starts_on?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          dedupe_key: string
+          id: string
+          params: NonNullable<Json>
+          read_at: string | null
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dedupe_key: string
+          id?: string
+          params?: NonNullable<Json>
+          read_at?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          dedupe_key?: string
+          id?: string
+          params?: NonNullable<Json>
+          read_at?: string | null
+          type?: string
           user_id?: string
         }
         Relationships: []
@@ -94,6 +128,7 @@ export type Database = {
           user_id: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           conditions_met?: string[]
           created_at?: string
@@ -146,6 +181,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           created_at?: string
@@ -187,6 +223,7 @@ export type Database = {
           name_he: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -223,6 +260,7 @@ export type Database = {
           suggested_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           code?: string | null
@@ -296,6 +334,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audience_size?: number | null
           challenge?: string | null
@@ -369,6 +408,7 @@ export type Database = {
           terms_version: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           id?: string
@@ -394,6 +434,7 @@ export type Database = {
           name_he: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -428,6 +469,7 @@ export type Database = {
           user_id: string
           week_starts_on: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feeling: number
@@ -465,7 +507,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      app_now: { Args: never; Returns: string }
+      app_now: { Args: Record<PropertyKey, never>; Returns: string }
       goal_availability: {
         Args: {
           audience_size: number
@@ -478,7 +520,11 @@ export type Database = {
         }
         Returns: Json
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mark_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       station_pace: {
         Args: { station_id: string }
         Returns: {
@@ -488,7 +534,7 @@ export type Database = {
           tone: string
         }[]
       }
-      test_clock_status: { Args: never; Returns: Json }
+      test_clock_status: { Args: Record<PropertyKey, never>; Returns: Json }
       username_available: { Args: { candidate: string }; Returns: boolean }
     }
     Enums: {

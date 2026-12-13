@@ -783,5 +783,28 @@
         "body": "If this policy changes, we'll ask you to accept it again the next time you sign in."
       }
     }
+  },
+  "bell": {
+    "label": "Notifications",
+    "labelNew_one": "Notifications, {{count}} new",
+    "labelNew_two": "Notifications, {{count}} new",
+    "labelNew_other": "Notifications, {{count}} new",
+    "title": "Notifications",
+    "back": "Back",
+    "close": "Close notifications",
+    "new": "New",
+    "emptyTitle": "All quiet here",
+    "emptyText": "Reminders and news about your journey will show up here.",
+    "failed": "We couldn't load your notifications.",
+    "retry": "Try again",
+    "today": "Today",
+    "earlier": "Earlier",
+    "types": {
+      "checkin_open": "This week's check-in is open until Saturday night. How did the week go?",
+      "empty_month_7": "{{month}} starts in a week and has no goal yet. Pick a skill?",
+      "empty_month_3": "{{month}} starts in 3 days. A goal set now locks on the 1st.",
+      "empty_month_1": "{{month}} starts tomorrow. Without a confirmed goal by tonight, it stays empty.",
+      "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal."
+    }
   }
 }

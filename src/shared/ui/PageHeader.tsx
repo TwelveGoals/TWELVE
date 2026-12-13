@@ -1,3 +1,4 @@
+import { Bell } from '@/features/notifications/Bell';
 import { Logo } from './Logo';
 import styles from './PageHeader.module.css';
 import { ThemeToggle } from './ThemeToggle';
@@ -10,7 +11,7 @@ type PageHeaderProps = {
 
 // Top of every app screen. Mobile shows the logo (the title stays for screen readers);
 // from 640px the title is shown and the logo moves to the sidebar.
-// The light and dark switch sits at the end; the notifications bell joins it in sprint 5.
+// The bell (#92) and the light and dark switch sit at the end.
 export function PageHeader({ title, actions }: PageHeaderProps) {
   return (
     <header className={styles.top}>
@@ -20,6 +21,7 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
       <h1 className={styles.title}>{title}</h1>
       <span className={styles.actions}>
         {actions}
+        <Bell />
         <ThemeToggle />
       </span>
     </header>
