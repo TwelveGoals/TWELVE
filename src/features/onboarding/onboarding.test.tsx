@@ -170,20 +170,36 @@ describe('profile setup', () => {
     expect(updateProfile).not.toHaveBeenCalled();
   });
 
-  it('saves the username and privacy, then opens journey setup', async () => {
+  it('saves the username, the form of address and privacy, then opens journey setup', async () => {
     const router = renderAt(paths.profileSetup);
     await title('Set up your profile');
     fireEvent.change(usernameField(), { target: { value: 'ana.levi' } });
+    fireEvent.click(screen.getByRole('radio', { name: /^Feminine/ }));
     fireEvent.click(screen.getByRole('radio', { name: /^Public/ }));
     fireEvent.click(button('Start my journey'));
     await waitFor(() =>
       expect(updateProfile).toHaveBeenCalledWith(
-        { username: 'ana.levi', is_private: false },
+        { username: 'ana.levi', is_private: false, addressed_as: 'female' },
         'id',
         'user-1',
       ),
     );
     await waitFor(() => expect(router.state.location.pathname).toBe(paths.journeySetup));
+  });
+
+  it('keeps neutral Hebrew unless a form of address is chosen (#95)', async () => {
+    renderAt(paths.profileSetup);
+    await title('Set up your profile');
+    expect(screen.getByRole('radio', { name: /^Neutral/ })).toBeChecked();
+    fireEvent.change(usernameField(), { target: { value: 'ana.levi' } });
+    fireEvent.click(button('Start my journey'));
+    await waitFor(() =>
+      expect(updateProfile).toHaveBeenCalledWith(
+        { username: 'ana.levi', is_private: true, addressed_as: null },
+        'id',
+        'user-1',
+      ),
+    );
   });
 
   it.each([['23505'], ['23514']])(
