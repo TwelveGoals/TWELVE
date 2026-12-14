@@ -79,7 +79,7 @@ describe('the bell (#92)', () => {
     expect(links[0]).toHaveTextContent(
       'New: January starts in a week and has no goal yet. Pick a skill?',
     );
-    expect(links[0]).toHaveAttribute('href', '/journey');
+    expect(links[0]).toHaveAttribute('href', '/journey/setup');
     expect(links[1]).toHaveTextContent('November ends in 2 days.');
     expect(links[1]).not.toHaveTextContent('New:');
     expect(links[1]).toHaveAttribute('href', '/log');
