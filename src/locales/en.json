@@ -828,5 +828,11 @@
       "empty_month_1": "{{month}} starts tomorrow. Without a confirmed goal by tonight, it stays empty.",
       "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal."
     }
+  },
+  "milestones": {
+    "soon": {
+      "title": "Milestones are on the way",
+      "text": "Soon you will find milestones from the community here, and a way to cheer each other on. The crane is already on it."
+    }
   }
 }
