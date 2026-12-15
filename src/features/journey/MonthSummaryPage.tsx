@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { paths } from '@/app/paths';
@@ -6,7 +5,7 @@ import { useSession } from '@/features/auth/session';
 import { FEELINGS, splitNotes } from '@/features/checkin/checkin';
 import { WEATHER } from '@/features/checkin/weather';
 import { categoryColors } from '@/features/home/home';
-import { stationState, summaryReady } from '@/domain/journey';
+import { summaryReady } from '@/domain/journey';
 import { localDate } from '@/domain/journeyStart';
 import {
   addDays,
@@ -18,7 +17,7 @@ import {
   toClock,
 } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
-import { Icon, type IconName } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { CATEGORY_ICONS } from './categoryIcons';
 import { challengeIn, goalSentence, localName } from './goalText';
@@ -26,6 +25,7 @@ import { useJourneyStatus, useSkillLibrary } from './journeySetup';
 import { type TimelineStation, useJourneyTimeline, useMonthLogs } from './journeyTimeline';
 import { useMonthCheckins } from './monthSummary';
 import styles from './MonthSummary.module.css';
+import { StationsRing } from './StationsRing';
 
 // The month summary (#120, decisions of 15.12, Odelya): ready once the month has ended and its
 // result is set (on the 1st when reached, on the 2nd when not). It holds the goal and its result,
@@ -145,10 +145,11 @@ function Summary({
       >
         <StationsRing
           stations={stations}
-          opened={station.monthIndex}
+          lit={station.monthIndex}
           monthStart={`${today.slice(0, 8)}01`}
-          icon={(category && CATEGORY_ICONS[category.code]) ?? 'sparkle'}
-        />
+        >
+          <Icon name={(category && CATEGORY_ICONS[category.code]) ?? 'sparkle'} />
+        </StationsRing>
         <div className={styles.heroText}>
           <p className={styles.kicker}>
             {t('summary.kicker', { index: station.monthIndex, month })}
@@ -292,53 +293,6 @@ function Summary({
           </Link>
         </div>
       </section>
-    </div>
-  );
-}
-
-const STATIONS = 12;
-
-// The journey's 12 stations as a small ring, this month lit in the middle of its year: reached
-// months in sea blue, the others quiet. Decorative: the page says everything in words.
-function StationsRing({
-  stations,
-  opened,
-  monthStart,
-  icon,
-}: {
-  stations: TimelineStation[];
-  opened: number;
-  monthStart: string;
-  icon: IconName;
-}) {
-  const point = (i: number) => {
-    const angle = (i / STATIONS) * Math.PI * 2;
-    return { x: 60 + 46 * Math.sin(angle), y: 60 - 46 * Math.cos(angle) };
-  };
-  return (
-    <div className={styles.ringStage} aria-hidden="true">
-      <svg className={styles.ring} viewBox="0 0 120 120" focusable="false">
-        <circle className={styles.track} cx="60" cy="60" r="46" />
-        {stations.map((s, i) => {
-          const { x, y } = point(i);
-          const lit = s.monthIndex === opened;
-          return (
-            <circle
-              key={s.monthIndex}
-              className={styles.dot}
-              data-state={stationState(s, monthStart)}
-              data-lit={lit || undefined}
-              cx={x}
-              cy={y}
-              r={lit ? 8 : 5}
-              style={{ '--i': i } as CSSProperties}
-            />
-          );
-        })}
-      </svg>
-      <span className={styles.ringIcon}>
-        <Icon name={icon} />
-      </span>
     </div>
   );
 }

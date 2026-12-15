@@ -119,86 +119,6 @@
 
 /* The 12 stations, small. */
 
-.ringStage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 140px;
-  aspect-ratio: 1;
-}
-
-@container app (min-width: 1024px) {
-  .ringStage {
-    width: 156px;
-  }
-}
-
-.ring {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.track {
-  fill: none;
-  stroke: var(--glass-line);
-  stroke-width: 2;
-}
-
-.dot {
-  fill: var(--glass-strong);
-  stroke: var(--glass-line);
-  stroke-width: 1;
-  animation: dot-in 0.4s ease-out both;
-  animation-delay: calc(var(--i) * 40ms);
-}
-
-.dot[data-state='reached'] {
-  fill: var(--accent);
-  stroke: none;
-}
-
-.dot[data-state='missed'],
-.dot[data-state='empty'] {
-  fill: color-mix(in srgb, var(--warn) 45%, transparent);
-  stroke: none;
-}
-
-.dot[data-lit] {
-  fill: var(--cat, var(--brand));
-  stroke: var(--on-brand);
-  stroke-width: 2;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cat, var(--brand)) 60%, transparent));
-}
-
-.ringIcon {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--cat-grad, var(--grad-brand));
-  color: var(--on-brand);
-}
-
-.ringIcon svg {
-  width: 26px;
-  height: 26px;
-}
-
-@keyframes dot-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-.dot {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
 /* The numbers: two by two on a phone, four in a row from a tablet, two by two beside the weeks. */
 
 .stats {
@@ -381,10 +301,4 @@
 .secondary:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    animation: none;
-  }
 }

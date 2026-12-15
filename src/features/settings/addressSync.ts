@@ -11,11 +11,11 @@ export function addressKey(userId: string | undefined) {
   return ['profile', userId, 'address'] as const;
 }
 
-export function useProfileAddressSync() {
+// The saved choice: undefined while loading.
+export function useSavedAddress() {
   const { data: session } = useSession();
   const userId = session?.user.email_confirmed_at ? session.user.id : undefined;
-
-  const { data: saved } = useQuery({
+  return useQuery({
     queryKey: addressKey(userId),
     enabled: Boolean(userId),
     staleTime: Infinity,
@@ -29,7 +29,10 @@ export function useProfileAddressSync() {
       return isAddress(value) ? value : null;
     },
   });
+}
 
+export function useProfileAddressSync() {
+  const { data: saved } = useSavedAddress();
   useEffect(() => {
     if (saved !== undefined) void setAddress(saved);
   }, [saved]);
