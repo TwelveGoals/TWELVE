@@ -167,6 +167,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          addressed_as: string | null
           closed_at: string | null
           created_at: string
           display_name: string | null
@@ -183,6 +184,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          addressed_as?: string | null
           closed_at?: string | null
           created_at?: string
           display_name?: string | null
@@ -198,6 +200,7 @@ export type Database = {
           username?: string | null
         }
         Update: {
+          addressed_as?: string | null
           closed_at?: string | null
           created_at?: string
           display_name?: string | null

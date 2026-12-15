@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import formStyles from '@/features/auth/AuthForm.module.css';
 import { useSession } from '@/features/auth/session';
+import { addressKey } from '@/features/settings/addressSync';
+import { setAddress } from '@/shared/lib/i18n';
 import { supabase } from '@/shared/lib/supabase';
 import { TextField } from '@/shared/ui/TextField';
 import { onboardingKey, type OnboardingStatus } from './onboarding';
@@ -55,7 +57,7 @@ export function ProfileSetupPage() {
     formState: { errors, isSubmitting },
   } = useForm<ProfileSetupValues>({
     resolver: zodResolver(profileSetupSchema),
-    defaultValues: { username: '', privacy: 'private' },
+    defaultValues: { username: '', privacy: 'private', address: 'neutral' },
   });
 
   const typed = useWatch({ control, name: 'username' });
@@ -75,7 +77,7 @@ export function ProfileSetupPage() {
     },
   });
 
-  const submit = handleSubmit(async ({ username, privacy }) => {
+  const submit = handleSubmit(async ({ username, privacy, address }) => {
     if (!session) return;
     setFailed(false);
     if (availability.data === false && settled === username) {
@@ -84,7 +86,11 @@ export function ProfileSetupPage() {
     }
     const { error } = await supabase
       .from('profiles')
-      .update({ username, is_private: privacy === 'private' })
+      .update({
+        username,
+        is_private: privacy === 'private',
+        addressed_as: address === 'neutral' ? null : address,
+      })
       .eq('id', session.user.id);
     // 23505: taken in the meantime. 23514: a reserved name, or rules the site did not catch.
     if (error?.code === '23505' || error?.code === '23514') {
@@ -95,6 +101,10 @@ export function ProfileSetupPage() {
       setFailed(true);
       return;
     }
+    // Hebrew follows the choice from the next screen on (#95).
+    const addressedAs = address === 'neutral' ? null : address;
+    queryClient.setQueryData(addressKey(session.user.id), addressedAs);
+    await setAddress(addressedAs);
     queryClient.setQueryData<OnboardingStatus>(
       onboardingKey(session.user.id),
       (status) => status && { ...status, profileDone: true },
@@ -139,6 +149,21 @@ export function ProfileSetupPage() {
         <p className={status ? styles[status.tone] : styles.muted} role="status">
           {status?.text}
         </p>
+
+        <fieldset className={styles.privacy}>
+          <legend className={styles.legend}>{t('profileSetup.address')}</legend>
+          {(['female', 'male', 'neutral'] as const).map((option) => (
+            <label key={option} className={styles.option}>
+              <input type="radio" value={option} {...register('address')} />
+              <span>
+                <span className={styles.optionTitle}>{t(`profileSetup.addressAs.${option}`)}</span>
+                <span className={styles.optionHint}>
+                  {t(`profileSetup.addressAs.${option}Example`)}
+                </span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
 
         <fieldset className={styles.privacy}>
           <legend className={styles.legend}>{t('profileSetup.privacy')}</legend>

@@ -54,3 +54,23 @@ export function checkParity(locales: Record<string, Json>): ParityProblem[] {
   }
   return problems;
 }
+
+// Hebrew forms of address (#95): an override file holds only the sentences that change for
+// feminine or masculine. Each must replace a key that exists in the base file, keep its
+// placeholders, and be a non-empty string; anything missing falls back to the neutral base.
+export function checkOverrides(name: string, base: Json, overrides: Json): ParityProblem[] {
+  const flatBase = flatten(base);
+  const problems: ParityProblem[] = [];
+  for (const [key, value] of flatten(overrides)) {
+    const original = flatBase.get(key);
+    if (original === undefined) problems.push({ key, problem: `${name} has a key not in he` });
+    else if (typeof value !== 'string' || value.trim() === '')
+      problems.push({ key, problem: `empty or not a string in ${name}` });
+    else if (
+      typeof original === 'string' &&
+      placeholders(original).join(',') !== placeholders(value).join(',')
+    )
+      problems.push({ key, problem: `placeholders differ between he and ${name}` });
+  }
+  return problems;
+}
