@@ -351,6 +351,36 @@ describe('the weekly check-in card', () => {
   });
 });
 
+// The next month's challenge (#94): from 7 days before this month ends, in the top line.
+describe('home, the next month', () => {
+  it('asks to choose the next challenge in the last 7 days', async () => {
+    at('2026-12-27T10:00:00Z');
+    renderHome();
+    expect(
+      await screen.findByText('January starts in 5 days and has no goal yet.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Choose the challenge' })).toHaveAttribute(
+      'href',
+      paths.journeySetup,
+    );
+  });
+
+  it('says nothing about it earlier in the month', async () => {
+    at('2026-12-20T10:00:00Z');
+    renderHome();
+    await screen.findByText('Your pace');
+    expect(screen.queryByText(/January starts in/)).not.toBeInTheDocument();
+  });
+
+  it('says when the next goal is ready, and offers to change it', async () => {
+    at('2026-12-30T10:00:00Z');
+    seed([december, { ...january, confirmed_at: '2026-12-28T10:00:00Z', skill_id: 's-running' }]);
+    renderHome();
+    expect(await screen.findByText("January's goal is ready.")).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Change the goal' })).toBeInTheDocument();
+  });
+});
+
 describe('home, other months', () => {
   it('says plainly that a month not confirmed by the 1st is empty', async () => {
     at('2027-01-05T10:00:00Z');

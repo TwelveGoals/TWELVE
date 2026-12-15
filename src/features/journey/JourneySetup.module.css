@@ -496,3 +496,14 @@
     top: var(--sp-8);
   }
 }
+
+/* Step 2 after a reached month: a quiet suggestion to raise the bar (rule 5, #94). */
+.raiseBar {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}

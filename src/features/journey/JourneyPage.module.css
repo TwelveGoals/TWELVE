@@ -297,6 +297,21 @@
   color: var(--muted);
 }
 
+/* The next month: choose its challenge, or change it (#94). */
+.setNext {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-heavy);
+  text-decoration: none;
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
 .stats {
   display: flex;
   gap: var(--sp-8);

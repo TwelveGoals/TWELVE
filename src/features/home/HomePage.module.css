@@ -105,6 +105,41 @@
   flex: none;
 }
 
+/* The next month, in the top line (#94): its challenge to choose, or ready. */
+.nextMonth {
+  flex-wrap: wrap;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass);
+  color: var(--text);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.nextMonth svg {
+  color: var(--brand-ink);
+}
+
+.nextMonthLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+  margin-inline-start: auto;
+  padding-inline: var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.nextMonth[data-ready] .nextMonthLink {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
 .emptyNote {
   margin-block-start: var(--sp-3);
   color: var(--text);

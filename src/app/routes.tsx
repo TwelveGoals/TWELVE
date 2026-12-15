@@ -57,10 +57,12 @@ export const routes: RouteObject[] = [
       // password screen, which the reset link reaches already signed in.
       {
         element: <AuthLayout />,
-        children: [
-          { path: paths.terms, element: <TermsPage /> },
-          { path: paths.resetPassword, element: <ResetPasswordPage /> },
-        ],
+        children: [{ path: paths.resetPassword, element: <ResetPasswordPage /> }],
+      },
+      // The terms read as a document, in the wider frame (#100).
+      {
+        element: <AuthLayout wide />,
+        children: [{ path: paths.terms, element: <TermsPage /> }],
       },
       {
         element: <RequireTermsPending />,

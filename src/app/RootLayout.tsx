@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import { useProfileAddressSync } from '@/features/settings/addressSync';
 import { useProfileThemeSync } from '@/features/settings/themeSync';
 import { Backdrop } from '@/shared/ui/Backdrop';
 import { TestClockBanner } from '@/shared/ui/TestClockBanner';
@@ -7,6 +8,7 @@ import { TestClockBanner } from '@/shared/ui/TestClockBanner';
 // (coming in later sprints) render here without the navigation.
 export function RootLayout() {
   useProfileThemeSync();
+  useProfileAddressSync();
 
   return (
     <>

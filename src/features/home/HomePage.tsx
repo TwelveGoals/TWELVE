@@ -10,6 +10,7 @@ import {
   type SetupJourney,
   useJourneyStatus,
   useSkillLibrary,
+  useSetupJourney,
 } from '@/features/journey/journeySetup';
 import {
   type JourneyMonth,
@@ -171,6 +172,9 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
   const current = status?.current ?? null;
   const confirmed = current?.confirmedAt ? current : null;
   const { data: pace } = usePace(confirmed?.id);
+  // The next month's challenge (#94): from 7 days before this month ends.
+  const appNow = useAppNow();
+  const { data: setup } = useSetupJourney(session, appNow);
 
   // A session just logged (the log screen sends { logged }): the month celebrates it once.
   const location = useLocation();
@@ -207,6 +211,14 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
         </p>
       )}
 
+      {!previousOpen && setup?.journey && setup.journey.monthIndex > 1 && (
+        <NextMonthNote
+          startsOn={setup.journey.startsOn}
+          ready={Boolean(setup.journey.station.confirmedAt)}
+          days={daysUntil(setup.journey.startsOn, appNow(), setup.timeZone)}
+        />
+      )}
+
       {confirmed ? (
         <MonthView
           station={confirmed}
@@ -237,6 +249,39 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
         <StationStrip months={status.months} monthStart={monthStart} t={t} />
       </div>
     </div>
+  );
+}
+
+// The next month, in the top line, for its last 7 days before it starts (#94, decision of 6.12):
+// choose its challenge, or change the one that is ready.
+function NextMonthNote({
+  startsOn,
+  ready,
+  days,
+}: {
+  startsOn: string;
+  ready: boolean;
+  days: number;
+}) {
+  const { t, i18n } = useTranslation();
+  if (days < 1 || days > 7) return null;
+  const month = formatDay(startsOn, i18n.language, { month: 'long' });
+  return (
+    <p
+      className={`${styles.previous} ${styles.nextMonth} ${styles.enter}`}
+      style={{ ...order(0), gridArea: 'note' }}
+      data-ready={ready || undefined}
+    >
+      <Icon name="calendar" />
+      <span>
+        {ready
+          ? t('home.nextMonth.ready', { month })
+          : t('home.nextMonth.choose', { month, count: days })}
+      </span>
+      <Link to={paths.journeySetup} className={styles.nextMonthLink}>
+        {ready ? t('home.nextMonth.change') : t('home.nextMonth.cta')}
+      </Link>
+    </p>
   );
 }
 

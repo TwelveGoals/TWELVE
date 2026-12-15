@@ -18,6 +18,8 @@ export const username = z
 export const profileSetupSchema = z.object({
   username,
   privacy: z.enum(['private', 'public']),
+  // How Hebrew addresses the user (#95): neutral until chosen.
+  address: z.enum(['female', 'male', 'neutral']),
 });
 
 export type ProfileSetupValues = z.input<typeof profileSetupSchema>;
