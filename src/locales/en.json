@@ -864,5 +864,11 @@
     "toMonth": "On to {{month}}",
     "toJourney": "The whole journey",
     "notReady": "This month's summary isn't ready yet. It's ready once the month has ended and its result is set."
+  },
+  "milestones": {
+    "soon": {
+      "title": "Milestones are on the way",
+      "text": "Soon you will find milestones from the community here, and a way to cheer each other on. The crane is already on it."
+    }
   }
 }
