@@ -4,7 +4,13 @@ import { Link } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { categoryColors } from '@/features/home/home';
-import { calendarOf, defaultMonth, type StationState, stationState } from '@/domain/journey';
+import {
+  calendarOf,
+  defaultMonth,
+  type StationState,
+  stationState,
+  summaryReady,
+} from '@/domain/journey';
 import { localDate } from '@/domain/journeyStart';
 import { bestValue, type ClockUnit, toClock } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
@@ -12,6 +18,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { CATEGORY_ICONS } from './categoryIcons';
 import { challengeIn, goalConditions, goalSentence, localName } from './goalText';
+import { summaryPath } from './monthSummary';
 import { type Library, useJourneyStatus, useSkillLibrary } from './journeySetup';
 import {
   type DayLog,
@@ -252,6 +259,12 @@ function MonthPanel({
         {station.startsOn === nextMonthOf(today) && (
           <Link to={paths.journeySetup} className={styles.setNext}>
             {station.confirmedAt ? t('home.nextMonth.change') : t('home.nextMonth.cta')}
+          </Link>
+        )}
+        {/* A month that ended with its result has a summary of its own (#120). */}
+        {summaryReady(station, today) && (
+          <Link to={summaryPath(station.monthIndex)} className={styles.setNext}>
+            {t('summary.open')}
           </Link>
         )}
         {logs.length > 0 && (

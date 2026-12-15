@@ -1,3 +1,5 @@
+import { addDays, monthEnd } from './practice';
+
 // The journey page (#72): the state of each of the 12 stations, and the calendar of a month.
 
 export type StationState =
@@ -50,4 +52,24 @@ export function defaultMonth(
   const now = months.find((m) => m.startsOn === monthStart);
   if (now) return now.monthIndex;
   return monthStart < months[0]!.startsOn ? months[0]!.monthIndex : months.at(-1)!.monthIndex;
+}
+
+// The month summary (#120, decisions of 15.12): ready once the month has ended and its result is
+// set. A reached goal is ready on the 1st; a goal not reached on the 2nd, when its logging window
+// has closed (rule 4). A month without a confirmed goal (an empty month) has no summary.
+export function summaryReady(station: StationFacts, today: string) {
+  return (
+    Boolean(station.confirmedAt) && station.result !== null && today > monthEnd(station.startsOn)
+  );
+}
+
+// The days that end a month's summary week: the summary is offered on home until the 7th.
+export function inSummaryWeek(today: string) {
+  return Number(today.slice(8, 10)) <= 7;
+}
+
+// The week of each check-in that touches the month (weeks run Sunday to Saturday): its Sunday may
+// fall in the month before, and the last week may end in the month after.
+export function checkinWeeksOf(startsOn: string) {
+  return { from: addDays(startsOn, -6), to: monthEnd(startsOn) };
 }

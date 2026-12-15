@@ -446,6 +446,10 @@
       "cta": "Choose the challenge",
       "change": "Change the goal",
       "choose_two": "{{month}} starts in 2 days and has no goal yet."
+    },
+    "summary": {
+      "ready": "{{month}}'s summary is ready.",
+      "cta": "See the summary"
     }
   },
   "theme": {
@@ -826,8 +830,40 @@
       "empty_month_7": "{{month}} starts in a week and has no goal yet. Pick a skill?",
       "empty_month_3": "{{month}} starts in 3 days. A goal set now locks on the 1st.",
       "empty_month_1": "{{month}} starts tomorrow. Without a confirmed goal by tonight, it stays empty.",
-      "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal."
+      "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal.",
+      "month_summary": "{{month}}'s summary is ready. A look back at the month."
     }
+  },
+  "summary": {
+    "title": "Month summary",
+    "open": "Month summary",
+    "kicker": "Month {{index}} · {{month}}",
+    "states": {
+      "reached": "Reached",
+      "missed": "Not reached"
+    },
+    "reachedOn": "The goal was reached on {{date}}.",
+    "reachedLine": "The goal was reached.",
+    "missedLine": "This time the goal wasn't reached.",
+    "sessions": "Sessions",
+    "sessionsOf": "of {{plan}} planned",
+    "hours": "Practice hours",
+    "hoursOf": "of {{plan}} planned",
+    "days": "Days practiced",
+    "daysOf": "of {{total}}",
+    "best": "Best result",
+    "target": "Goal: {{target}}",
+    "weeksTitle": "Week by week",
+    "noCheckins": "No weekly check-ins this month.",
+    "helped": "Helped:",
+    "hindered": "Got in the way:",
+    "closing": {
+      "reached": "Well done. One month, one skill, and the goal was met.",
+      "missed": "Not this time. The practice isn't lost, and the same goal can come back after a month's break."
+    },
+    "toMonth": "On to {{month}}",
+    "toJourney": "The whole journey",
+    "notReady": "This month's summary isn't ready yet. It's ready once the month has ended and its result is set."
   },
   "milestones": {
     "soon": {

@@ -1,4 +1,11 @@
-import { calendarOf, defaultMonth, stationState } from './journey';
+import {
+  calendarOf,
+  checkinWeeksOf,
+  defaultMonth,
+  inSummaryWeek,
+  stationState,
+  summaryReady,
+} from './journey';
 
 const station = (over: object = {}) => ({
   startsOn: '2026-12-01',
@@ -54,5 +61,30 @@ describe('the month opened first', () => {
     expect(defaultMonth(months, '2026-11-01')).toBe(1);
     expect(defaultMonth(months, '2027-12-01')).toBe(12);
     expect(defaultMonth([], '2027-01-01')).toBeNull();
+  });
+});
+
+describe('the month summary', () => {
+  it('is ready on the 1st when the goal was reached', () => {
+    expect(summaryReady(station({ result: 'reached' }), '2026-12-31')).toBe(false);
+    expect(summaryReady(station({ result: 'reached' }), '2027-01-01')).toBe(true);
+  });
+
+  it('waits for the result when the goal was not reached', () => {
+    expect(summaryReady(station(), '2027-01-01')).toBe(false);
+    expect(summaryReady(station({ result: 'not_reached' }), '2027-01-02')).toBe(true);
+  });
+
+  it('is never ready for an empty month', () => {
+    expect(summaryReady(station({ confirmedAt: null, result: null }), '2027-01-05')).toBe(false);
+  });
+
+  it('is offered on home in the first week of the month', () => {
+    expect(inSummaryWeek('2027-01-07')).toBe(true);
+    expect(inSummaryWeek('2027-01-08')).toBe(false);
+  });
+
+  it('takes the check-ins of every week that touches the month', () => {
+    expect(checkinWeeksOf('2026-12-01')).toEqual({ from: '2026-11-25', to: '2026-12-31' });
   });
 });
