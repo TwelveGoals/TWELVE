@@ -21,6 +21,7 @@ import { ChooseSkillPage } from '@/features/journey/ChooseSkillPage';
 import { ConfirmStepPage } from '@/features/journey/ConfirmStepPage';
 import { GoalStepPage } from '@/features/journey/GoalStepPage';
 import { JourneyPage } from '@/features/journey/JourneyPage';
+import { MonthSummaryPage } from '@/features/journey/MonthSummaryPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
 import { ProfileSetupPage } from '@/features/onboarding/ProfileSetupPage';
 import { StoryPage } from '@/features/onboarding/StoryPage';
@@ -117,6 +118,7 @@ export const routes: RouteObject[] = [
             children: [
               { index: true, element: <HomePage /> },
               { path: paths.journey, element: <JourneyPage /> },
+              { path: paths.monthSummary, element: <MonthSummaryPage /> },
               { path: paths.milestones, element: <MilestonesPage /> },
               { path: paths.profile, element: <ProfilePage /> },
               { path: paths.settings, element: <SettingsPage /> },
