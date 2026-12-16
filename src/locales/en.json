@@ -50,11 +50,13 @@
       "notArrived": "Not there? Check the spam folder, or send it again.",
       "resend": "Send a new code",
       "resent": "Sent. Check your inbox.",
-      "backToSignIn": "Back to sign in",
       "codeSentTo": "A 6-digit code was sent to <email>{{email}}</email>. Please enter it here:",
       "codeLabel": "Code digit",
       "wrongCode": "That code doesn't match. Check the email and try again, or send a new code.",
-      "verified": "Confirmed! On to the story…"
+      "verified": "Confirmed! On to the story…",
+      "alreadySignedUp": "Already signed up before?",
+      "signInInstead": "Sign in",
+      "backToSignIn": "Back to sign in"
     },
     "google": "Continue with Google",
     "or": "or",
@@ -870,5 +872,32 @@
       "title": "Milestones are on the way",
       "text": "Soon you will find milestones from the community here, and a way to cheer each other on. The crane is already on it."
     }
+  },
+  "settings": {
+    "journey": {
+      "none": "Your journey starts once you set it up",
+      "before": "Your journey starts on {{date}}",
+      "month": "Month {{index}} of 12",
+      "done": "The journey is complete"
+    },
+    "look": {
+      "title": "Language and look"
+    },
+    "address": {
+      "title": "In Hebrew, how should we address you?",
+      "note": "Only the Hebrew changes."
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "text": "Every notification arrives in the bell. Phone notifications are coming soon."
+    },
+    "account": {
+      "title": "Account"
+    },
+    "saved": "Saved",
+    "failed": "Couldn't save. Try again."
   }
 }

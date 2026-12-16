@@ -280,14 +280,12 @@ describe('verify email', () => {
     });
   });
 
-  it('without an address, offers the way back to sign in', async () => {
+  it('offers sign-in to someone who already signed up, without saying who did (#112)', async () => {
     renderAt(paths.verifyEmail);
     expect(await screen.findByText(/We emailed you a code/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Send a new code' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to sign in' })).toHaveAttribute(
-      'href',
-      paths.signIn,
-    );
+    expect(screen.getByText(/Already signed up before\?/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', paths.signIn);
   });
 });
 
