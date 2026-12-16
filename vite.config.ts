@@ -8,6 +8,11 @@ process.env.VITE_RELEASE ??= process.env.CF_PAGES_COMMIT_SHA ?? '';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // Fonts always ship as files: the CSP allows fonts only from the site itself (font-src 'self'),
+    // so a small font inlined as a data: URI would be blocked. Other small files still inline.
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
