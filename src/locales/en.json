@@ -746,7 +746,7 @@
       },
       "delete": {
         "title": "Deleting your account",
-        "body": "During the beta, ask us at {{mail}} to delete your account. Deleting it from settings comes later. Once deleted, the account closes at once, you have 14 days to restore it, and then everything is permanently deleted."
+        "body": "You can delete your account in settings, on the Account card. It closes at once, you have 14 days to restore it by signing in, and then everything is permanently deleted. You can also ask us at {{mail}}."
       },
       "liability": {
         "title": "Liability",
@@ -899,5 +899,23 @@
     },
     "saved": "Saved",
     "failed": "Couldn't save. Try again."
+  },
+  "account": {
+    "closed": {
+      "title": "Your account is closed",
+      "text": "Everything will be permanently deleted on {{date}}. Until then you can restore it, just as it was.",
+      "expired": "The 14 days to restore this account have passed, and it is being deleted.",
+      "restore": "Restore my account",
+      "failed": "We couldn't restore the account. Please try again."
+    },
+    "close": {
+      "open": "Close my account",
+      "title": "Close your account?",
+      "text": "It closes right away, and on {{date}} everything is permanently deleted: your journey, practice logs, check-ins and profile.",
+      "restore": "Until {{date}} you can sign in and restore it.",
+      "confirm": "Close my account",
+      "cancel": "Cancel",
+      "failed": "We couldn't close the account. Please try again."
+    }
   }
 }

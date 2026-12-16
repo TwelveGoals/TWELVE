@@ -1,10 +1,12 @@
 import type { RouteObject } from 'react-router';
+import { AccountClosedPage } from '@/features/auth/AccountClosedPage';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { CompleteAccountPage } from '@/features/auth/CompleteAccountPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import {
   PublicOnly,
   RequireAuth,
+  RequireClosed,
   RequireProfilePending,
   RequireStoryAccess,
   RequireTermsPending,
@@ -64,6 +66,16 @@ export const routes: RouteObject[] = [
       {
         element: <AuthLayout wide />,
         children: [{ path: paths.terms, element: <TermsPage /> }],
+      },
+      // A closed account: restore it, or sign out (#122).
+      {
+        element: <RequireClosed />,
+        children: [
+          {
+            element: <AuthLayout />,
+            children: [{ path: paths.accountClosed, element: <AccountClosedPage /> }],
+          },
+        ],
       },
       {
         element: <RequireTermsPending />,
