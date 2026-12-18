@@ -14,6 +14,7 @@ export const NOTIFICATION_TYPES = [
   'empty_month_1',
   'log_on_time',
   'month_summary',
+  'skill_suggested',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
@@ -102,6 +103,8 @@ export function notificationLink(type: NotificationType, params: Record<string, 
       return paths.checkIn;
     case 'log_on_time':
       return paths.logPractice;
+    case 'skill_suggested':
+      return paths.admin;
     default:
       // An empty month: straight to choosing its challenge (#94, #119).
       return paths.journeySetup;

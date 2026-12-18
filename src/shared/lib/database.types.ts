@@ -33,6 +33,7 @@ export type Database = {
       feedback: {
         Row: {
           created_at: string
+          handled_at: string | null
           id: string
           kind: string
           language: string
@@ -43,6 +44,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          handled_at?: string | null
           id?: string
           kind: string
           language: string
@@ -52,6 +54,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          handled_at?: string | null
           id?: string
           kind?: string
           language?: string
@@ -257,6 +260,7 @@ export type Database = {
           description_he: string | null
           id: string
           is_light: boolean
+          merged_into: string | null
           name_en: string | null
           name_he: string | null
           status: string
@@ -275,6 +279,7 @@ export type Database = {
           description_he?: string | null
           id?: string
           is_light?: boolean
+          merged_into?: string | null
           name_en?: string | null
           name_he?: string | null
           status?: string
@@ -292,6 +297,7 @@ export type Database = {
           description_he?: string | null
           id?: string
           is_light?: boolean
+          merged_into?: string | null
           name_en?: string | null
           name_he?: string | null
           status?: string
