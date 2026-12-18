@@ -1,6 +1,10 @@
+import type { TFunction } from 'i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { paths } from '@/app/paths';
+import { useAdminData, useIsAdmin } from '@/features/admin/admin';
 import { useSession } from '@/features/auth/session';
 import { SignOutButton } from '@/features/auth/SignOutButton';
 import { FeedbackCard } from '@/features/feedback/FeedbackCard';
@@ -80,6 +84,8 @@ export function SettingsPage() {
         <div className={styles.slot}>
           <FeedbackCard />
         </div>
+
+        <AdminCard />
       </div>
       <p className={styles.note} data-tone={note ?? undefined} role="status">
         {note === 'saved' && (
@@ -113,6 +119,29 @@ function Card({
       </h2>
       {children}
     </section>
+  );
+}
+
+// Admins only (rule 10): the way to the admin screen, with what is waiting there (#123).
+function AdminCard() {
+  const { t } = useTranslation();
+  const { data: session } = useSession();
+  const { data: isAdmin } = useIsAdmin(session);
+  const { data } = useAdminData(isAdmin === true);
+  if (!isAdmin) return null;
+  const waiting =
+    (data?.skills.filter((s) => s.status === 'pending').length ?? 0) +
+    (data?.feedback.filter((f) => !f.handledAt).length ?? 0);
+
+  return (
+    <Card icon="sliders" title={t('settings.admin.title')}>
+      <p className={styles.muted}>
+        {waiting > 0 ? t('settings.admin.waiting', { count: waiting }) : t('settings.admin.calm')}
+      </p>
+      <Link to={paths.admin} className={styles.adminLink}>
+        {t('settings.admin.open')}
+      </Link>
+    </Card>
   );
 }
 
@@ -164,7 +193,7 @@ function journeyLine(
   timeline: TimelineStation[] | null,
   today: string,
   monthStart: string,
-  t: ReturnType<typeof useTranslation>['t'],
+  t: TFunction,
   language: string,
 ) {
   if (!timeline?.length) return t('settings.journey.none');

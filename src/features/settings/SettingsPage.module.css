@@ -321,3 +321,21 @@
     animation: none;
   }
 }
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-weight: var(--fw-heavy);
+  text-decoration: none;
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+.adminLink:hover {
+  filter: var(--hover-filter);
+}

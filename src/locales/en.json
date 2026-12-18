@@ -833,7 +833,8 @@
       "empty_month_3": "{{month}} starts in 3 days. A goal set now locks on the 1st.",
       "empty_month_1": "{{month}} starts tomorrow. Without a confirmed goal by tonight, it stays empty.",
       "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal.",
-      "month_summary": "{{month}}'s summary is ready. A look back at the month."
+      "month_summary": "{{month}}'s summary is ready. A look back at the month.",
+      "skill_suggested": "New skill suggestion: {{name}}. Waiting in the admin screen."
     }
   },
   "summary": {
@@ -898,7 +899,15 @@
       "title": "Account"
     },
     "saved": "Saved",
-    "failed": "Couldn't save. Try again."
+    "failed": "Couldn't save. Try again.",
+    "admin": {
+      "title": "Admin",
+      "open": "Open the admin screen",
+      "calm": "Nothing waiting right now.",
+      "waiting_one": "One thing is waiting for you.",
+      "waiting_two": "{{count}} things are waiting for you.",
+      "waiting_other": "{{count}} things are waiting for you."
+    }
   },
   "account": {
     "closed": {
@@ -916,6 +925,83 @@
       "confirm": "Close my account",
       "cancel": "Cancel",
       "failed": "We couldn't close the account. Please try again."
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "back": "Back to settings",
+    "loading": "Loading…",
+    "failed": "The admin screen did not load. Try again in a moment.",
+    "failedSave": "That did not save. Try again.",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "missing": "Fill in before publishing: {{list}}.",
+    "counts": {
+      "suggestions": "suggestions waiting",
+      "feedback": "new feedback",
+      "library": "skills in the library"
+    },
+    "queue": {
+      "title": "Suggestions",
+      "position_one": "One waiting",
+      "position_two": "{{count}} waiting, one at a time",
+      "position_other": "{{count}} waiting, one at a time",
+      "suggested": "Suggested on {{date}}",
+      "publish": "Publish to the library",
+      "merge": "Already in the library",
+      "reject": "Reject",
+      "later": "Later",
+      "mergeWith": "The same as which skill?",
+      "mergeNote": "The suggestion leaves the queue. Whoever suggested it keeps her goal as it is; next time she will find the library skill.",
+      "mergeConfirm": "Merge",
+      "chooseMerge": "Choose the skill it is the same as.",
+      "doneTitle": "All done",
+      "doneText": "No suggestions waiting. New ones show up here and in the bell."
+    },
+    "fields": {
+      "nameHe": "Name in Hebrew",
+      "nameEn": "Name in English",
+      "descriptionHe": "Description in Hebrew",
+      "descriptionEn": "Description in English",
+      "goal": "the default goal",
+      "category": "Category",
+      "metric": "Default goal",
+      "target": "Number",
+      "unit": "Unit",
+      "choose": "Choose…",
+      "missing": "Missing",
+      "light": "A light challenge",
+      "lightHint": "Offered for an empty month."
+    },
+    "library": {
+      "title": "The library",
+      "search": "Search the library",
+      "none": "No skill matches.",
+      "light": "Light",
+      "hidden": "Hidden",
+      "hiddenNote": "Hidden: not offered, kept by whoever chose it.",
+      "publishedNote": "In the library",
+      "save": "Save",
+      "hide": "Hide from the library",
+      "show": "Show in the library again",
+      "close": "Close"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "filter": "Feedback type",
+      "kinds": {
+        "all": "All",
+        "bug": "Bug",
+        "idea": "Idea",
+        "other": "Other"
+      },
+      "markHandled": "Handled",
+      "handled": "Handled",
+      "none": "All feedback is handled.",
+      "showHandled_one": "Show one handled",
+      "showHandled_two": "Show {{count}} handled",
+      "showHandled_other": "Show {{count}} handled",
+      "hideHandled": "Hide handled"
     }
   }
 }
