@@ -137,7 +137,16 @@ function renderSummary(index = 1) {
 
 const at = (iso: string) => vi.setSystemTime(new Date(iso));
 
+// The numbers are read in place, as for a user who asked for less motion.
+const originalMatchMedia = window.matchMedia;
+
 beforeEach(() => {
+  window.matchMedia = vi.fn((query: string) => ({
+    matches: query.includes('reduce'),
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
   sessionStorage.clear();
   localStorage.clear();
   seed([december, january]);
@@ -147,41 +156,68 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
+  window.matchMedia = originalMatchMedia;
   vi.useRealTimers();
   await i18n.changeLanguage('en');
 });
 
 describe('the month summary (#120)', () => {
-  it('shows a reached month on the 1st: the goal, the numbers and each week', async () => {
+  it('shows a reached month on the 1st: the moment, the road, the numbers and the weather', async () => {
     renderSummary();
     expect(await screen.findByRole('heading', { level: 2, name: 'Running' })).toBeInTheDocument();
     expect(screen.getByText('Month 1 · December 2026')).toBeInTheDocument();
-    expect(screen.getByText('Reached')).toBeInTheDocument();
-    expect(screen.getByText('The goal was reached on December 9.')).toBeInTheDocument();
+    expect(screen.getByText('Achieved!')).toBeInTheDocument();
+    // Lower is harder: the best is the lowest time.
+    expect(screen.getByText('Goal 25:00 · actual 24:00')).toBeInTheDocument();
 
-    // 3 sessions of 22 planned (5 a week over 31 days), 1.8 hours of 11.1, 3 days of 31, best 24:00.
+    // The road to the goal, from the first result to the best, with the day it was reached.
+    const road = screen.getByRole('region', { name: 'The road to the goal' });
+    expect(within(road).getByText('From 27:00 to 24:00.')).toBeInTheDocument();
+    expect(within(road).getByText('The goal was reached on December 9.')).toBeInTheDocument();
+    expect(
+      within(road).getByRole('img', {
+        name: 'From 27:00 to 24:00. Goal 25:00 The goal was reached on December 9.',
+      }),
+    ).toBeInTheDocument();
+
+    // 3 sessions of 22 planned (5 a week over 31 days), 1.8 hours of 11.1, 3 days of 31.
     const stat = (name: string) => screen.getByText(name).closest('div')!;
     expect(within(stat('Sessions')).getByText('3')).toBeInTheDocument();
     expect(within(stat('Sessions')).getByText('of 22 planned')).toBeInTheDocument();
     expect(within(stat('Practice hours')).getByText('1.8')).toBeInTheDocument();
     expect(within(stat('Practice hours')).getByText('of 11.1 planned')).toBeInTheDocument();
     expect(within(stat('Days practiced')).getByText('of 31')).toBeInTheDocument();
-    expect(within(stat('Best result')).getByText('24:00')).toBeInTheDocument();
-    expect(within(stat('Best result')).getByText('Goal: 25:00')).toBeInTheDocument();
 
-    // Week by week, with her own words.
-    const weeks = screen.getByRole('region', { name: 'Week by week' });
-    expect(within(weeks).getAllByRole('listitem')).toHaveLength(2);
-    expect(within(weeks).getByText('Good')).toBeInTheDocument();
+    // The month's weather, a sky a week, with her own words.
+    const weather = screen.getByRole('region', { name: "The month's weather" });
+    const [skies] = within(weather).getAllByRole('list');
+    expect(within(skies!).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(skies!).getByText('Good')).toBeInTheDocument();
     expect(
-      within(weeks).getByText('I practiced at the same time · Good music'),
-    ).toBeInTheDocument();
-    expect(within(weeks).getByText('Tiredness')).toBeInTheDocument();
+      within(weather).getAllByText('I practiced at the same time · Good music').length,
+    ).toBeGreaterThan(0);
+    expect(within(weather).getAllByText('Tiredness').length).toBeGreaterThan(0);
 
     expect(
       screen.getByText('Well done. One month, one skill, and the goal was met.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'On to January' })).toHaveAttribute('href', '/');
+  });
+
+  it("shows the month's days for a done-or-not goal", async () => {
+    seed([
+      { ...december, metric_type: 'done', target: null, unit_id: null, conditions: [] },
+      january,
+    ]);
+    rows.practice_logs = [
+      { ...log('2026-12-02', 1), value: null },
+      { ...log('2026-12-05', 1), value: null, done: true },
+    ];
+    renderSummary();
+    const road = await screen.findByRole('region', { name: 'The road to the goal' });
+    expect(within(road).getByText('Days practiced: 2.')).toBeInTheDocument();
+    expect(within(road).getByText('The goal was reached on December 5.')).toBeInTheDocument();
+    expect(screen.getByText('Done on December 5')).toBeInTheDocument();
   });
 
   it('waits on the 1st for a month without its result', async () => {
@@ -202,7 +238,7 @@ describe('the month summary (#120)', () => {
     at('2027-01-02T10:00:00Z');
     seed([{ ...december, result: 'not_reached' }, january]);
     renderSummary();
-    expect(await screen.findByText('Not reached')).toBeInTheDocument();
+    expect(await screen.findByText('Not this time')).toBeInTheDocument();
     expect(screen.getByText("This time the goal wasn't reached.")).toBeInTheDocument();
   });
 
@@ -215,8 +251,9 @@ describe('the month summary (#120)', () => {
     await i18n.changeLanguage('he');
     renderSummary();
     expect(await screen.findByRole('heading', { level: 2, name: 'ריצה' })).toBeInTheDocument();
-    expect(screen.getByText('הושג')).toBeInTheDocument();
+    expect(screen.getByText('הושג!')).toBeInTheDocument();
     expect(screen.getByText('מתוך 22 מתוכננים')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'שבוע אחרי שבוע' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'הדרך אל היעד' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'מזג האוויר של החודש' })).toBeInTheDocument();
   });
 });

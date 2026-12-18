@@ -841,10 +841,6 @@
     "title": "Month summary",
     "open": "Month summary",
     "kicker": "Month {{index}} · {{month}}",
-    "states": {
-      "reached": "Reached",
-      "missed": "Not reached"
-    },
     "reachedOn": "The goal was reached on {{date}}.",
     "reachedLine": "The goal was reached.",
     "missedLine": "This time the goal wasn't reached.",
@@ -854,9 +850,6 @@
     "hoursOf": "of {{plan}} planned",
     "days": "Days practiced",
     "daysOf": "of {{total}}",
-    "best": "Best result",
-    "target": "Goal: {{target}}",
-    "weeksTitle": "Week by week",
     "noCheckins": "No weekly check-ins this month.",
     "helped": "Helped:",
     "hindered": "Got in the way:",
@@ -866,7 +859,24 @@
     },
     "toMonth": "On to {{month}}",
     "toJourney": "The whole journey",
-    "notReady": "This month's summary isn't ready yet. It's ready once the month has ended and its result is set."
+    "notReady": "This month's summary isn't ready yet. It's ready once the month has ended and its result is set.",
+    "hero": {
+      "reached": "Achieved!",
+      "missed": "Not this time",
+      "numbers": "Goal {{target}} · actual {{best}}",
+      "target": "Goal {{target}}",
+      "doneOn": "Done on {{date}}"
+    },
+    "path": {
+      "title": "The road to the goal",
+      "fromTo": "From {{from}} to {{to}}.",
+      "one": "One result: {{value}}.",
+      "none": "No results were logged this month.",
+      "streak": "{{count}} of {{target}}.",
+      "days": "Days practiced: {{count}}.",
+      "goal": "Goal {{target}}"
+    },
+    "weatherTitle": "The month's weather"
   },
   "milestones": {
     "soon": {

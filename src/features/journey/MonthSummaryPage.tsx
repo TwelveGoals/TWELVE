@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { paths } from '@/app/paths';
@@ -7,16 +8,10 @@ import { WEATHER } from '@/features/checkin/weather';
 import { categoryColors } from '@/features/home/home';
 import { summaryReady } from '@/domain/journey';
 import { localDate } from '@/domain/journeyStart';
-import {
-  addDays,
-  bestValue,
-  type ClockUnit,
-  daysInMonth,
-  plannedHours,
-  reachedOn,
-  toClock,
-} from '@/domain/practice';
+import { bestPoint, pathProgress, summaryPath } from '@/domain/monthSummary';
+import { addDays, type ClockUnit, daysInMonth, plannedHours, toClock } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
+import { STAGGER_MS, useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { CATEGORY_ICONS } from './categoryIcons';
@@ -26,14 +21,19 @@ import { type TimelineStation, useJourneyTimeline, useMonthLogs } from './journe
 import { useMonthCheckins } from './monthSummary';
 import styles from './MonthSummary.module.css';
 import { StationsRing } from './StationsRing';
+import { SummaryChart } from './SummaryChart';
 
 // The month summary (#120, decisions of 15.12, Odelya): ready once the month has ended and its
-// result is set (on the 1st when reached, on the 2nd when not). It holds the goal and its result,
-// sessions and hours against the plan, the best result against the goal, and each week's feeling
-// with what helped and what got in the way, in the user's own words (only she sees them).
-// The 12 stations sit at the top as a small ring, this month lit. Each width has its own layout:
-// phone, one column; tablet, the ring beside the month and the numbers four in a row; desktop,
-// the month and its numbers beside the weeks.
+// result is set (on the 1st when reached, on the 2nd when not). Redesigned as option D of Miri's
+// demo (#136, decided 15.12 by Miri and Odelya; details 18.12, Odelya):
+// - The moment: the 12 stations with an arc that fills as far as the month got, "Achieved!" and
+//   the goal against the result. A month not reached has the same shape, in amber (never red).
+// - The road to the goal: a chart of the month's results (see SummaryChart).
+// - Sessions, practice hours and practice days, each with a bar against the plan.
+// - The month's weather: each week's check-in, and what helped and got in the way in her own
+//   words (only she sees them).
+// Phone: one column in that order. Desktop: the moment and the numbers beside the chart, then the
+// weather across, then the way on. Every card is the height of its own content.
 export function MonthSummaryPage() {
   const { t } = useTranslation();
   const { index } = useParams();
@@ -104,6 +104,8 @@ function Summary({
   const lower = unit?.lower_is_harder ?? false;
   const reached = station.result === 'reached';
   const month = formatDay(station.startsOn, i18n.language, { month: 'long', year: 'numeric' });
+  const dayMonth = (day: string) =>
+    formatDay(day, i18n.language, { day: 'numeric', month: 'long' });
 
   const show = (value: number) => {
     if (unit && CLOCK_UNITS.has(unit.code)) {
@@ -113,172 +115,230 @@ function Summary({
     return unit ? `${number(value, 2)} ${localName(unit, language)}` : number(value, 2);
   };
 
-  const plan = Math.floor(((station.sessionsPerWeek ?? 0) * daysInMonth(station.startsOn)) / 7);
+  const path = summaryPath({
+    goal: station,
+    startsOn: station.startsOn,
+    lowerIsHarder: lower,
+    unitCode: unit?.code ?? null,
+    logs,
+  });
+  const best = path.kind === 'line' ? bestPoint(path.points, path.lowerIsHarder) : null;
+  const reachedDay = reached ? path.reachedDay : null;
+
+  // The moment: what the month came to, in one line under "Achieved!" or "Not this time".
+  const numbers =
+    path.kind === 'days'
+      ? reachedDay
+        ? t('summary.hero.doneOn', { date: dayMonth(reachedDay) })
+        : null
+      : t(best ? 'summary.hero.numbers' : 'summary.hero.target', {
+          target: show(path.target),
+          best: best ? show(best.value) : '',
+        });
+
+  // The road to the goal, in words: its headline, and the whole chart for screen readers.
+  const headline =
+    path.kind === 'days'
+      ? t('summary.path.days', { count: path.days.filter((d) => d.practised).length })
+      : station.metricType === 'streak'
+        ? t('summary.path.streak', { count: number(best?.value ?? 0), target: show(path.target) })
+        : path.points.length === 0
+          ? t('summary.path.none')
+          : path.points.length === 1
+            ? t('summary.path.one', { value: show(path.points[0]!.value) })
+            : t('summary.path.fromTo', {
+                from: show(path.points[0]!.value),
+                to: show(best!.value),
+              });
+  const result = reachedDay
+    ? t('summary.reachedOn', { date: dayMonth(reachedDay) })
+    : reached
+      ? t('summary.reachedLine')
+      : t('summary.missedLine');
+  const goalLabel =
+    path.kind === 'line' ? t('summary.path.goal', { target: show(path.target) }) : '';
+  const showChart = path.kind === 'days' || path.points.length > 0;
+
+  const days = daysInMonth(station.startsOn);
+  const plan = Math.floor(((station.sessionsPerWeek ?? 0) * days) / 7);
   const minutes = logs.reduce((sum, log) => sum + log.minutes, 0);
   const hoursPlanned = plannedHours(
     station.startsOn,
     station.sessionsPerWeek ?? 0,
     station.minutesPerSession ?? 0,
   );
-  const days = new Set(logs.map((log) => log.practicedOn)).size;
-  const measured = station.metricType !== 'done' && station.metricType !== 'streak';
-  const best = measured
-    ? bestValue(
-        logs.map((log) => log.value),
-        lower,
-      )
-    : null;
-  const reachedDay = reached ? reachedOn(station, lower, logs) : null;
+  const daysPractised = new Set(logs.map((log) => log.practicedOn)).size;
   const challenge = challengeIn(station.challenge, skill, language).title;
   const next = stations.find((s) => s.monthIndex === station.monthIndex + 1);
+  const range = (from: string) =>
+    t('checkin.range', {
+      from: formatDay(from, i18n.language, { day: 'numeric', month: 'short' }),
+      to: formatDay(addDays(from, 6), i18n.language, { day: 'numeric', month: 'short' }),
+    });
+  const withNotes = checkins
+    .map((week) => ({
+      week,
+      helped: splitNotes(week.helped),
+      hindered: splitNotes(week.hindered),
+    }))
+    .filter((w) => w.helped.length > 0 || w.hindered.length > 0);
+  const notesOf = (helped: string[], hindered: string[]) => (
+    <>
+      {helped.length > 0 && (
+        <p className={styles.notes}>
+          <span className={styles.notesLabel}>{t('summary.helped')}</span>
+          {helped.join(' · ')}
+        </p>
+      )}
+      {hindered.length > 0 && (
+        <p className={styles.notes}>
+          <span className={styles.notesLabel}>{t('summary.hindered')}</span>
+          {hindered.join(' · ')}
+        </p>
+      )}
+    </>
+  );
 
   return (
-    <div
-      className={styles.page}
-      data-layout="wide"
-      style={categoryColors(library, station.skillId)}
-    >
-      <section
-        className={`${styles.card} ${styles.hero}`}
-        style={{ gridArea: 'hero' }}
-        aria-labelledby="summary-title"
-      >
-        <StationsRing
-          stations={stations}
-          lit={station.monthIndex}
-          monthStart={`${today.slice(0, 8)}01`}
+    <div className={styles.page} style={categoryColors(library, station.skillId)}>
+      <div className={styles.main} style={{ gridArea: 'main' }}>
+        <section
+          className={`${styles.card} ${styles.hero}`}
+          data-state={reached ? 'reached' : 'missed'}
+          aria-labelledby="summary-title"
         >
-          <Icon name={(category && CATEGORY_ICONS[category.code]) ?? 'sparkle'} />
-        </StationsRing>
-        <div className={styles.heroText}>
-          <p className={styles.kicker}>
-            {t('summary.kicker', { index: station.monthIndex, month })}
-          </p>
-          <h2 id="summary-title" className={styles.title}>
-            {skill ? localName(skill, language) : month}
+          <StationsRing
+            stations={stations}
+            lit={station.monthIndex}
+            monthStart={`${today.slice(0, 8)}01`}
+            progress={reached ? 1 : pathProgress(path)}
+            tone={reached ? 'reached' : 'missed'}
+          >
+            <Icon
+              name={reached ? 'check' : ((category && CATEGORY_ICONS[category.code]) ?? 'sparkle')}
+            />
+          </StationsRing>
+          <div className={styles.heroText}>
+            <p className={styles.kicker}>
+              {t('summary.kicker', { index: station.monthIndex, month })}
+            </p>
+            <p className={styles.verdict}>{t(`summary.hero.${reached ? 'reached' : 'missed'}`)}</p>
+            <h2 id="summary-title" className={styles.title}>
+              {skill ? localName(skill, language) : month}
+            </h2>
+            <p className={styles.goal}>
+              {goalSentence(challenge, station, library.units, t, language)}
+            </p>
+            {numbers && <p className={`num ${styles.numbers}`}>{numbers}</p>}
+          </div>
+        </section>
+
+        <dl className={styles.stats}>
+          <Stat
+            index={0}
+            label={t('summary.sessions')}
+            value={logs.length}
+            format={(v) => number(v)}
+            of={plan > 0 ? t('summary.sessionsOf', { plan }) : null}
+            share={plan > 0 ? logs.length / plan : null}
+          />
+          <Stat
+            index={1}
+            label={t('summary.hours')}
+            value={minutes / 60}
+            format={(v) => number(v, 1)}
+            of={hoursPlanned > 0 ? t('summary.hoursOf', { plan: number(hoursPlanned, 1) }) : null}
+            share={hoursPlanned > 0 ? minutes / 60 / hoursPlanned : null}
+          />
+          <Stat
+            index={2}
+            label={t('summary.days')}
+            value={daysPractised}
+            format={(v) => number(v)}
+            of={t('summary.daysOf', { total: days })}
+            share={daysPractised / days}
+          />
+        </dl>
+      </div>
+
+      <section
+        className={`${styles.card} ${styles.path}`}
+        style={{ gridArea: 'path' }}
+        aria-labelledby="path-title"
+      >
+        <div className={styles.pathHead}>
+          <h2 id="path-title" className={styles.cardTitle}>
+            {t('summary.path.title')}
           </h2>
-          <p className={styles.chip} data-state={reached ? 'reached' : 'missed'}>
-            {reached && <Icon name="check" />}
-            {t(`summary.states.${reached ? 'reached' : 'missed'}`)}
-          </p>
-          <p className={styles.goal}>
-            {goalSentence(challenge, station, library.units, t, language)}
-          </p>
-          <p className={styles.muted}>
-            {reachedDay
-              ? t('summary.reachedOn', {
-                  date: formatDay(reachedDay, i18n.language, { day: 'numeric', month: 'long' }),
-                })
-              : reached
-                ? t('summary.reachedLine')
-                : t('summary.missedLine')}
-          </p>
+          <p className={styles.headline}>{headline}</p>
+          <p className={styles.muted}>{result}</p>
         </div>
+        {showChart && (
+          <SummaryChart
+            path={path}
+            startsOn={station.startsOn}
+            rtl={i18n.dir(i18n.language) === 'rtl'}
+            label={[headline, goalLabel, result].filter(Boolean).join(' ')}
+            goalLabel={goalLabel}
+            edges={[dayMonth(station.startsOn), dayMonth(addDays(station.startsOn, days - 1))]}
+          />
+        )}
       </section>
 
-      <dl className={styles.stats} style={{ gridArea: 'stats' }}>
-        <div className={styles.stat}>
-          <dt>{t('summary.sessions')}</dt>
-          <dd>
-            <span className={`num ${styles.big}`}>{number(logs.length)}</span>
-            {plan > 0 && <span className={styles.of}>{t('summary.sessionsOf', { plan })}</span>}
-          </dd>
-        </div>
-        <div className={styles.stat}>
-          <dt>{t('summary.hours')}</dt>
-          <dd>
-            <span className={`num ${styles.big}`}>{number(minutes / 60, 1)}</span>
-            {hoursPlanned > 0 && (
-              <span className={styles.of}>
-                {t('summary.hoursOf', { plan: number(hoursPlanned, 1) })}
-              </span>
-            )}
-          </dd>
-        </div>
-        <div className={styles.stat}>
-          <dt>{t('summary.days')}</dt>
-          <dd>
-            <span className={`num ${styles.big}`}>{number(days)}</span>
-            <span className={styles.of}>
-              {t('summary.daysOf', { total: daysInMonth(station.startsOn) })}
-            </span>
-          </dd>
-        </div>
-        {measured && (
-          <div className={styles.stat}>
-            <dt>{t('summary.best')}</dt>
-            <dd>
-              <span className={`num ${styles.big}`}>{best == null ? '–' : show(best)}</span>
-              {station.target != null && (
-                <span className={styles.of}>
-                  {t('summary.target', { target: show(station.target) })}
-                </span>
-              )}
-            </dd>
-          </div>
-        )}
-      </dl>
-
       <section
-        className={`${styles.card} ${styles.weeks}`}
-        style={{ gridArea: 'weeks' }}
-        aria-labelledby="weeks-title"
+        className={styles.card}
+        style={{ gridArea: 'weather' }}
+        aria-labelledby="weather-title"
       >
-        <h2 id="weeks-title" className={styles.cardTitle}>
-          {t('summary.weeksTitle')}
+        <h2 id="weather-title" className={styles.cardTitle}>
+          {t('summary.weatherTitle')}
         </h2>
         {checkins.length === 0 ? (
           <p className={styles.muted}>{t('summary.noCheckins')}</p>
         ) : (
-          <ol className={styles.weekList}>
-            {checkins.map((week) => {
-              const feeling = FEELINGS[week.feeling - 1] ?? 'okay';
-              const helped = splitNotes(week.helped);
-              const hindered = splitNotes(week.hindered);
-              return (
-                <li key={week.weekStartsOn} className={styles.week}>
-                  <span className={styles.weather} data-feeling={feeling} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      {WEATHER[week.feeling - 1]}
-                    </svg>
-                  </span>
-                  <div className={styles.weekText}>
-                    <p className={styles.weekHead}>
-                      <span className={styles.range}>
-                        {t('checkin.range', {
-                          from: formatDay(week.weekStartsOn, i18n.language, {
-                            day: 'numeric',
-                            month: 'short',
-                          }),
-                          to: formatDay(addDays(week.weekStartsOn, 6), i18n.language, {
-                            day: 'numeric',
-                            month: 'short',
-                          }),
-                        })}
-                      </span>
-                      <b>{t(`checkin.feel.${feeling}`)}</b>
-                    </p>
-                    {helped.length > 0 && (
-                      <p className={styles.notes}>
-                        <span className={styles.notesLabel}>{t('summary.helped')}</span>
-                        {helped.join(' · ')}
-                      </p>
-                    )}
-                    {hindered.length > 0 && (
-                      <p className={styles.notes}>
-                        <span className={styles.notesLabel}>{t('summary.hindered')}</span>
-                        {hindered.join(' · ')}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <>
+            <ol className={styles.weekList} style={{ '--weeks': checkins.length } as CSSProperties}>
+              {checkins.map((week) => {
+                const feeling = FEELINGS[week.feeling - 1] ?? 'okay';
+                return (
+                  <li key={week.weekStartsOn} className={styles.week}>
+                    <span className={styles.sky} data-feeling={feeling} aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        {WEATHER[week.feeling - 1]}
+                      </svg>
+                    </span>
+                    <b className={styles.feeling}>{t(`checkin.feel.${feeling}`)}</b>
+                    <span className={`${styles.range} ${styles.rangeLong}`}>
+                      {range(week.weekStartsOn)}
+                    </span>
+                    <span className={`${styles.range} ${styles.rangeShort}`} aria-hidden="true">
+                      {formatDay(week.weekStartsOn, i18n.language, {
+                        day: 'numeric',
+                        month: 'numeric',
+                      })}
+                    </span>
+                    <div className={styles.weekNotes}>
+                      {notesOf(splitNotes(week.helped), splitNotes(week.hindered))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            {withNotes.length > 0 && (
+              <ul className={styles.noteList}>
+                {withNotes.map(({ week, helped, hindered }) => (
+                  <li key={week.weekStartsOn} className={styles.noteItem}>
+                    <span className={styles.range}>{range(week.weekStartsOn)}</span>
+                    {notesOf(helped, hindered)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </section>
 
-      <section className={`${styles.card} ${styles.end}`} style={{ gridArea: 'end' }}>
+      <section className={styles.card} style={{ gridArea: 'end' }}>
         <p className={styles.closing}>{t(`summary.closing.${reached ? 'reached' : 'missed'}`)}</p>
         <div className={styles.actions}>
           {next && next.startsOn <= today ? (
@@ -293,6 +353,42 @@ function Summary({
           </Link>
         </div>
       </section>
+    </div>
+  );
+}
+
+// One of the month's numbers: it counts up, with a bar that fills against the plan.
+function Stat({
+  index,
+  label,
+  value,
+  format,
+  of,
+  share,
+}: {
+  index: number;
+  label: string;
+  value: number;
+  format: (value: number) => string;
+  of: string | null;
+  share: number | null;
+}) {
+  const shown = useCountUp(value, index * STAGGER_MS);
+  return (
+    <div className={styles.stat}>
+      <dt>{label}</dt>
+      <dd>
+        <span className={`num ${styles.big}`}>{format(shown)}</span>
+        {of && <span className={styles.of}>{of}</span>}
+        {share != null && (
+          <span
+            className={styles.bar}
+            data-full={share >= 1 || undefined}
+            style={{ '--share': Math.min(1, share) } as CSSProperties}
+            aria-hidden="true"
+          />
+        )}
+      </dd>
     </div>
   );
 }
