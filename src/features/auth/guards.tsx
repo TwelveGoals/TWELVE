@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from 'react-router';
 import { paths } from '@/app/paths';
 import { useOnboarding } from '@/features/onboarding/onboarding';
+import { useClosedAccount } from './account';
 import { useSession } from './session';
 import { useTermsStatus } from './terms';
 
@@ -10,6 +11,7 @@ import { useTermsStatus } from './terms';
 // Undefined while loading. Flow order: complete account, story, tour, profile, home (#30, #36).
 function useAccess() {
   const { data: session, isPending } = useSession();
+  const closed = useClosedAccount(session);
   const terms = useTermsStatus(session);
   const onboarding = useOnboarding(session);
 
@@ -17,6 +19,9 @@ function useAccess() {
   if (!session) return 'signed-out';
   // Staging and production require email confirmation, so this only guards a config change.
   if (!session.user.email_confirmed_at) return 'unverified';
+  // A closed account sees only the restore screen (#122). If the check fails, the app opens as usual.
+  if (closed.isPending) return undefined;
+  if (closed.data) return 'closed';
   if (terms.isPending) return undefined;
   // If the check fails, the complete-account screen shows the error when the user tries again.
   if (!terms.data?.accepted) return 'needs-terms';
@@ -36,6 +41,7 @@ export function RequireAuth() {
   if (access === undefined) return null;
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'closed') return <Navigate to={paths.accountClosed} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   if (access === 'needs-story') return <Navigate to={paths.story} replace />;
   if (access === 'needs-tour') return <Navigate to={paths.tour} replace />;
@@ -50,6 +56,7 @@ export function RequireTermsPending() {
   if (access === undefined) return null;
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'closed') return <Navigate to={paths.accountClosed} replace />;
   if (access !== 'needs-terms') return <Navigate to={paths.home} replace />;
   return <Outlet />;
 }
@@ -62,6 +69,7 @@ export function RequireStoryAccess() {
   if (access === undefined) return null;
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'closed') return <Navigate to={paths.accountClosed} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   return <Outlet />;
 }
@@ -73,6 +81,7 @@ export function RequireTourAccess() {
   if (access === undefined) return null;
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'closed') return <Navigate to={paths.accountClosed} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   if (access === 'needs-story') return <Navigate to={paths.story} replace />;
   return <Outlet />;
@@ -85,12 +94,24 @@ export function RequireProfilePending() {
   if (access === undefined) return null;
   if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
   if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access === 'closed') return <Navigate to={paths.accountClosed} replace />;
   if (access === 'needs-terms') return <Navigate to={paths.completeAccount} replace />;
   if (access === 'needs-story') return <Navigate to={paths.story} replace />;
   if (access === 'needs-tour') return <Navigate to={paths.tour} replace />;
   // Done: on to journey setup, the next step after the profile (decision of 10.11). Setup itself
   // sends a user whose journey has begun to the journey page.
   if (access === 'ready') return <Navigate to={paths.journeySetup} replace />;
+  return <Outlet />;
+}
+
+// The restore screen (#122): only while the account is closed.
+export function RequireClosed() {
+  const access = useAccess();
+
+  if (access === undefined) return null;
+  if (access === 'signed-out') return <Navigate to={paths.signIn} replace />;
+  if (access === 'unverified') return <Navigate to={paths.verifyEmail} replace />;
+  if (access !== 'closed') return <Navigate to={paths.home} replace />;
   return <Outlet />;
 }
 

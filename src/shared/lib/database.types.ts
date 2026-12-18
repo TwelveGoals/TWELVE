@@ -511,6 +511,7 @@ export type Database = {
     }
     Functions: {
       app_now: { Args: Record<PropertyKey, never>; Returns: string }
+      close_account: { Args: Record<PropertyKey, never>; Returns: string }
       goal_availability: {
         Args: {
           audience_size: number
@@ -524,6 +525,7 @@ export type Database = {
         Returns: Json
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      restore_account: { Args: Record<PropertyKey, never>; Returns: boolean }
       mark_notifications_read: {
         Args: Record<PropertyKey, never>
         Returns: number

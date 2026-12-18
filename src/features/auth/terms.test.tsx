@@ -19,7 +19,7 @@ describe('the terms page (#100)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Terms of Use and Privacy Policy',
     );
-    expect(screen.getByText('Last updated: December 3, 2026')).toBeInTheDocument();
+    expect(screen.getByText('Last updated: December 17, 2026')).toBeInTheDocument();
     const terms = screen.getByRole('region', { name: 'Terms of use' });
     const privacy = screen.getByRole('region', { name: 'Privacy policy' });
     expect(within(terms).getAllByRole('heading', { level: 3 })).toHaveLength(12);

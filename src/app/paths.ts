@@ -21,4 +21,5 @@ export const paths = {
   tour: '/tour',
   profileSetup: '/profile-setup',
   terms: '/terms',
+  accountClosed: '/account-closed',
 } as const;

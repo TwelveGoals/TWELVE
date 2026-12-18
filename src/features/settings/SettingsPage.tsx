@@ -15,6 +15,7 @@ import { Icon, type IconName } from '@/shared/ui/Icon';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { saveAddress, useSavedAddress } from './addressSync';
+import { CloseAccount } from './CloseAccount';
 import { savePrivacy, saveLanguage, useSettingsProfile } from './settings';
 import styles from './SettingsPage.module.css';
 
@@ -73,6 +74,7 @@ export function SettingsPage() {
           <div className={styles.row}>
             <SignOutButton />
           </div>
+          <CloseAccount />
         </Card>
 
         <div className={styles.slot}>
