@@ -893,7 +893,31 @@
     },
     "notifications": {
       "title": "Notifications",
-      "text": "Every notification arrives in the bell. Phone notifications are coming soon."
+      "text": "Every notification arrives in the bell. They can also come to this device.",
+      "phone": {
+        "title": "Notifications on this device",
+        "on": "On. What comes here is below.",
+        "off": "Off. Everything stays in the bell.",
+        "unavailable": "This browser can't show notifications. Try Chrome, Edge, Firefox or Safari.",
+        "blocked": "Notifications for Twelve are blocked in this browser. Allow them in the site settings (the lock next to the address), then turn this on.",
+        "install": "On iPhone and iPad, notifications work once Twelve is on the home screen (iOS 16.4 and up):",
+        "steps": {
+          "share": "Tap Share at the bottom of Safari.",
+          "add": "Choose \"Add to Home Screen\".",
+          "open": "Open Twelve from the home screen and turn this on there."
+        },
+        "kindsTitle": "What comes to this device",
+        "kinds": {
+          "reminders": "Reminders",
+          "remindersHint": "Before an empty month, and to log on time at the month's end.",
+          "checkin": "Weekly check-in",
+          "checkinHint": "When this week's check-in opens.",
+          "summary": "Month summary",
+          "summaryHint": "When a month's summary is ready.",
+          "admin": "Skill suggestions",
+          "adminHint": "When someone suggests a new skill (admins)."
+        }
+      }
     },
     "account": {
       "title": "Account"
@@ -1002,6 +1026,16 @@
       "showHandled_two": "Show {{count}} handled",
       "showHandled_other": "Show {{count}} handled",
       "hideHandled": "Hide handled"
+    }
+  },
+  "push": {
+    "prompt": {
+      "title": "A reminder on your phone?",
+      "text": "A few days before the month ends, so no session goes unlogged, and before a month without a goal. Nothing else unless you choose it in settings.",
+      "install": "On iPhone, first add Twelve to the home screen:",
+      "allow": "Yes, remind me",
+      "later": "Not now",
+      "done": "Done. Reminders will come to this device."
     }
   }
 }

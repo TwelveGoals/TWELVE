@@ -1,5 +1,6 @@
 import { useQuery, type QueryClient } from '@tanstack/react-query';
 import type { Session } from '@supabase/supabase-js';
+import { PUSH_KINDS, type PushKind } from '@/features/notifications/push';
 import type { Language } from '@/shared/lib/i18n';
 import { supabase } from '@/shared/lib/supabase';
 
@@ -7,7 +8,12 @@ import { supabase } from '@/shared/lib/supabase';
 // small "Saved". Light or dark is saved by its own sync (themeSync), the form of address by
 // addressSync; this file holds the profile card's details, privacy and the language.
 
-export type SettingsProfile = { username: string | null; isPrivate: boolean };
+export type SettingsProfile = {
+  username: string | null;
+  isPrivate: boolean;
+  // Which notifications also go to the phone (#73).
+  pushKinds: PushKind[];
+};
 
 export function settingsKey(userId: string | undefined) {
   return ['profile', userId, 'settings'] as const;
@@ -21,10 +27,15 @@ export function useSettingsProfile(session: Session | null | undefined) {
     queryFn: async (): Promise<SettingsProfile> => {
       const { data, error } = await supabase
         .from('profiles')
-        .select('username, is_private')
+        .select('username, is_private, push_types')
         .eq('id', userId!);
       if (error) throw error;
-      return { username: data[0]?.username ?? null, isPrivate: data[0]?.is_private ?? true };
+      const kinds = data[0]?.push_types ?? ['reminders'];
+      return {
+        username: data[0]?.username ?? null,
+        isPrivate: data[0]?.is_private ?? true,
+        pushKinds: PUSH_KINDS.filter((kind) => kinds.includes(kind)),
+      };
     },
   });
 }
@@ -38,6 +49,13 @@ export async function savePrivacy(queryClient: QueryClient, userId: string, isPr
   queryClient.setQueryData<SettingsProfile>(
     settingsKey(userId),
     (profile) => profile && { ...profile, isPrivate },
+  );
+}
+
+export function setPushKinds(queryClient: QueryClient, userId: string, pushKinds: PushKind[]) {
+  queryClient.setQueryData<SettingsProfile>(
+    settingsKey(userId),
+    (profile) => profile && { ...profile, pushKinds },
   );
 }
 
