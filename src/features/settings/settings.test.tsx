@@ -40,7 +40,9 @@ vi.mock('@/shared/lib/supabase', () => ({
       select: () => ({
         eq: () =>
           Promise.resolve({
-            data: [{ username: 'maya', is_private: true, addressed_as: null }],
+            data: [
+              { username: 'maya', is_private: true, addressed_as: null, push_types: ['reminders'] },
+            ],
             error: null,
           }),
       }),
@@ -85,9 +87,13 @@ describe('settings (#121)', () => {
     expect(screen.getByText('Month 2 of 12')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Every notification arrives in the bell. Phone notifications are coming soon.',
+        'Every notification arrives in the bell. They can also come to this device.',
       ),
     ).toBeInTheDocument();
+    // jsdom has no push: the switch stays, with the reason (#73).
+    expect(
+      await screen.findByRole('switch', { name: /Notifications on this device/ }),
+    ).toHaveAccessibleDescription(/This browser can't show notifications/);
   });
 
   it('changes the form of address at once, with a bubble that says how it sounds', async () => {

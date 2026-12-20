@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
+import { PushPrompt } from '@/features/notifications/PushPrompt';
 import { hasJourneyStarted, startOfDay } from '@/domain/journeyStart';
 import { useAppNow } from '@/shared/lib/clock';
 import { Icon, type IconName } from '@/shared/ui/Icon';
@@ -33,6 +34,7 @@ import styles from './ConfirmStep.module.css';
 //   can change it after, not even the app's admins, sits right above the button.
 // - "I'm in" switch, then "Confirm. It locks on <date>" (wording of 13.11: the lock is on the 1st). After it: a burst of color and "You're on your way".
 // - Reduced motion: the same screens, still.
+// - Right after locking, phone reminders are offered once (#73), where the device can take them.
 export function ConfirmStepPage() {
   const { t } = useTranslation();
   const appNow = useAppNow();
@@ -197,6 +199,7 @@ function Confirm({ journey, library, timeZone }: ConfirmProps) {
         {ring}
         <p className={styles.wordsLine}>{words}</p>
         {chips}
+        {justLocked && <PushPrompt />}
         <Link to={paths.home} className={styles.cta}>
           {t('journeySetup.confirm.done.home')}
         </Link>

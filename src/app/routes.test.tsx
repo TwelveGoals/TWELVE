@@ -187,7 +187,8 @@ describe('access', () => {
     });
     const router = renderAt(paths.settings);
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
-    expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+    // First this device stops getting phone notifications (#73).
+    await waitFor(() => expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: 'local' }));
     expect(await findTitle('Sign in')).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.signIn);
   });

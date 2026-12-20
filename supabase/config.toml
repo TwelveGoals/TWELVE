@@ -428,3 +428,8 @@ enabled = true
 # user's token, so Supabase's JWT check is off and the function checks the secret itself.
 [functions.account-email]
 verify_jwt = false
+
+# Phone notifications (#73): called only by the database, which sends a shared secret instead of a
+# user's token.
+[functions.push]
+verify_jwt = false

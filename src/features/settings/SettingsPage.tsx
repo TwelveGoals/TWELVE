@@ -8,6 +8,7 @@ import { useAdminData, useIsAdmin } from '@/features/admin/admin';
 import { useSession } from '@/features/auth/session';
 import { SignOutButton } from '@/features/auth/SignOutButton';
 import { FeedbackCard } from '@/features/feedback/FeedbackCard';
+import { PhoneNotifications } from '@/features/notifications/PhoneNotifications';
 import { useJourneyStatus } from '@/features/journey/journeySetup';
 import { type TimelineStation, useJourneyTimeline } from '@/features/journey/journeyTimeline';
 import { StationsRing } from '@/features/journey/StationsRing';
@@ -20,7 +21,7 @@ import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { saveAddress, useSavedAddress } from './addressSync';
 import { CloseAccount } from './CloseAccount';
-import { savePrivacy, saveLanguage, useSettingsProfile } from './settings';
+import { savePrivacy, saveLanguage, setPushKinds, useSettingsProfile } from './settings';
 import styles from './SettingsPage.module.css';
 
 // Settings (#121, decisions of 15.12, Miri, option A of a demo): glass cards by topic under a card
@@ -33,6 +34,8 @@ export function SettingsPage() {
   const queryClient = useQueryClient();
   const [note, setNote] = useState<'saved' | 'failed' | null>(null);
   const userId = session?.user.id;
+  const { data: profile } = useSettingsProfile(session);
+  const { data: isAdmin } = useIsAdmin(session);
 
   useEffect(() => {
     if (!note) return;
@@ -66,6 +69,16 @@ export function SettingsPage() {
 
         <Card icon="bell" title={t('settings.notifications.title')}>
           <p className={styles.muted}>{t('settings.notifications.text')}</p>
+          {userId && profile && (
+            <PhoneNotifications
+              userId={userId}
+              kinds={profile.pushKinds}
+              isAdmin={isAdmin === true}
+              onKinds={(kinds) => setPushKinds(queryClient, userId, kinds)}
+              onSaved={() => setNote('saved')}
+              onFailed={() => setNote('failed')}
+            />
+          )}
         </Card>
 
         <Card icon="lock" title={t('settings.privacy.title')}>
