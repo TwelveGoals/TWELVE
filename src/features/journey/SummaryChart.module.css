@@ -1,0 +1,130 @@
+/* The road to the goal (#136): a line over the month's days, or the month's days for done-or-not. */
+
+.figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  height: 100%;
+  min-height: 200px;
+  margin: 0;
+}
+
+.plot {
+  position: relative;
+  min-height: 170px;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.goal {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.goalText {
+  fill: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+.line {
+  fill: none;
+  stroke: var(--cat, var(--brand));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 1.1s ease-out both;
+}
+
+.point {
+  fill: var(--surface);
+  stroke: var(--cat, var(--brand));
+  stroke-width: 2;
+}
+
+/* The day the goal was reached: a circle that pops once the line gets there. */
+.reached {
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reachedHalo {
+  fill: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.reachedDot {
+  fill: var(--accent);
+  stroke: var(--on-brand);
+  stroke-width: 2.5;
+}
+
+.edges {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+/* Done or not: a small calendar, weeks from Sunday. */
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 36px));
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--r-xs);
+  background: var(--glass-strong);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.day[data-state='practised'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: var(--fw-bold);
+}
+
+.day[data-state='done'] {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+}
+
+.day svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .reached,
+  .day[data-state='done'] {
+    animation: none;
+  }
+}

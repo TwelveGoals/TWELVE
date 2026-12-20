@@ -841,10 +841,6 @@
     "title": "סיכום החודש",
     "open": "סיכום החודש",
     "kicker": "חודש {{index}} · {{month}}",
-    "states": {
-      "reached": "הושג",
-      "missed": "לא הושג"
-    },
     "reachedOn": "היעד הושג ב-{{date}}.",
     "reachedLine": "היעד הושג.",
     "missedLine": "הפעם היעד לא הושג.",
@@ -854,9 +850,6 @@
     "hoursOf": "מתוך {{plan}} מתוכננות",
     "days": "ימי תרגול",
     "daysOf": "מתוך {{total}}",
-    "best": "התוצאה הטובה ביותר",
-    "target": "היעד: {{target}}",
-    "weeksTitle": "שבוע אחרי שבוע",
     "noCheckins": "לא היו צ'ק-אינים שבועיים בחודש הזה.",
     "helped": "מה עזר:",
     "hindered": "מה הפריע:",
@@ -866,7 +859,24 @@
     },
     "toMonth": "ממשיכים ל{{month}}",
     "toJourney": "לכל המסע",
-    "notReady": "הסיכום של החודש הזה עוד לא מוכן. הוא מוכן כשהחודש נגמר והתוצאה שלו נקבעת."
+    "notReady": "הסיכום של החודש הזה עוד לא מוכן. הוא מוכן כשהחודש נגמר והתוצאה שלו נקבעת.",
+    "hero": {
+      "reached": "הושג!",
+      "missed": "לא הפעם",
+      "numbers": "יעד {{target}} · בפועל {{best}}",
+      "target": "יעד {{target}}",
+      "doneOn": "בוצע ב-{{date}}"
+    },
+    "path": {
+      "title": "הדרך אל היעד",
+      "fromTo": "מ-{{from}} ל-{{to}}.",
+      "one": "תוצאה אחת: {{value}}.",
+      "none": "החודש לא נרשמו תוצאות.",
+      "streak": "{{count}} מתוך {{target}}.",
+      "days": "ימי תרגול: {{count}}.",
+      "goal": "יעד {{target}}"
+    },
+    "weatherTitle": "מזג האוויר של החודש"
   },
   "milestones": {
     "soon": {

@@ -1,26 +1,35 @@
-/* The month summary (#120). Phone: one column. Tablet (640): the ring beside the month, the
-   numbers four in a row. Desktop (1024): the month and its numbers beside the weeks. */
+/* The month summary (#136, option D). Phone and tablet: one column, the moment, the numbers, the
+   road to the goal, the month's weather and the way on. Desktop (1024): the moment and the numbers
+   beside the chart, then the weather across, then the way on. Cards keep their own height; only
+   the chart stretches to the column beside it, and its plot fills that height. */
 
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'hero'
-    'stats'
-    'weeks'
+    'main'
+    'path'
+    'weather'
     'end';
   gap: var(--card-gap);
   align-items: start;
 }
 
+/* The moment and its numbers stay together, whatever the chart beside them does. */
+.main {
+  display: grid;
+  gap: var(--card-gap);
+  align-content: start;
+  min-width: 0;
+}
+
 @container app (min-width: 1024px) {
   .page {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      'hero weeks'
-      'stats weeks'
-      'end weeks';
-    column-gap: var(--sp-8);
+      'main path'
+      'weather weather'
+      'end end';
   }
 }
 
@@ -77,34 +86,30 @@
 }
 
 .title {
-  font-size: var(--fs-title);
+  font-size: var(--fs-heading);
   font-weight: var(--fw-heavy);
   line-height: var(--lh-heading);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  padding: var(--sp-1) var(--sp-4);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-bold);
+.verdict {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-heavy);
+  line-height: 1.1;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.chip[data-state='reached'] {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.chip[data-state='missed'] {
-  background: var(--warn-soft);
+.hero[data-state='missed'] .verdict {
+  background: none;
   color: var(--warn-ink);
 }
 
-.chip svg {
-  width: 14px;
-  height: 14px;
+.numbers {
+  color: var(--muted);
+  font-weight: var(--fw-bold);
+  unicode-bidi: isolate;
 }
 
 .goal {
@@ -117,27 +122,13 @@
   color: var(--muted);
 }
 
-/* The 12 stations, small. */
-
-/* The numbers: two by two on a phone, four in a row from a tablet, two by two beside the weeks. */
+/* The numbers: three in a row, each with a bar against the plan. */
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--card-gap);
   margin: 0;
-}
-
-@container app (min-width: 640px) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@container app (min-width: 1024px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .stat {
@@ -145,7 +136,7 @@
   gap: var(--sp-2);
   align-content: start;
   min-width: 0;
-  padding: var(--sp-6);
+  padding: var(--sp-5);
   border: 1px solid var(--glass-line);
   border-radius: var(--r-tile);
   background: var(--glass);
@@ -177,7 +168,60 @@
   font-size: var(--fs-caption);
 }
 
-/* Week by week. */
+.bar {
+  display: block;
+  height: 6px;
+  margin-block-start: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--glass-line);
+  overflow: hidden;
+}
+
+.bar::after {
+  content: '';
+  display: block;
+  width: calc(var(--share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cat, var(--brand));
+  animation: fill var(--dur-count) ease-out both;
+}
+
+.bar[data-full]::after {
+  background: var(--accent);
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+/* The road to the goal: its words on top, the chart filling the rest. */
+
+.path {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+@container app (min-width: 1024px) {
+  .path {
+    align-self: stretch;
+  }
+}
+
+.pathHead {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.headline {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  unicode-bidi: isolate;
+}
+
+/* The month's weather: each week as a small sky. On a phone and a tablet the skies sit in a row and
+   her words follow below; on a desktop each week holds its own words. */
 
 .cardTitle {
   font-size: var(--fs-heading);
@@ -186,7 +230,8 @@
 
 .weekList {
   display: grid;
-  gap: var(--sp-3);
+  grid-template-columns: repeat(var(--weeks, 4), minmax(0, 1fr));
+  gap: var(--sp-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -194,33 +239,34 @@
 
 .week {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-items: start;
-  padding: var(--sp-5);
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-2);
   border-radius: var(--r-md);
   background: var(--glass-strong);
+  text-align: center;
 }
 
-.weather {
+.sky {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-icon);
   background: var(--brand-soft);
   color: var(--brand-ink);
 }
 
-.weather[data-feeling='good'],
-.weather[data-feeling='great'] {
+.sky[data-feeling='good'],
+.sky[data-feeling='great'] {
   background: var(--accent-soft);
   color: var(--accent-ink);
 }
 
-.weather svg {
-  width: 24px;
-  height: 24px;
+.sky svg {
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -228,17 +274,8 @@
   stroke-linejoin: round;
 }
 
-.weekText {
-  display: grid;
-  gap: var(--sp-1);
-  min-width: 0;
-}
-
-.weekHead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-3);
-  align-items: baseline;
+.feeling {
+  font-size: var(--fs-body-strong);
 }
 
 .range {
@@ -247,8 +284,56 @@
   unicode-bidi: isolate;
 }
 
+.weekNotes,
+.rangeLong {
+  display: none;
+}
+
+.noteList {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteItem {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+@container app (min-width: 1024px) {
+  .weekList {
+    gap: var(--sp-3);
+  }
+
+  .rangeShort {
+    display: none;
+  }
+
+  .rangeLong {
+    display: inline;
+  }
+
+  .week {
+    justify-items: start;
+    padding: var(--sp-5);
+    text-align: start;
+  }
+
+  .weekNotes {
+    display: grid;
+    gap: var(--sp-1);
+    margin-block-start: var(--sp-2);
+  }
+
+  .noteList {
+    display: none;
+  }
+}
+
 .notes {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .notesLabel {
@@ -301,4 +386,10 @@
 .secondary:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    animation: none;
+  }
 }
