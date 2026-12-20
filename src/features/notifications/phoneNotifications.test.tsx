@@ -10,6 +10,10 @@ import { PushPrompt } from './PushPrompt';
 let state: PushState;
 const saved: PushKind[][] = [];
 
+// The real ./push is spread in below; it imports the Supabase client, which needs env values CI
+// does not have.
+vi.mock('@/shared/lib/supabase', () => ({ supabase: {} }));
+
 vi.mock('./push', async (original) => ({
   ...(await original<typeof Push>()),
   pushState: () => Promise.resolve(state),
