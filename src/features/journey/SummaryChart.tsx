@@ -112,11 +112,13 @@ function Line({
           focusable="false"
         >
           <line className={styles.goal} x1={PAD.side} x2={width - PAD.side} y1={goalY} y2={goalY} />
+          {/* At the month's first day, inside the plot. In RTL, "start" is the text's right end,
+              so one anchor keeps the label inside in both directions. */}
           <text
             className={styles.goalText}
-            x={rtl ? PAD.side : width - PAD.side}
+            x={rtl ? width - PAD.side : PAD.side}
             y={goalY - 6}
-            textAnchor={rtl ? 'start' : 'end'}
+            textAnchor="start"
           >
             {goalLabel}
           </text>
