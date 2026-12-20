@@ -52,7 +52,7 @@ export function SettingsPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-layout="wide">
       <PageHeader title={t('nav.settings')} />
       <div className={styles.cards}>
         <JourneyCard />

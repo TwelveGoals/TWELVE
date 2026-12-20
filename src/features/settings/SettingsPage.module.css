@@ -4,8 +4,6 @@
 .page {
   display: grid;
   gap: var(--card-gap);
-  max-width: 960px;
-  margin-inline: auto;
 }
 
 .page > header {
