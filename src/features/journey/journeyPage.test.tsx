@@ -162,13 +162,13 @@ describe('the journey page (#72)', () => {
   it('shows the 12 months, this month opened', async () => {
     const list = await stations();
     expect(within(list).getAllByRole('button')).toHaveLength(12);
-    expect(within(list).getByRole('button', { name: 'December: This month' })).toHaveAttribute(
+    expect(within(list).getByRole('button', { name: /^Dec\b.*, This month$/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(within(list).getByRole('button', { name: 'January: Planned' })).toBeInTheDocument();
+    expect(within(list).getByRole('button', { name: /^Jan\b.*, Planned$/ })).toBeInTheDocument();
     expect(
-      within(list).getByRole('button', { name: 'February: Not chosen yet' }),
+      within(list).getByRole('button', { name: /^Feb\b.*, Not chosen yet$/ }),
     ).toBeInTheDocument();
     expect(screen.getByText('0 months done · 0 goals reached')).toBeInTheDocument();
   });
@@ -207,7 +207,7 @@ describe('the journey page (#72)', () => {
 
   it('a future month without a challenge says it is chosen later', async () => {
     fireEvent.click(
-      within(await stations()).getByRole('button', { name: 'February: Not chosen yet' }),
+      within(await stations()).getByRole('button', { name: /^Feb\b.*, Not chosen yet$/ }),
     );
     expect(screen.getByText('The challenge for this month is chosen later.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /February 1:/ })).not.toBeInTheDocument();
@@ -217,8 +217,8 @@ describe('the journey page (#72)', () => {
     seed([month(1, { ...december, result: 'reached' }), month(2, { skill_id: 's-running' })]);
     at('2027-01-05T10:00:00Z');
     const list = await stations();
-    expect(within(list).getByRole('button', { name: 'December: Reached' })).toBeInTheDocument();
-    expect(within(list).getByRole('button', { name: 'January: Empty month' })).toHaveAttribute(
+    expect(within(list).getByRole('button', { name: /^Dec\b.*, Reached$/ })).toBeInTheDocument();
+    expect(within(list).getByRole('button', { name: /^Jan\b.*, Empty month$/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -241,7 +241,7 @@ describe('the journey page (#72)', () => {
   it('is in Hebrew too', async () => {
     await i18n.changeLanguage('he');
     const list = await stations('12 החודשים');
-    expect(within(list).getByRole('button', { name: 'דצמבר: החודש' })).toBeInTheDocument();
+    expect(within(list).getByRole('button', { name: /^דצמ.*, החודש$/ })).toBeInTheDocument();
     expect(screen.getByText('בתהליך. כל אימון נחשב.')).toBeInTheDocument();
   });
 });

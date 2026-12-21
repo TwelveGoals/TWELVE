@@ -635,7 +635,6 @@
       "reached_one": "1 goal reached",
       "reached_other": "{{count}} goals reached",
       "stations": "The 12 months",
-      "stationLabel": "{{month}}: {{state}}",
       "states": {
         "reached": "Reached",
         "missed": "Not reached",

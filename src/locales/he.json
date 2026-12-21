@@ -635,7 +635,6 @@
       "reached_one": "יעד אחד הושג",
       "reached_other": "{{count}} יעדים הושגו",
       "stations": "12 החודשים",
-      "stationLabel": "{{month}}: {{state}}",
       "states": {
         "reached": "הושג",
         "missed": "לא הושג",

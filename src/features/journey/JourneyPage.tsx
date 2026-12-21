@@ -95,7 +95,6 @@ export function JourneyPage() {
             {timeline.map((s) => {
               const state = states.get(s.monthIndex)!;
               const skill = library.skills.find((k) => k.id === s.skillId);
-              const name = monthName(s.startsOn, language, 'long');
               return (
                 <li key={s.monthIndex}>
                   <button
@@ -103,21 +102,20 @@ export function JourneyPage() {
                     className={styles.station}
                     data-state={state}
                     aria-pressed={s.monthIndex === opened}
-                    aria-label={t('journey.page.stationLabel', {
-                      month: name,
-                      state: t(`journey.page.states.${state}`),
-                    })}
                     onClick={() => setChosen(s.monthIndex)}
                   >
+                    {/* The name is the words on the button, then the state, so a voice user can
+                        say what they see (WCAG 2.5.3). */}
                     <span className={styles.dot} aria-hidden="true">
                       {state === 'reached' ? <Icon name="check" /> : s.monthIndex}
                     </span>
-                    <span className={styles.stationMonth} aria-hidden="true">
+                    <span className={styles.stationMonth}>
                       {monthName(s.startsOn, language, 'short')}
-                    </span>
-                    <span className={styles.stationSkill} aria-hidden="true">
+                    </span>{' '}
+                    <span className={styles.stationSkill}>
                       {skill ? localName(skill, language === 'he' ? 'he' : 'en') : ''}
                     </span>
+                    <span className={styles.srOnly}>, {t(`journey.page.states.${state}`)}</span>
                   </button>
                 </li>
               );
