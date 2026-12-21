@@ -52,53 +52,62 @@ export function SettingsPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-layout="wide">
       <PageHeader title={t('nav.settings')} />
+      {/* Three columns on desktop, each ending on one line; below that the columns melt away and
+          the cards flow on their own (#134). */}
       <div className={styles.cards}>
-        <JourneyCard />
-        <Card icon="palette" title={t('settings.look.title')}>
-          <LanguageSwitch onChange={(language) => userId && save(saveLanguage(userId, language))} />
-          <ThemeTiles onPick={() => setNote('saved')} />
-        </Card>
-
-        <Card icon="chat" title={t('settings.address.title')}>
-          <AddressChoice
-            onPick={(address) => userId && save(saveAddress(queryClient, userId, address))}
-          />
-        </Card>
-
-        <Card icon="bell" title={t('settings.notifications.title')}>
-          <p className={styles.muted}>{t('settings.notifications.text')}</p>
-          {userId && profile && (
-            <PhoneNotifications
-              userId={userId}
-              kinds={profile.pushKinds}
-              isAdmin={isAdmin === true}
-              onKinds={(kinds) => setPushKinds(queryClient, userId, kinds)}
-              onSaved={() => setNote('saved')}
-              onFailed={() => setNote('failed')}
+        <div className={styles.column}>
+          <JourneyCard />
+          <Card icon="palette" title={t('settings.look.title')}>
+            <LanguageSwitch
+              onChange={(language) => userId && save(saveLanguage(userId, language))}
             />
-          )}
-        </Card>
+            <ThemeTiles onPick={() => setNote('saved')} />
+          </Card>
 
-        <Card icon="lock" title={t('settings.privacy.title')}>
-          <PrivacyChoice
-            onPick={(isPrivate) => userId && save(savePrivacy(queryClient, userId, isPrivate))}
-          />
-        </Card>
-
-        <Card icon="user" title={t('settings.account.title')}>
-          <div className={styles.row}>
-            <SignOutButton />
-          </div>
-          <CloseAccount />
-        </Card>
-
-        <div className={styles.slot}>
-          <FeedbackCard />
+          <Card icon="chat" title={t('settings.address.title')}>
+            <AddressChoice
+              onPick={(address) => userId && save(saveAddress(queryClient, userId, address))}
+            />
+          </Card>
         </div>
 
-        <AdminCard />
+        <div className={styles.column}>
+          <Card icon="bell" title={t('settings.notifications.title')}>
+            <p className={styles.muted}>{t('settings.notifications.text')}</p>
+            {userId && profile && (
+              <PhoneNotifications
+                userId={userId}
+                kinds={profile.pushKinds}
+                isAdmin={isAdmin === true}
+                onKinds={(kinds) => setPushKinds(queryClient, userId, kinds)}
+                onSaved={() => setNote('saved')}
+                onFailed={() => setNote('failed')}
+              />
+            )}
+          </Card>
+
+          <Card icon="lock" title={t('settings.privacy.title')}>
+            <PrivacyChoice
+              onPick={(isPrivate) => userId && save(savePrivacy(queryClient, userId, isPrivate))}
+            />
+          </Card>
+
+          <Card icon="user" title={t('settings.account.title')}>
+            <div className={styles.row}>
+              <SignOutButton />
+            </div>
+            <CloseAccount />
+          </Card>
+        </div>
+
+        <div className={styles.column}>
+          <AdminCard />
+          <div className={`${styles.slot} ${styles.fill}`}>
+            <FeedbackCard />
+          </div>
+        </div>
       </div>
       <p className={styles.note} data-tone={note ?? undefined} role="status">
         {note === 'saved' && (
