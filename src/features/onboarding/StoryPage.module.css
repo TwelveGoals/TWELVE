@@ -134,7 +134,7 @@
 
 .hidden {
   background: transparent;
-  color: var(--faint);
+  color: var(--subtle);
   box-shadow: none;
   border: 1.5px dashed var(--line);
 }

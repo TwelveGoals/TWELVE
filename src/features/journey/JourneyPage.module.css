@@ -161,7 +161,7 @@
   border: 1.5px dashed var(--line);
   background: transparent;
   box-shadow: none;
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 /* This month breathes: "you are here" (as on home). */
@@ -242,7 +242,7 @@
 .icon[data-empty='true'] {
   border: 1.5px dashed var(--line);
   background: transparent;
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 .icon svg {
@@ -337,7 +337,7 @@
 
 .weekday {
   padding-block-end: 2px;
-  color: var(--faint);
+  color: var(--subtle);
   font-size: var(--fs-caption);
   text-align: center;
 }
@@ -377,7 +377,7 @@ button.day {
 }
 
 .day[data-kind='future'] {
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 .day[aria-pressed='true'] {

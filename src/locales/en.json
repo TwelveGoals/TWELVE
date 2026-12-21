@@ -4,6 +4,7 @@
   },
   "nav": {
     "main": "Main navigation",
+    "skip": "Skip to content",
     "home": "Home",
     "journey": "Journey",
     "milestones": "Milestones",

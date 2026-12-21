@@ -34,6 +34,9 @@
   --text: #15132b;
   --muted: #3e3a5c;
   --faint: #a49fc4; /* decorative only, never for readable text */
+  /* Text that sits back (days to come, months not chosen yet, small hints), still readable:
+     contrast 4.5 or more (Miri, 21.12, accessibility pass). */
+  --subtle: #6b6590;
 
   /* Brand */
   --brand: #5b3fd9;
@@ -243,6 +246,7 @@
     --text: #f4f2ff;
     --muted: #c3bde6;
     --faint: #5e5888;
+    --subtle: #9892c4;
     --brand-ink: #c9b8ff;
     --brand-soft: #2e2566;
     --accent: #06b6d4;
@@ -271,6 +275,7 @@
   --text: #f4f2ff;
   --muted: #c3bde6;
   --faint: #5e5888;
+  --subtle: #9892c4;
   --brand-ink: #c9b8ff;
   --brand-soft: #2e2566;
   --accent: #06b6d4;
