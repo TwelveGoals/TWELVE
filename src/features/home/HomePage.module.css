@@ -841,6 +841,45 @@
   align-self: start;
 }
 
+/* Tablet and desktop: an empty month has only the note, itself, last month and the 12 months. One
+   row for the two cards, so neither spans rows that stay empty, and the empty month fills it with
+   its words in the middle: no hole beside last month (#134). */
+@container app (min-width: 640px) {
+  .layout:has(> .empty):has(.previous) {
+    grid-template-areas:
+      'note note'
+      'month record'
+      'strip strip';
+  }
+
+  .layout:has(> .empty):not(:has(.previous)) {
+    grid-template-areas:
+      'month record'
+      'strip strip';
+  }
+
+  .layout > .empty {
+    display: grid;
+    align-self: stretch;
+    align-content: center;
+  }
+}
+
+@container app (min-width: 1024px) {
+  .layout:has(> .empty):has(.previous) {
+    grid-template-areas:
+      'note note note'
+      'month record record'
+      'strip strip strip';
+  }
+
+  .layout:has(> .empty):not(:has(.previous)) {
+    grid-template-areas:
+      'month record record'
+      'strip strip strip';
+  }
+}
+
 .lastGoal {
   font-weight: var(--fw-semibold);
   line-height: var(--lh-subheading);

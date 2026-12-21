@@ -200,7 +200,11 @@ function Summary({
   );
 
   return (
-    <div className={styles.page} style={categoryColors(library, station.skillId)}>
+    <div
+      className={styles.page}
+      style={categoryColors(library, station.skillId)}
+      data-layout="wide"
+    >
       <div className={styles.main} style={{ gridArea: 'main' }}>
         <section
           className={`${styles.card} ${styles.hero}`}
