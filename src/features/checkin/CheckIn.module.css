@@ -302,7 +302,7 @@
 }
 
 .hint {
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 @keyframes swap {
