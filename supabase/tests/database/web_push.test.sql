@@ -33,27 +33,27 @@ select lives_ok($$update public.profiles set push_types = '{reminders,checkin}'
 select throws_ok($$update public.profiles set push_types = '{chat}'
   where id = '00000000-0000-0000-0000-00000000000a'$$, '23514', null, 'only known kinds');
 
-select lives_ok($$select public.save_push_subscription('https://push.example/ana-phone', 'p1', 'a1')$$,
+select lives_ok($$select public.save_push_subscription('https://fcm.googleapis.com/fcm/send/ana-phone', 'p1', 'a1')$$,
   'Ana allows it on her phone');
-select lives_ok($$select public.save_push_subscription('https://push.example/ana-phone', 'p2', 'a2')$$,
+select lives_ok($$select public.save_push_subscription('https://fcm.googleapis.com/fcm/send/ana-phone', 'p2', 'a2')$$,
   'allowing again on the same phone');
 select is((select count(*)::int from public.push_subscriptions), 1, 'keeps one row per device');
 select is((select p256dh from public.push_subscriptions), 'p2', 'with the new keys');
 select throws_ok($$select public.save_push_subscription('http://push.example/x', 'p', 'a')$$,
   '23514', null, 'only https endpoints');
 select throws_ok($$insert into public.push_subscriptions (user_id, endpoint, p256dh, auth)
-  values ('00000000-0000-0000-0000-00000000000a', 'https://push.example/direct', 'p', 'a')$$,
+  values ('00000000-0000-0000-0000-00000000000a', 'https://fcm.googleapis.com/fcm/send/direct', 'p', 'a')$$,
   '42501', null, 'devices are added only through save_push_subscription');
 select throws_ok($$select public.push_results('{}', '{}')$$, '42501', null,
   'only the function reports results');
 
 -- Ben signs in on Ana's phone and allows it: the phone moves to him.
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000b", "role": "authenticated"}';
-do $$ begin perform public.save_push_subscription('https://push.example/ana-phone', 'p3', 'a3'); end $$;
+do $$ begin perform public.save_push_subscription('https://fcm.googleapis.com/fcm/send/ana-phone', 'p3', 'a3'); end $$;
 select is((select count(*)::int from public.push_subscriptions), 1, 'Ben sees the phone, now his');
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000a", "role": "authenticated"}';
 select is((select count(*)::int from public.push_subscriptions), 0, 'and Ana no longer does');
-do $$ begin perform public.save_push_subscription('https://push.example/ana-laptop', 'p4', 'a4'); end $$;
+do $$ begin perform public.save_push_subscription('https://fcm.googleapis.com/fcm/send/ana-laptop', 'p4', 'a4'); end $$;
 reset role;
 
 -- Sending -------------------------------------------------------------------------
@@ -78,7 +78,7 @@ do $$ begin
 end $$;
 select results_eq($$select * from pg_temp.calls()$$,
   $$values ('{"type": "empty_month_3", "params": {"month": "2027-02-01"}, "language": "en",
-              "subscriptions": [{"endpoint": "https://push.example/ana-laptop", "p256dh": "p4",
+              "subscriptions": [{"endpoint": "https://fcm.googleapis.com/fcm/send/ana-laptop", "p256dh": "p4",
                                  "auth": "a4"}]}'::jsonb)$$,
   'one call, for the kind she chose, with her language and her devices only');
 select is((select headers->>'x-twelve-secret' from net.http_request_queue limit 1), 'test-secret',
@@ -91,10 +91,10 @@ select is((select count(*)::int from net.http_request_queue), 1, 'nothing for a 
 
 -- The function's report: a device that got it, and one that is gone.
 set local role service_role;
-select public.push_results('{https://push.example/ana-laptop}', '{https://push.example/ana-phone}');
+select public.push_results('{https://fcm.googleapis.com/fcm/send/ana-laptop}', '{https://fcm.googleapis.com/fcm/send/ana-phone}');
 reset role;
 select results_eq($$select endpoint, last_used_at is not null from public.push_subscriptions$$,
-  $$values ('https://push.example/ana-laptop', true)$$,
+  $$values ('https://fcm.googleapis.com/fcm/send/ana-laptop', true)$$,
   'the gone device is deleted and the other marked used');
 
 select * from finish();
