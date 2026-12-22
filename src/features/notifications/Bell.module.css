@@ -300,7 +300,7 @@
 .when {
   flex: none;
   align-self: flex-start;
-  color: var(--faint);
+  color: var(--subtle);
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
   font-variant-numeric: tabular-nums;

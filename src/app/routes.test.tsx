@@ -129,13 +129,17 @@ describe('access', () => {
   it('sends a new user to the inspiration story first', async () => {
     storySeenAt = null;
     const router = renderAt(paths.journey);
-    expect(await screen.findByRole('button', { name: 'Reveal November 2016' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: /^\d+\. Reveal November 2016$/ }),
+    ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.story);
   });
 
   it('lets a user who saw the story watch it again', async () => {
     const router = renderAt(paths.story);
-    expect(await screen.findByRole('button', { name: 'Reveal November 2016' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: /^\d+\. Reveal November 2016$/ }),
+    ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe(paths.story);
   });
 

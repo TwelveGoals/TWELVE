@@ -339,7 +339,7 @@
   position: absolute;
   top: 46px;
   inset-inline-start: 0;
-  color: var(--faint);
+  color: var(--subtle);
   font-size: var(--fs-caption);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
