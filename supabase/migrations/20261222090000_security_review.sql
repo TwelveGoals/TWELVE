@@ -137,3 +137,17 @@ begin
   );
 end;
 $$;
+
+-- 4. A helper made by the Supabase dashboard ------------------------------------------------
+
+-- When a project is created with "enable RLS automatically", Supabase adds public.rls_auto_enable(),
+-- a security definer event trigger function that anyone may execute (found by the Security
+-- Advisor on staging and production, 22.12). It runs only as an event trigger, so calling it fails,
+-- but nobody needs the right to call it. The function and its trigger stay; only the right goes.
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end
+$$;
