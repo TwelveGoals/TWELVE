@@ -2,6 +2,7 @@
 # so connect-src lists both Supabase projects by name (decision in #25: no *.supabase.co).
 # Add wss:// for each project when Realtime arrives (sprint 5).
 # Sentry (#105): error reports go to its EU ingest host for our organization.
+# HTTPS only for a year (#143), without includeSubDomains, so other subdomains of our domain stay free.
 # Cloudflare Web Analytics (#105): its beacon script; its reports go to 'self' or, in manual setup, to cloudflareinsights.com.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://dwzzubsghxkvvnwgzslf.supabase.co https://mrlpowtonimojqtcbehg.supabase.co https://cloudflareinsights.com https://o4512523352866816.ingest.de.sentry.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
@@ -9,6 +10,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
 
 # Phone notifications (#73): the service worker is checked for a new version on every visit.
 /sw.js
