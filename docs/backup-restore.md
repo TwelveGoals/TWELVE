@@ -43,13 +43,17 @@ production. Docker must be running.
    `npx supabase stop` in the repo, so the ports are free):
    ```
    npx supabase init
+   mkdir supabase\.temp
+   copy <repo>\supabase\.temp\*-version supabase\.temp\
    npx supabase start
    ```
+   The copied files hold the service versions of the hosted projects (saved by `supabase link`), so
+   the local auth tables match the backup. Without them an older local auth fails on new columns.
 4. Restore into it:
    ```
    $db = docker ps --format "{{.Names}}" | Select-String "supabase_db_" | Select-Object -First 1
    docker cp roles.sql "${db}:/tmp/"; docker cp schema.sql "${db}:/tmp/"; docker cp data.sql "${db}:/tmp/"
-   docker exec $db psql -U postgres -d postgres --single-transaction -v ON_ERROR_STOP=1 -f /tmp/roles.sql -f /tmp/schema.sql -c "SET session_replication_role = replica" -f /tmp/data.sql
+   docker exec $db psql -U supabase_admin -d postgres --single-transaction -v ON_ERROR_STOP=1 -f /tmp/roles.sql -f /tmp/schema.sql -c "SET session_replication_role = replica" -f /tmp/data.sql
    ```
 5. Compare with production (SQL Editor there, and `docker exec $db psql -U postgres -c "..."` here):
    ```sql

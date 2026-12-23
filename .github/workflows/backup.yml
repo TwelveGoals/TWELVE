@@ -11,10 +11,6 @@ on:
   schedule:
     - cron: '0 1 * * *' # 03:00 in Israel in winter, 04:00 in summer
   workflow_dispatch:
-  # Temporary: scheduled and manual runs need the file on main, so this branch runs it once for
-  # the first backup and the restore test. Removed before the PR is merged.
-  push:
-    branches: [chore/nightly-backup]
 
 concurrency:
   group: backup
