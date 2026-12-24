@@ -68,10 +68,10 @@ beforeEach(() => {
 afterEach(() => i18n.changeLanguage('en'));
 
 describe('tour', () => {
-  it('has five steps, with no skip and back from the second step', async () => {
+  it('has four steps, with no skip and back from the second step', async () => {
     renderAt(paths.tour);
     expect(await title('Your journey')).toBeInTheDocument();
-    expect(screen.getByLabelText('Step 1 of 5')).toBeInTheDocument();
+    expect(screen.getByLabelText('Step 1 of 4')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Watch the story again' })).toHaveAttribute(
       'href',
@@ -83,15 +83,15 @@ describe('tour', () => {
     fireEvent.click(button('Back'));
     expect(await title('Your journey')).toBeInTheDocument();
 
-    for (let step = 1; step < 5; step++) fireEvent.click(button('Next'));
-    expect(await title('Follow and cheer')).toBeInTheDocument();
+    for (let step = 1; step < 4; step++) fireEvent.click(button('Next'));
+    expect(await title('The result comes from your logs')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
   });
 
   it('saves the step at the end and moves on to the profile', async () => {
     const router = renderAt(paths.tour);
     await title('Your journey');
-    for (let step = 1; step < 5; step++) fireEvent.click(button('Next'));
+    for (let step = 1; step < 4; step++) fireEvent.click(button('Next'));
     fireEvent.click(button('Continue'));
     await waitFor(() =>
       expect(updateProfile).toHaveBeenCalledWith(
@@ -108,7 +108,7 @@ describe('tour', () => {
     updateProfile.mockResolvedValue({ error: { code: '500' } });
     renderAt(paths.tour);
     await title('Your journey');
-    for (let step = 1; step < 5; step++) fireEvent.click(button('Next'));
+    for (let step = 1; step < 4; step++) fireEvent.click(button('Next'));
     fireEvent.click(button('Continue'));
     expect(await screen.findByRole('alert')).toHaveTextContent('Saving failed');
   });
@@ -117,7 +117,7 @@ describe('tour', () => {
     await i18n.changeLanguage('he');
     renderAt(paths.tour);
     expect(await title('המסע שלך')).toBeInTheDocument();
-    expect(screen.getByLabelText('שלב 1 מתוך 5')).toBeInTheDocument();
+    expect(screen.getByLabelText('שלב 1 מתוך 4')).toBeInTheDocument();
   });
 });
 

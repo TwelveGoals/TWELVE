@@ -152,10 +152,6 @@
       "result": {
         "title": "The result comes from your logs",
         "text": "One session that meets the number and every condition is enough, and \"Reached\" shows right away. You can finish logging until one day after the month ends."
-      },
-      "follow": {
-        "title": "Follow and cheer",
-        "text": "Follow people on the same path, see their milestones and cheer them on."
       }
     }
   },
