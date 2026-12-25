@@ -10,13 +10,12 @@ import formStyles from '@/features/auth/AuthForm.module.css';
 import { markTourDone, onboardingKey, useOnboarding, type OnboardingStatus } from './onboarding';
 import styles from './TourPage.module.css';
 
-// The five tour steps (decision in #36): the mockup's four, plus how the result is decided.
+// The four tour steps (decision in #36, follow step removed 24.12): journey, lock, logging, result.
 const STEPS = [
   { key: 'journey', icon: 'calendar' },
   { key: 'lock', icon: 'lock' },
   { key: 'log', icon: 'check' },
   { key: 'result', icon: 'trophy' },
-  { key: 'follow', icon: 'users' },
 ] as const satisfies readonly { key: string; icon: IconName }[];
 
 // The mandatory tour after the story. No skip: "continue" is on the last step only.
