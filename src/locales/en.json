@@ -184,9 +184,9 @@
     },
     "privacy": "Who can see your profile?",
     "private": "Private",
-    "privateHint": "Your name is shown, but your milestones are visible only to followers you approve.",
+    "privateHint": "When sharing arrives, your milestones will be visible only to people you approve.",
     "public": "Public",
-    "publicHint": "Anyone signed in can follow you and see your milestones.",
+    "publicHint": "When sharing arrives, anyone signed in will be able to see your milestones.",
     "privacyNote": "You can change this any time in settings.",
     "submit": "Start my journey",
     "failed": "Saving failed. Try again."
