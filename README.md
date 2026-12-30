@@ -77,7 +77,7 @@ On a phone: setting a goal, logging practice, home in Hebrew, and the journey in
 | Supabase                                 | Postgres with row level security, sign-in, scheduled jobs and functions |
 | Cloudflare Pages                         | Hosting                                                                 |
 | Web Push                                 | Phone notifications, with no third-party push service                   |
-| Resend, Sentry, Cloudflare Web Analytics | Email, error reports and traffic (production)                           |
+| Resend, Sentry, Cloudflare Web Analytics | Email, error reports, and traffic statistics                            |
 | Vitest, Playwright, pgTAP                | Unit, end-to-end and database tests                                     |
 
 ## Getting started
