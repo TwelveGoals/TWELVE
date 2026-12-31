@@ -23,6 +23,12 @@
   grid-template-rows: repeat(3, auto) 1fr;
 }
 
+/* After sending, the thank-you and the button stay at the top: the card's extra height is left
+   empty instead of stretching the button over it (found in the pre-launch check, 30.12). */
+.thanks {
+  align-content: start;
+}
+
 .title {
   margin: 0;
   font-size: var(--fs-subheading);

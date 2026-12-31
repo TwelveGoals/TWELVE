@@ -709,16 +709,16 @@
     "title": "Terms of Use and Privacy Policy",
     "updated": "Last updated: {{date}}",
     "contents": "On this page",
-    "beta": "This is the beta version. A lawyer reviews these terms before launch, and when they change we will ask you to accept them again.",
+    "notice": "When these terms change, we will ask you to accept them again.",
     "terms": {
       "title": "Terms of use",
       "what": {
         "title": "What Twelve is",
         "body": "Twelve is an app that helps you learn a new skill every month, for 12 months: you choose a measurable goal, log your practice and check in every week. It is run by Miri Yaakobi and Odelya Gil (\"we\") as an independent project."
       },
-      "beta": {
-        "title": "Beta",
-        "body": "The app is being tested. It may have bugs, change, or include unfinished features. The beta is free."
+      "early": {
+        "title": "First version",
+        "body": "The app is new. It may have bugs or change. Using it is free."
       },
       "account": {
         "title": "Your account",
