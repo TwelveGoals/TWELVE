@@ -6,9 +6,9 @@
 
 # Twelve
 
-**Twelve עוזרת ללמוד 12 מיומנויות ב-12 חודשים: יעד מדיד אחד בכל חודש, שננעל ב-1 לחודש.**
+‏**Twelve עוזרת ללמוד 12 מיומנויות ב-12 חודשים: יעד מדיד אחד בכל חודש, שננעל ב-1 לחודש.**
 
-[English](README.md) · [לאתר החי](https://twelvegoals.app)
+‏[English](README.md) · [לאתר החי](https://twelvegoals.app)
 
 [![CI](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5B3FD9)](.nvmrc)
@@ -86,10 +86,10 @@
 
 ### דרישות
 
-- [Node.js](https://nodejs.org) בגרסה 24 ומעלה, עם npm
-- [Git](https://git-scm.com), עם גישה לריפו הפרטי הזה
+- ‏[Node.js](https://nodejs.org) בגרסה 24 ומעלה, עם npm
+- ‏[Git](https://git-scm.com), עם גישה לריפו הפרטי הזה
 - ‏Supabase להתחבר אליו, אחד מאלה:
-  - **Staging:** חברות בפרויקט `twelve-staging`. כך הצוות עובד.
+  - ‏**Staging:** חברות בפרויקט `twelve-staging`. כך הצוות עובד.
   - **מקומי:** [Docker Desktop](https://www.docker.com/products/docker-desktop/). אין צורך בחשבון Supabase.
 
 ### שלבים
@@ -134,7 +134,7 @@ cp .env.example .env.local
 
 **4. מילוי הערכים**
 
-_Staging:_ מעתיקים את שני הערכים מלוח הבקרה של Supabase, תחת <span dir="ltr">`twelve-staging` > Project Settings > API Keys</span>.
+‏_Staging:_ מעתיקים את שני הערכים מלוח הבקרה של Supabase, תחת <span dir="ltr">`twelve-staging` > Project Settings > API Keys</span>.
 
 _מקומי:_ מפעילים את Supabase על המחשב כש-Docker Desktop פועל. ההרצה הראשונה מורידה כמה GB.
 
@@ -256,9 +256,9 @@ docs/         מדריכים ותמונות ל-README
 
 ## תיעוד
 
-- [DECISIONS.md](DECISIONS.md): רקע, כללי המוצר, ארכיטקטורה ותוכנית העבודה
-- [CLAUDE.md](CLAUDE.md): כללי העבודה וההיקף, בקצרה
-- [docs/supabase.md](docs/supabase.md): מיגרציות, בדיקות מסד נתונים, מנהלות ושעון הבדיקות
-- [docs/backup-restore.md](docs/backup-restore.md): גיבויים ליליים ואיך לשחזר מהם
+- ‏[DECISIONS.md](DECISIONS.md): רקע, כללי המוצר, ארכיטקטורה ותוכנית העבודה
+- ‏[CLAUDE.md](CLAUDE.md): כללי העבודה וההיקף, בקצרה
+- ‏[docs/supabase.md](docs/supabase.md): מיגרציות, בדיקות מסד נתונים, מנהלות ושעון הבדיקות
+- ‏[docs/backup-restore.md](docs/backup-restore.md): גיבויים ליליים ואיך לשחזר מהם
 
 </div>
