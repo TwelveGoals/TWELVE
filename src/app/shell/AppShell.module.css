@@ -64,6 +64,14 @@
   }
 }
 
+/* A large desktop screen: the column screens grow with it instead of leaving an empty band
+   (31.12, Odelya). Phones, tablets and smaller desktops are not affected. */
+@container app (min-width: 1440px) {
+  .content:has([data-layout='wide']) {
+    max-width: var(--content-wide-xl);
+  }
+}
+
 /* Reached by the skip link: no ring around the whole screen. */
 .main:focus {
   outline: none;
