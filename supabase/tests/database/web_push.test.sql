@@ -16,7 +16,9 @@ $$;
 -- The kinds -----------------------------------------------------------------------
 
 select is((select push_types from public.profiles where id = '00000000-0000-0000-0000-00000000000a'),
-  '{reminders}'::text[], 'reminders go to the phone by default');
+  '{reminders,checkin,summary,admin}'::text[], 'every kind goes to the phone by default (31.12)');
+-- Ben unticks all but reminders (Ana chooses hers below).
+update public.profiles set push_types = '{reminders}' where id = '00000000-0000-0000-0000-00000000000b';
 select is(private.push_kind('empty_month_3'), 'reminders', 'an empty month is a reminder');
 select is(private.push_kind('log_on_time'), 'reminders', 'logging on time too');
 select is(private.push_kind('checkin_open'), 'checkin', 'the check-in has its own kind');

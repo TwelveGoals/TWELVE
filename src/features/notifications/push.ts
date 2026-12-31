@@ -67,8 +67,11 @@ export async function turnOnPush(): Promise<PushState> {
   if (permission === 'denied') return 'blocked';
   if (permission !== 'granted') return 'off';
 
-  const registration = await navigator.serviceWorker.register(WORKER);
-  await navigator.serviceWorker.ready;
+  // Subscribe on the registration `ready` gives: it has an active worker. The one `register`
+  // returns may still be installing on the first visit, and subscribing there fails, so the
+  // first tap did nothing (found in the pre-launch check, 30.12).
+  await navigator.serviceWorker.register(WORKER);
+  const registration = await navigator.serviceWorker.ready;
   const subscription =
     (await registration.pushManager.getSubscription()) ??
     (await registration.pushManager.subscribe({

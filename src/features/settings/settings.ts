@@ -30,7 +30,7 @@ export function useSettingsProfile(session: Session | null | undefined) {
         .select('username, is_private, push_types')
         .eq('id', userId!);
       if (error) throw error;
-      const kinds = data[0]?.push_types ?? ['reminders'];
+      const kinds = data[0]?.push_types ?? PUSH_KINDS;
       return {
         username: data[0]?.username ?? null,
         isPrivate: data[0]?.is_private ?? true,

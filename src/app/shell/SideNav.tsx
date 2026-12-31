@@ -34,12 +34,6 @@ export function SideNav() {
         <Icon name="plus" />
         <span className={styles.label}>{t('nav.logPractice')}</span>
       </Link>
-      <div className={styles.footer}>
-        <NavLink to={paths.settings} className={styles.item}>
-          <Icon name="sliders" />
-          <span className={styles.label}>{t('nav.settings')}</span>
-        </NavLink>
-      </div>
     </aside>
   );
 }

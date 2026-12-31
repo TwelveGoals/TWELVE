@@ -91,6 +91,26 @@ describe('phone notifications on a device (#73)', () => {
     expect(await pushState()).toBe('on');
   });
 
+  it('on the first visit, subscribes on the active worker, not the one still installing', async () => {
+    // What `register` returns has no active worker yet; subscribing on it fails (30.12).
+    const installing = {
+      pushManager: {
+        ...pushManager,
+        subscribe: () => Promise.reject(new Error('no active worker')),
+      },
+    };
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: {
+        getRegistration: () => Promise.resolve(undefined),
+        register: () => Promise.resolve(installing),
+        ready: Promise.resolve({ pushManager }),
+      },
+    });
+    expect(await turnOnPush()).toBe('on');
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+
   it('turning off forgets the device here and in the database', async () => {
     await turnOnPush();
     expect(await turnOffPush()).toBe('off');

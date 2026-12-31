@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { RouteObject } from 'react-router';
+import { Navigate, type RouteObject } from 'react-router';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import {
   PublicOnly,
@@ -198,8 +198,9 @@ export const routes: RouteObject[] = [
                 lazy: page(() => import('@/features/milestones/MilestonesPage'), 'MilestonesPage'),
               },
               {
+                // No profile screen yet: the old address opens settings (30.12).
                 path: paths.profile,
-                lazy: page(() => import('@/features/profile/ProfilePage'), 'ProfilePage'),
+                element: <Navigate to={paths.settings} replace />,
               },
               {
                 path: paths.settings,

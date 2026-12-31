@@ -84,7 +84,6 @@ describe('routes', () => {
     [paths.home, 'Home'],
     [paths.journey, 'Journey'],
     [paths.milestones, 'Milestones'],
-    [paths.profile, 'Profile'],
     [paths.settings, 'Settings'],
     [paths.logPractice, 'Log practice'],
   ])('renders %s with its page title', async (path, title) => {
@@ -205,7 +204,7 @@ describe('app shell', () => {
     const navs = screen.getAllByRole('navigation', { name: 'Main navigation' });
     expect(navs).toHaveLength(2);
     for (const nav of navs) {
-      for (const name of ['Home', 'Journey', 'Milestones', 'Profile']) {
+      for (const name of ['Home', 'Journey', 'Milestones', 'Settings']) {
         expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
       }
     }
@@ -232,14 +231,10 @@ describe('app shell', () => {
     );
   });
 
-  it('reaches settings from the profile page, for mobile where the sidebar is hidden', async () => {
-    renderAt(paths.profile);
-    await findTitle('Profile');
-    const main = screen.getByRole('main');
-    expect(within(main).getByRole('link', { name: 'Settings' })).toHaveAttribute(
-      'href',
-      paths.settings,
-    );
+  it('opens settings from the old profile address (no profile screen yet, 30.12)', async () => {
+    const router = renderAt(paths.profile);
+    await findTitle('Settings');
+    expect(router.state.location.pathname).toBe(paths.settings);
   });
 
   it('keeps the language switch in settings', async () => {

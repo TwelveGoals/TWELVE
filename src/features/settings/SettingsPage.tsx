@@ -20,6 +20,7 @@ import { Icon, type IconName } from '@/shared/ui/Icon';
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { saveAddress, useSavedAddress } from './addressSync';
+import { InviteCard } from '@/features/profile/InviteCard';
 import { CloseAccount } from './CloseAccount';
 import { savePrivacy, saveLanguage, setPushKinds, useSettingsProfile } from './settings';
 import styles from './SettingsPage.module.css';
@@ -104,6 +105,7 @@ export function SettingsPage() {
 
         <div className={styles.column}>
           <AdminCard />
+          <InviteCard />
           <div className={`${styles.slot} ${styles.fill}`}>
             <FeedbackCard />
           </div>

@@ -107,7 +107,10 @@ describe('settings (#121)', () => {
     );
     fireEvent.click(male);
     await waitFor(() => expect(sent).toEqual([{ addressed_as: 'male' }]));
-    expect(await screen.findByRole('status')).toHaveTextContent('Saved');
+    // The invite card (in settings from 30.12) has a status line of its own, empty until it copies.
+    await waitFor(() =>
+      expect(screen.getAllByRole('status').some((s) => s.textContent === 'Saved')).toBe(true),
+    );
     expect(male).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText('אתה מוכן?')).toBeInTheDocument();
   });

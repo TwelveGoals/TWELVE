@@ -1,13 +1,17 @@
 .boxes {
   display: flex;
   justify-content: center;
+  /* Six boxes of 46px do not fit a 360px phone inside the card: they shrink instead of pushing
+     the card wider (found in the pre-launch check, 30.12). */
+  min-width: 0;
   gap: var(--sp-3);
   /* The code reads left to right in both languages. */
   direction: ltr;
 }
 
 .box {
-  width: 46px;
+  flex: 0 1 46px;
+  min-width: 0;
   height: 56px;
   padding: 0;
   border: 1.5px solid var(--glass-line);
@@ -36,7 +40,6 @@
 
 @container app (max-width: 359px) {
   .box {
-    width: 40px;
     height: 50px;
   }
 }
