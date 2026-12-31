@@ -14,7 +14,7 @@
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5B3FD9)](.nvmrc)
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-5B3FD9)](package.json)
 
-<img src="docs/images/home-desktop.webp" alt="מסך הבית בדצמבר: יעד של עמידת ידיים במשך 30 שניות, טבעת עם ימי האימון, השיא עד עכשיו ו-12 החודשים של המסע" width="820">
+<img src="docs/images/home-desktop-he.webp" alt="מסך הבית בדצמבר: יעד של עמידת ידיים במשך 30 שניות, טבעת עם ימי האימון, השיא עד עכשיו ו-12 החודשים של המסע" width="820">
 
 </div>
 
@@ -50,18 +50,18 @@
 
 <div align="center">
 
-<img src="docs/images/journey-desktop.webp" alt="מסך המסע: 12 התחנות, היעד של דצמבר בעמידת ידיים ולוח שנה של ימי האימון" width="820">
+<img src="docs/images/journey-desktop-he.webp" alt="מסך המסע: 12 התחנות, היעד של דצמבר בעמידת ידיים ולוח שנה של ימי האימון" width="820">
 
 **המסע.** השנה כולה: 12 תחנות, ולוח שנה של הימים שבהם התאמנתם.
 
-<img src="docs/images/month-summary-desktop-dark.webp" alt="סיכום החודש במצב כהה: היעד של הקובייה ההונגרית הושג, גרף של תוצאות שיורדות מ-3:12 ל-0:58, והצ'ק-אינים השבועיים" width="820">
+<img src="docs/images/month-summary-desktop-dark-he.webp" alt="סיכום החודש במצב כהה: היעד של הקובייה ההונגרית הושג, גרף של תוצאות שיורדות מ-3:12 ל-0:58, והצ'ק-אינים השבועיים" width="820">
 
 **סיכום החודש**, במצב כהה. כשחודש מסתיים, המסך מראה אם היעד הושג ואיך הגעתם לשם.
 
-<img src="docs/images/goal-setup-mobile.webp" alt="הגדרת יעד בטלפון: סוג המדידה, מספר, יחידה ותנאים, עם תצוגה מקדימה של היעד" width="195">
-<img src="docs/images/log-practice-mobile.webp" alt="תיעוד אימון בטלפון: היום, הזמן שהושקע והאם היה ניסיון לעמוד באתגר" width="195">
+<img src="docs/images/goal-setup-mobile-he.webp" alt="הגדרת יעד בטלפון: סוג המדידה, מספר, יחידה ותנאים, עם תצוגה מקדימה של היעד" width="195">
+<img src="docs/images/log-practice-mobile-he.webp" alt="תיעוד אימון בטלפון: היום, הזמן שהושקע והאם היה ניסיון לעמוד באתגר" width="195">
 <img src="docs/images/home-mobile-hebrew.webp" alt="מסך הבית בטלפון בעברית, מימין לשמאל" width="195">
-<img src="docs/images/journey-mobile-dark.webp" alt="מסך המסע בטלפון במצב כהה" width="195">
+<img src="docs/images/journey-mobile-dark-he.webp" alt="מסך המסע בטלפון במצב כהה" width="195">
 
 **בטלפון:** הגדרת יעד, תיעוד אימון, הבית בעברית, והמסע במצב כהה.
 
