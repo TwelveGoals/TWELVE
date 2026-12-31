@@ -237,6 +237,17 @@ describe('app shell', () => {
     expect(router.state.location.pathname).toBe(paths.settings);
   });
 
+  it('opens a new screen at its top (pre-launch check, 31.12)', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const router = renderAt(paths.home);
+    await findTitle('Home');
+    scrollTo.mockClear();
+    await router.navigate(paths.settings);
+    await findTitle('Settings');
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith(0, 0));
+    scrollTo.mockRestore();
+  });
+
   it('keeps the language switch in settings', async () => {
     renderAt(paths.settings);
     await findTitle('Settings');
