@@ -16,6 +16,7 @@ import {
   sessionsInWeek,
   streakDays,
   toClock,
+  weekHasCheckin,
   weekStart,
 } from './practice';
 
@@ -169,6 +170,15 @@ describe('home (#70)', () => {
     expect(openCheckinWeek('2026-12-11')).toBe('2026-12-06'); // Friday
     expect(openCheckinWeek('2026-12-12')).toBe('2026-12-06'); // Saturday
     expect(openCheckinWeek('2026-12-13')).toBeNull(); // Sunday
+  });
+
+  it('gives a week a check-in only when the journey started by its Wednesday', () => {
+    // The week of Sunday 27 December 2026.
+    expect(weekHasCheckin('2026-12-27', '2026-12-30')).toBe(true); // Wednesday
+    expect(weekHasCheckin('2026-12-27', '2026-12-31')).toBe(false); // Thursday
+    expect(weekHasCheckin('2026-12-27', '2027-01-01')).toBe(false); // Friday, as in 2027
+    expect(weekHasCheckin('2027-01-03', '2027-01-01')).toBe(true); // the next, full week
+    expect(weekHasCheckin('2027-01-03', null)).toBe(false); // no journey
   });
 });
 

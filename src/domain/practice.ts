@@ -175,6 +175,12 @@ export function openCheckinWeek(today: string) {
   return day >= 4 ? weekStart(today) : null;
 }
 
+// Whether a week has a check-in: the journey had started by its Wednesday (Miri, 1.1.2027). A
+// journey that starts on a Thursday or later has its first check-in in the next, full week.
+export function weekHasCheckin(week: string, journeyStartsOn: string | null) {
+  return journeyStartsOn != null && addDays(week, 3) >= journeyStartsOn;
+}
+
 // Home as in Miri's demo 5 (18.11) ------------------------------------------------------------
 
 // The days of a station's month, 28 to 31.

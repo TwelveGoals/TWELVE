@@ -8,7 +8,7 @@ import { checkinRoot, categoryColors } from '@/features/home/home';
 import { useJourneyStatus, useSkillLibrary } from '@/features/journey/journeySetup';
 import { practiceRoot, usePracticeStatus } from '@/features/practice/practice';
 import { localDate } from '@/domain/journeyStart';
-import { addDays, openCheckinWeek } from '@/domain/practice';
+import { addDays, openCheckinWeek, weekHasCheckin } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
 import { useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
@@ -43,10 +43,10 @@ export function CheckInPage() {
   const appNow = useAppNow();
   const timeZone = journeyStatus?.timeZone;
   const today = timeZone ? localDate(appNow(), timeZone) : '';
-  const week = today ? openCheckinWeek(today) : null;
+  const openWeek = today ? openCheckinWeek(today) : null;
   const monthStart = today ? `${today.slice(0, 8)}01` : '';
   const { data: status } = usePracticeStatus(session, monthStart);
-  const { data: saved } = useWeekCheckin(session?.user.id, week);
+  const { data: saved } = useWeekCheckin(session?.user.id, openWeek);
 
   const header = (
     <PageHeader
@@ -58,7 +58,9 @@ export function CheckInPage() {
       }
     />
   );
-  if (!today || !status || !library || (week && saved === undefined)) return header;
+  if (!today || !status || !library || (openWeek && saved === undefined)) return header;
+  // A journey that starts on a Thursday or later has no check-in in its first week.
+  const week = openWeek && weekHasCheckin(openWeek, status.journeyStartsOn) ? openWeek : null;
 
   const date = (day: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: 'UTC' }).format(
