@@ -222,6 +222,7 @@
   --content-tablet: 720px;
   --content-desktop: 760px;
   --content-wide: 1120px; /* a screen in columns on desktop, such as home (18.11) */
+  --content-wide-xl: 1440px; /* the same on a large desktop screen (31.12) */
 }
 
 /* Hebrew: Plus Jakarta Sans has no Hebrew, so the whole page switches to Rubik. */

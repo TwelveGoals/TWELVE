@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import { useProfileAddressSync } from '@/features/settings/addressSync';
 import { useProfileThemeSync } from '@/features/settings/themeSync';
 import { Backdrop } from '@/shared/ui/Backdrop';
@@ -32,6 +32,9 @@ export function RootLayout() {
       <Backdrop />
       <TestClockBanner />
       <Outlet />
+      {/* A new screen opens at its top; going back returns to where the user was (pre-launch
+          check, 31.12, Miri). */}
+      <ScrollRestoration />
     </>
   );
 }

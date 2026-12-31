@@ -802,5 +802,27 @@ describe('home, before the 1st', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Change the goal' })).toBeInTheDocument();
   });
+
+  // The new home before the start (31.12, option A of the demo).
+  it('counts down to the 1st in a ring, with what to get ready and what comes next', async () => {
+    withStation(confirmedGoal);
+    renderAt(paths.home);
+    expect(await screen.findByText('16')).toBeInTheDocument();
+    expect(screen.getByText('until December 1')).toBeInTheDocument();
+    expect(screen.getByText('3 sessions a week · 20 minutes each')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Get ready for December 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Send an invite' })).toBeInTheDocument();
+    expect(screen.getByText('On December 1 the goal locks')).toBeInTheDocument();
+  });
+
+  it('says that without a confirmed goal the month stays empty', async () => {
+    renderAt(paths.home);
+    expect(
+      await screen.findByText(
+        'Without a confirmed goal by the 1st, December stays an empty month.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/sessions a week/)).not.toBeInTheDocument();
+  });
   // After the 1st, home shows the month itself: src/features/home/home.test.tsx (#70).
 });

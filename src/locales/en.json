@@ -449,6 +449,64 @@
     "summary": {
       "ready": "{{month}}'s summary is ready.",
       "cta": "See the summary"
+    },
+    "before": {
+      "eyebrow": "Your journey begins",
+      "more": "just",
+      "days_one": "day to go",
+      "days_other": "days to go",
+      "until": "until {{date}}",
+      "station": "Station 1 of 12",
+      "goalFor": "Your goal for {{month}}",
+      "confirmed": "Confirmed",
+      "emptyIfNot": "Without a confirmed goal by the 1st, {{month}} stays an empty month.",
+      "plan": {
+        "title": "Your weekly plan",
+        "sessions_one": "One session a week",
+        "sessions_other": "{{count}} sessions a week",
+        "minutes_one": "1 minute each",
+        "minutes_other": "{{count}} minutes each",
+        "days": "You pick the days yourself, fresh each week.",
+        "sessions_two": "{{count}} sessions a week",
+        "minutes_two": "{{count}} minutes each"
+      },
+      "prep": {
+        "title": "Get ready for {{date}}",
+        "done": "{{done}} of {{total}}",
+        "notifications": {
+          "title": "Phone notifications",
+          "text": "A reminder to practice and check in, on time.",
+          "done": "On for this device.",
+          "action": "Turn on in settings"
+        },
+        "install": {
+          "title": "Twelve on your home screen",
+          "text": "One tap to get in, like any app.",
+          "done": "Installed. Open it from the icon.",
+          "action": "How to install"
+        },
+        "invite": {
+          "title": "A friend for the journey",
+          "text": "It's easier to keep going together.",
+          "action": "Send an invite"
+        }
+      },
+      "next": {
+        "title": "What comes next",
+        "lock": {
+          "title": "On {{date}} the goal locks",
+          "text": "and you start logging practice."
+        },
+        "checkin": {
+          "title": "Weekly check-in",
+          "text": "Thursday to Saturday, a few short questions about the week."
+        },
+        "summary": {
+          "title": "Month summary",
+          "text": "At the month's end, see your result against the goal."
+        }
+      },
+      "days_two": "days to go"
     }
   },
   "theme": {
@@ -1042,6 +1100,48 @@
       "allow": "Yes, remind me",
       "later": "Not now",
       "done": "Done. Reminders will come to this device."
+    }
+  },
+  "install": {
+    "close": "Close",
+    "eyebrow": "Before you start",
+    "title": "Put Twelve on your home screen",
+    "lead": "Twelve is always at hand, like any app.",
+    "benefits": {
+      "notifications": {
+        "title": "Notifications that pop up on your phone",
+        "text": "Reminders to practice, check in and see your month summary, like any app."
+      },
+      "icon": {
+        "title": "An icon on your home screen",
+        "text": "One tap, and you're in today's practice."
+      },
+      "full": {
+        "title": "Full screen, no browser",
+        "text": "No address bar and no tabs, just Twelve."
+      }
+    },
+    "calm": "The same Twelve and the same account. Nothing is deleted or changed.",
+    "now": "Install now",
+    "how": "How do I install it?",
+    "later": "Maybe later",
+    "steps": {
+      "title": "3 quick steps",
+      "ios": {
+        "eyebrow": "Installing on iPhone",
+        "1": "Tap the share button in the browser's bar",
+        "2": "Choose \"Add to Home Screen\"",
+        "3": "Tap \"Add\", and that's it"
+      },
+      "android": {
+        "eyebrow": "Installing on Android",
+        "1": "Tap the browser's menu (the three dots)",
+        "2": "Choose \"Install app\" or \"Add to Home screen\"",
+        "3": "Confirm, and that's it"
+      },
+      "after": "From now on, open Twelve from the new icon on your home screen.",
+      "done": "Got it",
+      "back": "Back"
     }
   }
 }

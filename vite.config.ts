@@ -22,6 +22,10 @@ const singleBackdropFilter: Plugin = {
 export default defineConfig({
   plugins: [react(), singleBackdropFilter],
   build: {
+    // Vite's default browsers with Firefox 121 instead of 114, the first with `:has()`. For older ones
+    // the CSS minifier joins selector lists that use `:has()` into `:is(...)`, which makes them
+    // stronger: the tablet layout of home then won over the desktop one.
+    cssTarget: ['chrome111', 'edge111', 'firefox121', 'safari16.4'],
     // Fonts always ship as files: the CSP allows fonts only from the site itself (font-src 'self'),
     // so a small font inlined as a data: URI would be blocked. Other small files still inline.
     assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
