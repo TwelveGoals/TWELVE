@@ -6,7 +6,7 @@
 
 **Twelve helps you learn 12 skills in 12 months: one measurable goal a month, locked on the 1st.**
 
-[Open the live site](https://twelvegoals.app)
+[עברית](README.he.md) · [Open the live site](https://twelvegoals.app)
 
 [![CI](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5B3FD9)](.nvmrc)
