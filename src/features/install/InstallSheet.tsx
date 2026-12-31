@@ -2,7 +2,6 @@ import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from '@/shared/ui/Icon';
-import { Logo } from '@/shared/ui/Logo';
 import { markInstallSeen, promptInstall, shouldOfferInstall, useInstall } from './install';
 import styles from './InstallSheet.module.css';
 
@@ -16,6 +15,27 @@ const STEPS: Record<'ios' | 'android', IconName[]> = {
   ios: ['share', 'addSquare', 'check'],
   android: ['menu', 'addSquare', 'check'],
 };
+// The other apps on the drawn phone's home screen: soft tints only.
+const APPS = [
+  'warm',
+  'accent',
+  'brand',
+  'warm',
+  'accent',
+  'brand',
+  'brand',
+  'accent',
+  'brand',
+  'warm',
+  'accent',
+  'brand',
+  'accent',
+  'brand',
+  'warm',
+  'accent',
+] as const;
+const TWELVE_AT = 6;
+const DOCK = ['accent', 'brand', 'warm', 'brand'] as const;
 const STEP_KEYS = ['1', '2', '3'] as const;
 
 // The install screen (31.12, option 3 of the demo, lighter): a light glass sheet with a phone and
@@ -81,24 +101,37 @@ export function InstallSheet({ onClose }: { onClose: () => void }) {
 
         {view === 'intro' ? (
           <>
-            <div className={styles.hero} aria-hidden="true">
-              <div className={styles.device}>
-                <span className={styles.notch} />
-                <span className={styles.appIcon}>
-                  <Logo size={34} wordmarkClassName={styles.hidden} />
-                </span>
-                <span className={styles.appName}>Twelve</span>
-                <span className={styles.toast}>
-                  <Icon name="bell" />
-                  <span>{t('install.toast')}</span>
-                </span>
+            <div className={styles.intro}>
+              <div className={styles.introText}>
+                <p className={styles.eyebrow}>{t('install.eyebrow')}</p>
+                <h2 id={`${id}-title`} className={styles.title}>
+                  {t('install.title')}
+                </h2>
+                <p className={styles.lead}>{t('install.lead')}</p>
+              </div>
+              {/* The demo's phone (Miri and Odelya, 31.12): a home screen of soft app icons, and
+                  Twelve's icon pulsing among them. */}
+              <div className={styles.phone} aria-hidden="true">
+                <div className={styles.screen}>
+                  <div className={styles.apps}>
+                    {APPS.map((tone, index) =>
+                      index === TWELVE_AT ? (
+                        <span key={index} className={styles.twelve}>
+                          12
+                        </span>
+                      ) : (
+                        <span key={index} className={styles.app} data-tone={tone} />
+                      ),
+                    )}
+                  </div>
+                  <div className={styles.dock}>
+                    {DOCK.map((tone, index) => (
+                      <span key={index} className={styles.app} data-tone={tone} />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-            <p className={styles.eyebrow}>{t('install.eyebrow')}</p>
-            <h2 id={`${id}-title`} className={styles.title}>
-              {t('install.title')}
-            </h2>
-            <p className={styles.lead}>{t('install.lead')}</p>
             <ul className={styles.benefits}>
               {BENEFITS.map(({ icon, key, tone }) => (
                 <li key={key} className={styles.benefit} data-tone={tone}>
