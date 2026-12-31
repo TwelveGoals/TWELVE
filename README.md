@@ -6,7 +6,7 @@
 
 **Twelve helps you learn 12 skills in 12 months: one measurable goal a month, locked on the 1st.**
 
-[Open the live site](https://twelve-goals.pages.dev)
+[Open the live site](https://twelvegoals.app)
 
 [![CI](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/TwelveGoals/TWELVE/actions/workflows/ci.yml)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5B3FD9)](.nvmrc)
@@ -50,18 +50,18 @@ All screenshots show a demo account.
 
 <img src="docs/images/journey-desktop.webp" alt="Journey screen: the 12 stations, the December handstand goal and a calendar of practice days" width="820">
 
-The journey: 12 stations and a calendar of practice days
+**The journey.** The whole year: 12 stations, and a calendar of the days you practiced.
 
 <img src="docs/images/month-summary-desktop-dark.webp" alt="Month summary in dark mode: the Rubik's cube goal achieved, a chart of results falling from 3:12 to 0:58, and the weekly check-ins" width="820">
 
-The month summary, in dark mode
+**The month summary**, in dark mode. When a month ends, it shows whether the goal was reached and how you got there.
 
 <img src="docs/images/goal-setup-mobile.webp" alt="Goal setup on a phone: metric, number, unit and conditions, with a preview of the goal" width="195">
 <img src="docs/images/log-practice-mobile.webp" alt="Logging a practice session on a phone: the day, the time spent and whether the challenge was tried" width="195">
 <img src="docs/images/home-mobile-hebrew.webp" alt="Home screen on a phone in Hebrew, laid out right to left" width="195">
 <img src="docs/images/journey-mobile-dark.webp" alt="Journey screen on a phone in dark mode" width="195">
 
-On a phone: setting a goal, logging practice, home in Hebrew, and the journey in dark mode
+**On a phone:** setting a goal, logging practice, home in Hebrew, and the journey in dark mode.
 
 </div>
 
@@ -208,7 +208,7 @@ docs/         guides and README images
 
 | Environment | Branch       | URL                                    | Supabase         |
 | ----------- | ------------ | -------------------------------------- | ---------------- |
-| Production  | `main`       | https://twelve-goals.pages.dev         | `twelve-prod`    |
+| Production  | `main`       | https://twelvegoals.app                | `twelve-prod`    |
 | Staging     | `develop`    | https://develop.twelve-goals.pages.dev | `twelve-staging` |
 | PR preview  | other branch | Link shown in the PR                   | `twelve-staging` |
 
