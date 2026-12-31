@@ -4,11 +4,10 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
-import { challengeIn, goalSentence, localName } from '@/features/journey/goalText';
+import { goalSentence, localName } from '@/features/journey/goalText';
 import { summaryPath } from '@/features/journey/monthSummary';
 import {
   type Library,
-  type SetupJourney,
   useJourneyStatus,
   useSkillLibrary,
   useSetupJourney,
@@ -33,11 +32,12 @@ import { useAppNow } from '@/shared/lib/clock';
 import { COUNT_MS, STAGGER_MS, useCountUp } from '@/shared/lib/motion';
 import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
-import { categoryColors, type Pace, useCheckinDone, usePace } from './home';
+import { BeforeStart } from './BeforeStart';
+import { categoryColors, challengeOf, formatDay, type Pace, useCheckinDone, usePace } from './home';
 import { MonthView, Particles } from './MonthView';
 import styles from './HomePage.module.css';
 
-// Home (#70, decisions of 18.11, Odelya). Before the journey starts: the setup card of #64 and #66.
+// Home (#70, decisions of 18.11, Odelya). Before the journey starts: BeforeStart (31.12).
 // From the 1st, the current month as in Miri's demo 5 (MonthView.tsx), then "your pace" with one
 // wording per tone (rule 6), practice hours, the weekly check-in while it is open (Thursday to
 // Saturday) and the 12 stations strip. On the 1st, a line while last month can still be logged; an
@@ -64,7 +64,7 @@ export function HomePage() {
     return (
       <>
         {title}
-        <SetupCard
+        <BeforeStart
           journey={journey}
           startsOn={startsOn}
           daysLeft={daysUntil(startsOn, now, timeZone)}
@@ -80,81 +80,6 @@ export function HomePage() {
       {title}
       <MonthHome today={today} library={library} />
     </>
-  );
-}
-
-// Formats a date of the form YYYY-MM-DD, read as a calendar day (no time zone shift).
-function formatDay(day: string, language: string, options: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
-    new Date(`${day}T00:00:00Z`),
-  );
-}
-
-// The challenge in words: the user's own wording, or the skill's description.
-function challengeOf(
-  station: { challenge: string | null; skillId: string | null },
-  library: Library,
-  language: string,
-) {
-  const skill = library.skills.find((s) => s.id === station.skillId);
-  return challengeIn(station.challenge, skill, language).title;
-}
-
-// Before the 1st (decisions of 10.11 and 12.11): an invitation to set up the first month with the
-// days left to confirm it, or the confirmed goal, which can still change until the day before.
-function SetupCard({
-  journey,
-  startsOn,
-  daysLeft: left,
-  library,
-  language,
-}: {
-  journey: SetupJourney | null;
-  startsOn: string;
-  daysLeft: number;
-  library: Library | undefined;
-  language: string;
-}) {
-  const { t, i18n } = useTranslation();
-  const lang = language === 'he' ? 'he' : 'en';
-  const dayMonth = formatDay(startsOn, i18n.language, { day: 'numeric', month: 'long' });
-  const month = formatDay(startsOn, i18n.language, { month: 'long' });
-  const station = journey?.station;
-
-  if (station?.confirmedAt) {
-    const lastDay = formatDay(addDays(startsOn, -1), i18n.language, {
-      day: 'numeric',
-      month: 'long',
-    });
-    const sentence = library
-      ? goalSentence(challengeOf(station, library, lang), station, library.units, t, lang)
-      : '';
-    return (
-      <div className={styles.setup}>
-        <h2 className={styles.title}>{t('home.setup.readyTitle', { date: dayMonth })}</h2>
-        <p className={styles.goal}>{sentence}</p>
-        <p className={styles.note}>
-          {t('home.setup.changeUntil', { until: lastDay, date: dayMonth })}
-        </p>
-        <Link to={paths.journeySetupGoal} className={styles.secondary}>
-          {t('home.setup.change')}
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <div className={styles.setup}>
-      <h2 className={styles.title}>{t('journeySetup.startsOn', { date: dayMonth })}</h2>
-      <p>{t('home.setup.text')}</p>
-      <p className={styles.badge}>
-        <Icon name="calendar" />
-        {t('home.setup.daysLeft', { month, count: left })}
-      </p>
-      <Link to={paths.journeySetup} className={styles.primary}>
-        {journey ? t('home.setup.continue') : t('home.setup.start')}
-      </Link>
-    </div>
   );
 }
 

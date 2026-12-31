@@ -157,6 +157,26 @@ const ICONS = {
       <circle cx="8" cy="17" r="2.2" />
     </>
   ),
+  // The install screen (31.12): a phone, and "add to home screen".
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2.5" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  addSquare: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M12 8.5v7M8.5 12h7" />
+    </>
+  ),
+  menu: (
+    <>
+      <circle cx="12" cy="5.5" r="1.3" />
+      <circle cx="12" cy="12" r="1.3" />
+      <circle cx="12" cy="18.5" r="1.3" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof ICONS;

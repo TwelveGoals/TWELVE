@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
+import { InstallOffer } from '@/features/install/InstallSheet';
 import { rememberScreen } from '@/shared/lib/lastScreen';
 import styles from './AppShell.module.css';
 import { SideNav } from './SideNav';
@@ -29,6 +30,8 @@ export function AppShell() {
         </div>
       </main>
       <TabBar />
+      {/* Once, on a phone in the browser: put Twelve on the home screen (31.12). */}
+      <InstallOffer />
     </div>
   );
 }

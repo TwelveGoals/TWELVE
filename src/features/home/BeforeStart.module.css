@@ -1,0 +1,586 @@
+/* Home before the journey starts (31.12, option A of the demo with a little more color, Miri):
+   soft color in the countdown card, the prep icons and the goal's band, never loud. Phone: one
+   column. Tablet: two columns. Desktop: the ring tall on one side, the rest beside it, and what
+   comes next across the width, so there is no empty hole (Miri, 31.12). */
+
+.layout {
+  display: grid;
+  gap: var(--card-gap);
+  grid-template-areas: 'hero' 'goal' 'plan' 'prep' 'next';
+}
+
+.layout > .hero {
+  grid-area: hero;
+}
+
+.layout > .goal,
+.layout > .start {
+  grid-area: goal;
+}
+
+.layout > .plan {
+  grid-area: plan;
+}
+
+.layout > .prep {
+  grid-area: prep;
+}
+
+.layout > .next {
+  grid-area: next;
+}
+
+@container app (min-width: 640px) {
+  .layout[data-ready='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero goal'
+      'hero plan'
+      'prep prep'
+      'next next';
+  }
+
+  .layout[data-ready='false'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero goal'
+      'prep prep'
+      'next next';
+  }
+
+  /* No plan (an older goal without one): the goal takes the hero's height. */
+  .layout[data-ready='true']:not(:has(.plan)) {
+    grid-template-areas:
+      'hero goal'
+      'prep prep'
+      'next next';
+  }
+}
+
+@container app (min-width: 1024px) {
+  .layout[data-ready='true'] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero goal plan'
+      'hero prep prep'
+      'next next next';
+    gap: var(--sp-6) var(--sp-8);
+  }
+
+  .layout > .goal,
+  .layout > .plan {
+    align-content: center;
+  }
+
+  .layout[data-ready='true']:not(:has(.plan)) {
+    grid-template-areas:
+      'hero goal goal'
+      'hero prep prep'
+      'next next next';
+  }
+
+  .layout[data-ready='false'] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero goal goal'
+      'hero prep prep'
+      'next next next';
+    gap: var(--sp-6) var(--sp-8);
+  }
+}
+
+/* ---- Cards ---- */
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-label);
+}
+
+.small {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--subtle);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.small svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* ---- The countdown ---- */
+.hero {
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-6);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(70% 55% at 85% 10%, var(--brand-soft), transparent 72%),
+    radial-gradient(60% 50% at 10% 90%, var(--accent-soft), transparent 72%),
+    radial-gradient(45% 40% at 90% 95%, var(--warn-soft), transparent 70%), var(--glass);
+}
+
+.ring {
+  position: relative;
+  width: min(230px, 66vw);
+  aspect-ratio: 1;
+}
+
+@container app (min-width: 1024px) {
+  .ring {
+    width: 260px;
+  }
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--brand-soft);
+  stroke-width: 11;
+}
+
+.arc {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: arc-grow var(--dur-count) var(--ease-out) both;
+}
+
+[dir='rtl'] .arc {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+@keyframes arc-grow {
+  from {
+    stroke-dasharray: 0 var(--length);
+  }
+}
+
+.dot {
+  fill: var(--faint);
+  opacity: 0.55;
+}
+
+.dotFirst {
+  fill: var(--brand);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 55%, transparent));
+  animation: breathe 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  line-height: 1.1;
+}
+
+.countWord {
+  color: var(--muted);
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-bold);
+}
+
+.number {
+  background: var(--grad-goal) border-box;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 64px;
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.until {
+  margin-top: var(--sp-2);
+  color: var(--subtle);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.eyebrow {
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.heroTitle {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+}
+
+.station {
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---- The goal ---- */
+.goal {
+  overflow: hidden;
+  padding-inline-start: calc(var(--card-padding) + 6px);
+}
+
+/* The skill's category, a thin band along the start. */
+.band {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: var(--cat-grad, var(--grad-brand)) border-box;
+}
+
+.goalHead,
+.goalFoot,
+.prepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+.chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sentence {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.secondary svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Choosing the challenge (no confirmed goal yet) ---- */
+.start {
+  align-content: center;
+  gap: var(--sp-6);
+  background: radial-gradient(80% 70% at 100% 0%, var(--brand-soft), transparent 70%), var(--glass);
+}
+
+.startTitle {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-subheading);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-9);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  box-shadow: var(--glow-brand);
+}
+
+/* ---- The plan ---- */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-2);
+  max-width: 300px;
+}
+
+.week span {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--brand-soft);
+}
+
+.week span[data-on='true'] {
+  background: var(--grad-brand) border-box;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.planText {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Getting ready ---- */
+.progress {
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps,
+.nextList {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container app (min-width: 640px) {
+  .steps,
+  .nextList {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass-strong);
+}
+
+.step[data-done='true'] {
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+}
+
+.step[data-tone='brand'] {
+  --soft: var(--brand-soft);
+  --ink: var(--brand-ink);
+}
+
+.step[data-tone='accent'] {
+  --soft: var(--accent-soft);
+  --ink: var(--accent-ink);
+}
+
+.step[data-tone='warm'] {
+  --soft: var(--warn-soft);
+  --ink: var(--warn-ink);
+}
+
+.step[data-done='true'] {
+  --soft: var(--accent);
+  --ink: var(--on-accent);
+}
+
+.stepIcon,
+.nextIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--soft, var(--brand-soft));
+  color: var(--ink, var(--brand-ink));
+}
+
+.stepIcon svg,
+.nextIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stepText b,
+.nextItem b {
+  display: block;
+  font-weight: var(--fw-bold);
+}
+
+.stepText small,
+.nextItem small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.stepAction {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.stepAction svg {
+  width: 15px;
+  height: 15px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status {
+  color: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---- What comes next ---- */
+.nextItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.nextItem:nth-child(1) .nextIcon {
+  --soft: var(--brand-soft);
+  --ink: var(--brand-ink);
+}
+
+.nextItem:nth-child(2) .nextIcon {
+  --soft: var(--accent-soft);
+  --ink: var(--accent-ink);
+}
+
+.nextItem:nth-child(3) .nextIcon {
+  --soft: var(--warn-soft);
+  --ink: var(--warn-ink);
+}
+
+/* ---- States ---- */
+.primary:hover,
+.secondary:hover,
+.stepAction:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active,
+.secondary:active,
+.stepAction:active {
+  transform: var(--pressed-shift);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.stepAction:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- Entering, one after another ---- */
+.enter {
+  animation: enter var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .arc,
+  .dotFirst {
+    animation: none;
+  }
+}
