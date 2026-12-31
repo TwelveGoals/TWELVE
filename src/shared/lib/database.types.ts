@@ -33,6 +33,7 @@ export type Database = {
       feedback: {
         Row: {
           created_at: string
+          handled_at: string | null
           id: string
           kind: string
           language: string
@@ -43,6 +44,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          handled_at?: string | null
           id?: string
           kind: string
           language: string
@@ -52,6 +54,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          handled_at?: string | null
           id?: string
           kind?: string
           language?: string
@@ -175,6 +178,7 @@ export type Database = {
           is_private: boolean
           language: string
           pending_time_zone: string | null
+          push_types: string[]
           story_seen_at: string | null
           theme: string
           time_zone: string
@@ -192,6 +196,7 @@ export type Database = {
           is_private?: boolean
           language?: string
           pending_time_zone?: string | null
+          push_types?: string[]
           story_seen_at?: string | null
           theme?: string
           time_zone?: string
@@ -208,12 +213,44 @@ export type Database = {
           is_private?: boolean
           language?: string
           pending_time_zone?: string | null
+          push_types?: string[]
           story_seen_at?: string | null
           theme?: string
           time_zone?: string
           tour_done_at?: string | null
           updated_at?: string
           username?: string | null
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          last_used_at: string | null
+          p256dh: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          last_used_at?: string | null
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          last_used_at?: string | null
+          p256dh?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -257,6 +294,7 @@ export type Database = {
           description_he: string | null
           id: string
           is_light: boolean
+          merged_into: string | null
           name_en: string | null
           name_he: string | null
           status: string
@@ -275,6 +313,7 @@ export type Database = {
           description_he?: string | null
           id?: string
           is_light?: boolean
+          merged_into?: string | null
           name_en?: string | null
           name_he?: string | null
           status?: string
@@ -292,6 +331,7 @@ export type Database = {
           description_he?: string | null
           id?: string
           is_light?: boolean
+          merged_into?: string | null
           name_en?: string | null
           name_he?: string | null
           status?: string
@@ -511,6 +551,7 @@ export type Database = {
     }
     Functions: {
       app_now: { Args: Record<PropertyKey, never>; Returns: string }
+      close_account: { Args: Record<PropertyKey, never>; Returns: string }
       goal_availability: {
         Args: {
           audience_size: number
@@ -524,6 +565,12 @@ export type Database = {
         Returns: Json
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      push_results: { Args: { gone: string[]; sent: string[] }; Returns: undefined }
+      restore_account: { Args: Record<PropertyKey, never>; Returns: boolean }
+      save_push_subscription: {
+        Args: { sub_auth: string; sub_endpoint: string; sub_p256dh: string }
+        Returns: undefined
+      }
       mark_notifications_read: {
         Args: Record<PropertyKey, never>
         Returns: number

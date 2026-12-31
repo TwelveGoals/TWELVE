@@ -12,6 +12,23 @@
   -webkit-backdrop-filter: var(--glass-filter);
 }
 
+/* When the page gives the card more height than it needs (a desktop column in settings), the
+   message box takes it, so no empty space is left at the card's bottom (#134). */
+.card {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.form {
+  grid-template-rows: repeat(3, auto) 1fr;
+}
+
+/* After sending, the thank-you and the button stay at the top: the card's extra height is left
+   empty instead of stretching the button over it (found in the pre-launch check, 30.12). */
+.thanks {
+  align-content: start;
+}
+
 .title {
   margin: 0;
   font-size: var(--fs-subheading);
@@ -67,6 +84,7 @@
 
 .message {
   width: 100%;
+  height: 100%;
   min-height: 132px;
   padding: var(--sp-4) var(--sp-5);
   border: 1px solid var(--glass-line);

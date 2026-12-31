@@ -103,7 +103,7 @@ async function wait(ms: number) {
   }
 }
 
-const hiddenStations = () => screen.queryAllByRole('button', { name: /^Reveal / });
+const hiddenStations = () => screen.queryAllByRole('button', { name: /^\d+\. Reveal / });
 
 describe('inspiration story', () => {
   it('tells the story in text first, before the stations', async () => {
@@ -119,7 +119,7 @@ describe('inspiration story', () => {
   it('waits for the opening to type out and for the stations to be in view', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderStory();
-    await screen.findAllByRole('button', { name: /^Reveal / });
+    await screen.findAllByRole('button', { name: /^\d+\. Reveal / });
     scrollIntoView();
     await wait(2000);
     expect(hiddenStations()).toHaveLength(12);
@@ -132,7 +132,7 @@ describe('inspiration story', () => {
 
   it('"continue" appears only after all 12 months', async () => {
     renderStory();
-    fireEvent.click(await screen.findByRole('button', { name: 'Reveal March 2017' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^\d+\. Reveal March 2017$/ }));
     expect(screen.queryByRole('button', { name: "Now it's your turn" })).not.toBeInTheDocument();
   });
 
@@ -148,7 +148,7 @@ describe('inspiration story', () => {
 
   it('reveals a tapped month and every month before it', async () => {
     renderStory();
-    fireEvent.click(await screen.findByRole('button', { name: 'Reveal January 2017' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^\d+\. Reveal January 2017$/ }));
     expect(
       screen.getByRole('button', {
         name: 'November 2016: Memorize the order of a shuffled deck, all 52 cards, in under 2 minutes. Reached',
@@ -162,7 +162,7 @@ describe('inspiration story', () => {
   it('ends with 11 of 12 after the last month is read, then saves the step on "continue"', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const router = renderStory();
-    fireEvent.click(await screen.findByRole('button', { name: 'Reveal October 2017' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^\d+\. Reveal October 2017$/ }));
     expect(screen.getByText('Not reached')).toBeInTheDocument();
     // The ending waits until October's text is typed out.
     expect(screen.queryByRole('heading', { name: '11 out of 12' })).not.toBeInTheDocument();

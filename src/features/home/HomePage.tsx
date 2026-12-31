@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { challengeIn, goalSentence, localName } from '@/features/journey/goalText';
+import { summaryPath } from '@/features/journey/monthSummary';
 import {
   type Library,
   type SetupJourney,
@@ -18,6 +19,7 @@ import {
   type PracticeStatus,
   usePracticeStatus,
 } from '@/features/practice/practice';
+import { inSummaryWeek, summaryReady } from '@/domain/journey';
 import { daysUntil, localDate, nextJourneyStart } from '@/domain/journeyStart';
 import {
   addDays,
@@ -211,6 +213,11 @@ function MonthHome({ today, library }: { today: string; library: Library | undef
         </p>
       )}
 
+      {/* Last month's summary (#120), for the first week of this month. */}
+      {!previousOpen && previous && inSummaryWeek(today) && summaryReady(previous, today) && (
+        <SummaryNote station={previous} />
+      )}
+
       {!previousOpen && setup?.journey && setup.journey.monthIndex > 1 && (
         <NextMonthNote
           startsOn={setup.journey.startsOn}
@@ -285,6 +292,26 @@ function NextMonthNote({
   );
 }
 
+// Last month's summary is ready (#120, decision of 15.12), in the top line for this month's first
+// week; then it stays on the journey page.
+function SummaryNote({ station }: { station: PracticeStation }) {
+  const { t, i18n } = useTranslation();
+  const month = formatDay(station.startsOn, i18n.language, { month: 'long' });
+  return (
+    <p
+      className={`${styles.previous} ${styles.nextMonth} ${styles.enter}`}
+      style={{ ...order(0), gridArea: 'note' }}
+      data-ready
+    >
+      <Icon name="trophy" />
+      <span>{t('home.summary.ready', { month })}</span>
+      <Link to={summaryPath(station.monthIndex)} className={styles.nextMonthLink}>
+        {t('home.summary.cta')}
+      </Link>
+    </p>
+  );
+}
+
 const CLOCK_UNITS = new Set(['seconds', 'minutes', 'hours']);
 
 // In an empty month, last month (decision of 20.11, Odelya): on the 1st, while its sessions can still
@@ -352,6 +379,11 @@ function LastMonthCard({
       {open && (
         <Link to={paths.logPractice} className={styles.secondaryButton}>
           {t('home.lastMonth.log', { month })}
+        </Link>
+      )}
+      {summaryReady(station, today) && (
+        <Link to={summaryPath(station.monthIndex)} className={styles.secondaryButton}>
+          {t('home.summary.cta')}
         </Link>
       )}
     </section>

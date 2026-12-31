@@ -1,23 +1,373 @@
-/* Settings and the profile, until they are built (sprint 6): the page's card, and beside it
-   feedback (settings) or inviting friends (profile), #91.
-   Phone and tablet: one column. Desktop: two columns under the title, on the wider page. */
+/* Settings (#121): the journey card on top, then glass cards by topic. Phone: one column. From
+   640px the cards flow into two columns, each card where it fits (CSS columns), so the columns end
+   close together with no hole under a short card. On desktop, three columns across the wide page,
+   so it reads as a desktop page, not a stretched tablet (Miri, 21.12, #134). */
 .page {
   display: grid;
-  gap: var(--sp-6);
-  align-items: start;
+  gap: var(--card-gap);
 }
 
-/* The grid's gap already spaces the title from the cards. */
 .page > header {
   margin-block-end: 0;
 }
 
-@container app (min-width: 1024px) {
-  .page {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.card {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.cards {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+@container app (min-width: 640px) {
+  .cards {
+    display: block;
+    columns: 2;
+    column-gap: var(--card-gap);
   }
 
-  .page > header {
-    grid-column: 1 / -1;
+  .slot {
+    break-inside: avoid;
+    margin-block-end: var(--card-gap);
   }
+}
+
+/* Phone and tablet: the columns are not boxes of their own, the cards flow. */
+.column {
+  display: contents;
+}
+
+@container app (min-width: 1024px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+    columns: auto;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+  }
+
+  .column > .slot {
+    margin-block-end: 0;
+  }
+
+  /* The last card of each column grows to the column's end: no hole under any column. */
+  .column > .slot:last-child {
+    flex: 1;
+  }
+
+  .fill {
+    display: grid;
+  }
+}
+
+.slot > * {
+  margin: 0;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-heavy);
+}
+
+.cardIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand-ink);
+}
+
+.cardIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+/* The journey card: the ring with the user's initial, the name, where the journey stands. */
+.journey {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-7);
+  --ring-size: 112px;
+  --ring-size-wide: 128px;
+}
+
+.journeyText {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  text-overflow: ellipsis;
+}
+
+.initial {
+  font-size: 22px;
+  font-weight: var(--fw-heavy);
+}
+
+/* Light, dark, the device's: each a small picture of itself. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.tile {
+  display: grid;
+  gap: var(--sp-3);
+  min-height: var(--target-primary);
+  padding: var(--sp-3);
+  border: 2px solid transparent;
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.tile[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-weight: var(--fw-semibold);
+}
+
+.swatch {
+  height: 44px;
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
+}
+
+.swatch[data-theme-swatch='light'] {
+  background: linear-gradient(160deg, #f6f3ff, #e4dcff) border-box;
+}
+
+.swatch[data-theme-swatch='dark'] {
+  background: linear-gradient(160deg, #1d1838, #2f2766) border-box;
+}
+
+.swatch[data-theme-swatch='system'] {
+  background: linear-gradient(90deg, #efeaff 50%, #26214d 50%) border-box;
+}
+
+/* Form of address: a speech bubble that says how the app will sound, then the three choices. */
+.bubble {
+  justify-self: start;
+  min-height: 1lh;
+  margin: 0;
+  padding: var(--sp-4) var(--sp-6);
+  border-radius: 18px 18px 18px 4px;
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-heavy);
+  animation: pop 0.3s ease-out;
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-ctl);
+  background: var(--glass);
+}
+
+.segment {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-3);
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Privacy: the same two choices as in the profile step. */
+.options {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  min-height: var(--target-primary);
+  padding: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--brand);
+  background: var(--glass-strong);
+}
+
+.option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+
+.optionTitle {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+
+.optionHint {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.tile:hover,
+.segment:hover,
+.option:hover {
+  filter: var(--hover-filter);
+}
+
+.tile:focus-visible,
+.segment:focus-visible,
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* "Saved", floating above the bottom bar for a moment. Empty, it takes no room. */
+.note {
+  position: fixed;
+  inset-block-end: calc(var(--sp-9, 40px) + 64px);
+  inset-inline-start: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-6);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+:dir(rtl) .note {
+  translate: 50% 0;
+}
+
+.note:empty {
+  display: none;
+}
+
+.note[data-tone='saved'] {
+  color: var(--accent-ink);
+}
+
+.note[data-tone='failed'] {
+  color: var(--warn-ink);
+}
+
+.note svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-weight: var(--fw-heavy);
+  text-decoration: none;
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+.adminLink:hover {
+  filter: var(--hover-filter);
 }

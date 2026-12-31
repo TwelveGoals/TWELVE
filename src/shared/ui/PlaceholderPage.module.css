@@ -14,3 +14,10 @@
 .text {
   color: var(--muted);
 }
+
+/* A link inside (settings, from the profile on a phone) is a full secondary target (36px). */
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-secondary);
+}

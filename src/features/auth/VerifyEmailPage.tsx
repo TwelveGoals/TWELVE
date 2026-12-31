@@ -126,9 +126,13 @@ export function VerifyEmailPage() {
           {status === 'sending' ? t('auth.submitting') : t('auth.verify.resend')}
         </button>
       )}
-      <Link to={paths.signIn} className={styles.link}>
-        {t('auth.verify.backToSignIn')}
-      </Link>
+      {/* For everyone, so it reveals nothing: a repeated sign-up gets no email (#112). */}
+      <p className={styles.muted}>
+        {t('auth.verify.alreadySignedUp')}{' '}
+        <Link to={paths.signIn} className={styles.link}>
+          {t('auth.verify.signInInstead')}
+        </Link>
+      </p>
     </section>
   );
 }

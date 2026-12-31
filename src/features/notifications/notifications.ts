@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { paths } from '@/app/paths';
+import { summaryPath } from '@/features/journey/monthSummary';
 import { supabase } from '@/shared/lib/supabase';
 
 // The bell (#92, decisions of 28.11). The database stores each notification's type and parameters,
@@ -12,6 +13,8 @@ export const NOTIFICATION_TYPES = [
   'empty_month_3',
   'empty_month_1',
   'log_on_time',
+  'month_summary',
+  'skill_suggested',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
@@ -91,13 +94,17 @@ export function useMarkAllRead(userId: string | undefined) {
   });
 }
 
-// Where each notification leads.
-export function notificationLink(type: NotificationType) {
+// Where each notification leads. The month summary carries its month's index (#120).
+export function notificationLink(type: NotificationType, params: Record<string, unknown> = {}) {
   switch (type) {
+    case 'month_summary':
+      return typeof params.index === 'number' ? summaryPath(params.index) : paths.journey;
     case 'checkin_open':
       return paths.checkIn;
     case 'log_on_time':
       return paths.logPractice;
+    case 'skill_suggested':
+      return paths.admin;
     default:
       // An empty month: straight to choosing its challenge (#94, #119).
       return paths.journeySetup;

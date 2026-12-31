@@ -5,9 +5,11 @@ export const paths = {
   journeySetup: '/journey/setup',
   journeySetupGoal: '/journey/setup/goal',
   journeySetupConfirm: '/journey/setup/confirm',
+  monthSummary: '/journey/month/:index',
   milestones: '/milestones',
   profile: '/profile',
   settings: '/settings',
+  admin: '/admin',
   logPractice: '/log',
   checkIn: '/check-in',
   signIn: '/sign-in',
@@ -20,4 +22,5 @@ export const paths = {
   tour: '/tour',
   profileSetup: '/profile-setup',
   terms: '/terms',
+  accountClosed: '/account-closed',
 } as const;

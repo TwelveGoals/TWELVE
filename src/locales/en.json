@@ -4,6 +4,7 @@
   },
   "nav": {
     "main": "Main navigation",
+    "skip": "Skip to content",
     "home": "Home",
     "journey": "Journey",
     "milestones": "Milestones",
@@ -50,11 +51,13 @@
       "notArrived": "Not there? Check the spam folder, or send it again.",
       "resend": "Send a new code",
       "resent": "Sent. Check your inbox.",
-      "backToSignIn": "Back to sign in",
       "codeSentTo": "A 6-digit code was sent to <email>{{email}}</email>. Please enter it here:",
       "codeLabel": "Code digit",
       "wrongCode": "That code doesn't match. Check the email and try again, or send a new code.",
-      "verified": "Confirmed! On to the story…"
+      "verified": "Confirmed! On to the story…",
+      "alreadySignedUp": "Already signed up before?",
+      "signInInstead": "Sign in",
+      "backToSignIn": "Back to sign in"
     },
     "google": "Continue with Google",
     "or": "or",
@@ -149,10 +152,6 @@
       "result": {
         "title": "The result comes from your logs",
         "text": "One session that meets the number and every condition is enough, and \"Reached\" shows right away. You can finish logging until one day after the month ends."
-      },
-      "follow": {
-        "title": "Follow and cheer",
-        "text": "Follow people on the same path, see their milestones and cheer them on."
       }
     }
   },
@@ -185,9 +184,9 @@
     },
     "privacy": "Who can see your profile?",
     "private": "Private",
-    "privateHint": "Your name is shown, but your milestones are visible only to followers you approve.",
+    "privateHint": "When sharing arrives, your milestones will be visible only to people you approve.",
     "public": "Public",
-    "publicHint": "Anyone signed in can follow you and see your milestones.",
+    "publicHint": "When sharing arrives, anyone signed in will be able to see your milestones.",
     "privacyNote": "You can change this any time in settings.",
     "submit": "Start my journey",
     "failed": "Saving failed. Try again."
@@ -446,6 +445,10 @@
       "cta": "Choose the challenge",
       "change": "Change the goal",
       "choose_two": "{{month}} starts in 2 days and has no goal yet."
+    },
+    "summary": {
+      "ready": "{{month}}'s summary is ready.",
+      "cta": "See the summary"
     }
   },
   "theme": {
@@ -629,7 +632,6 @@
       "reached_one": "1 goal reached",
       "reached_other": "{{count}} goals reached",
       "stations": "The 12 months",
-      "stationLabel": "{{month}}: {{state}}",
       "states": {
         "reached": "Reached",
         "missed": "Not reached",
@@ -707,16 +709,16 @@
     "title": "Terms of Use and Privacy Policy",
     "updated": "Last updated: {{date}}",
     "contents": "On this page",
-    "beta": "This is the beta version. A lawyer reviews these terms before launch, and when they change we will ask you to accept them again.",
+    "notice": "When these terms change, we will ask you to accept them again.",
     "terms": {
       "title": "Terms of use",
       "what": {
         "title": "What Twelve is",
         "body": "Twelve is an app that helps you learn a new skill every month, for 12 months: you choose a measurable goal, log your practice and check in every week. It is run by Miri Yaakobi and Odelya Gil (\"we\") as an independent project."
       },
-      "beta": {
-        "title": "Beta",
-        "body": "The app is being tested. It may have bugs, change, or include unfinished features. The beta is free."
+      "early": {
+        "title": "First version",
+        "body": "The app is new. It may have bugs or change. Using it is free."
       },
       "account": {
         "title": "Your account",
@@ -740,7 +742,7 @@
       },
       "delete": {
         "title": "Deleting your account",
-        "body": "During the beta, ask us at {{mail}} to delete your account. Deleting it from settings comes later. Once deleted, the account closes at once, you have 14 days to restore it, and then everything is permanently deleted."
+        "body": "You can delete your account in settings, on the Account card. It closes at once, you have 14 days to restore it by signing in, and then everything is permanently deleted. You can also ask us at {{mail}}."
       },
       "liability": {
         "title": "Liability",
@@ -826,7 +828,220 @@
       "empty_month_7": "{{month}} starts in a week and has no goal yet. Pick a skill?",
       "empty_month_3": "{{month}} starts in 3 days. A goal set now locks on the 1st.",
       "empty_month_1": "{{month}} starts tomorrow. Without a confirmed goal by tonight, it stays empty.",
-      "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal."
+      "log_on_time": "{{month}} ends in 2 days. A session that isn't logged doesn't count toward the goal.",
+      "month_summary": "{{month}}'s summary is ready. A look back at the month.",
+      "skill_suggested": "New skill suggestion: {{name}}. Waiting in the admin screen."
+    }
+  },
+  "summary": {
+    "title": "Month summary",
+    "open": "Month summary",
+    "kicker": "Month {{index}} · {{month}}",
+    "reachedOn": "The goal was reached on {{date}}.",
+    "reachedLine": "The goal was reached.",
+    "missedLine": "This time the goal wasn't reached.",
+    "sessions": "Sessions",
+    "sessionsOf": "of {{plan}} planned",
+    "hours": "Practice hours",
+    "hoursOf": "of {{plan}} planned",
+    "days": "Days practiced",
+    "daysOf": "of {{total}}",
+    "noCheckins": "No weekly check-ins this month.",
+    "helped": "Helped:",
+    "hindered": "Got in the way:",
+    "closing": {
+      "reached": "Well done. One month, one skill, and the goal was met.",
+      "missed": "Not this time. The practice isn't lost, and the same goal can come back after a month's break."
+    },
+    "toMonth": "On to {{month}}",
+    "toJourney": "The whole journey",
+    "notReady": "This month's summary isn't ready yet. It's ready once the month has ended and its result is set.",
+    "hero": {
+      "reached": "Achieved!",
+      "missed": "Not this time",
+      "numbers": "Goal {{target}} · actual {{best}}",
+      "target": "Goal {{target}}",
+      "doneOn": "Done on {{date}}"
+    },
+    "path": {
+      "title": "The road to the goal",
+      "fromTo": "From {{from}} to {{to}}.",
+      "one": "One result: {{value}}.",
+      "none": "No results were logged this month.",
+      "streak": "{{count}} of {{target}}.",
+      "days": "Days practiced: {{count}}.",
+      "goal": "Goal {{target}}"
+    },
+    "weatherTitle": "The month's weather"
+  },
+  "milestones": {
+    "soon": {
+      "title": "Milestones are on the way",
+      "text": "Soon you will find milestones from the community here, and a way to cheer each other on. The crane is already on it."
+    }
+  },
+  "settings": {
+    "journey": {
+      "none": "Your journey starts once you set it up",
+      "before": "Your journey starts on {{date}}",
+      "month": "Month {{index}} of 12",
+      "done": "The journey is complete"
+    },
+    "look": {
+      "title": "Language and look"
+    },
+    "address": {
+      "title": "In Hebrew, how should we address you?",
+      "note": "Only the Hebrew changes."
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "text": "Every notification arrives in the bell. They can also come to this device.",
+      "phone": {
+        "title": "Notifications on this device",
+        "on": "On. What comes here is below.",
+        "off": "Off. Everything stays in the bell.",
+        "unavailable": "This browser can't show notifications. Try Chrome, Edge, Firefox or Safari.",
+        "blocked": "Notifications for Twelve are blocked in this browser. Allow them in the site settings (the lock next to the address), then turn this on.",
+        "install": "On iPhone and iPad, notifications work once Twelve is on the home screen (iOS 16.4 and up):",
+        "steps": {
+          "share": "Tap Share at the bottom of Safari.",
+          "add": "Choose \"Add to Home Screen\".",
+          "open": "Open Twelve from the home screen and turn this on there."
+        },
+        "kindsTitle": "What comes to this device",
+        "kinds": {
+          "reminders": "Reminders",
+          "remindersHint": "Before an empty month, and to log on time at the month's end.",
+          "checkin": "Weekly check-in",
+          "checkinHint": "When this week's check-in opens.",
+          "summary": "Month summary",
+          "summaryHint": "When a month's summary is ready.",
+          "admin": "Skill suggestions",
+          "adminHint": "When someone suggests a new skill (admins)."
+        }
+      }
+    },
+    "account": {
+      "title": "Account"
+    },
+    "saved": "Saved",
+    "failed": "Couldn't save. Try again.",
+    "admin": {
+      "title": "Admin",
+      "open": "Open the admin screen",
+      "calm": "Nothing waiting right now.",
+      "waiting_one": "One thing is waiting for you.",
+      "waiting_two": "{{count}} things are waiting for you.",
+      "waiting_other": "{{count}} things are waiting for you."
+    }
+  },
+  "account": {
+    "closed": {
+      "title": "Your account is closed",
+      "text": "Everything will be permanently deleted on {{date}}. Until then you can restore it, just as it was.",
+      "expired": "The 14 days to restore this account have passed, and it is being deleted.",
+      "restore": "Restore my account",
+      "failed": "We couldn't restore the account. Please try again."
+    },
+    "close": {
+      "open": "Close my account",
+      "title": "Close your account?",
+      "text": "It closes right away, and on {{date}} everything is permanently deleted: your journey, practice logs, check-ins and profile.",
+      "restore": "Until {{date}} you can sign in and restore it.",
+      "confirm": "Close my account",
+      "cancel": "Cancel",
+      "failed": "We couldn't close the account. Please try again."
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "back": "Back to settings",
+    "loading": "Loading…",
+    "failed": "The admin screen did not load. Try again in a moment.",
+    "failedSave": "That did not save. Try again.",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "missing": "Fill in before publishing: {{list}}.",
+    "counts": {
+      "suggestions": "suggestions waiting",
+      "feedback": "new feedback",
+      "library": "skills in the library"
+    },
+    "queue": {
+      "title": "Suggestions",
+      "position_one": "One waiting",
+      "position_two": "{{count}} waiting, one at a time",
+      "position_other": "{{count}} waiting, one at a time",
+      "suggested": "Suggested on {{date}}",
+      "publish": "Publish to the library",
+      "merge": "Already in the library",
+      "reject": "Reject",
+      "later": "Later",
+      "mergeWith": "The same as which skill?",
+      "mergeNote": "The suggestion leaves the queue. Whoever suggested it keeps her goal as it is; next time she will find the library skill.",
+      "mergeConfirm": "Merge",
+      "chooseMerge": "Choose the skill it is the same as.",
+      "doneTitle": "All done",
+      "doneText": "No suggestions waiting. New ones show up here and in the bell."
+    },
+    "fields": {
+      "nameHe": "Name in Hebrew",
+      "nameEn": "Name in English",
+      "descriptionHe": "Description in Hebrew",
+      "descriptionEn": "Description in English",
+      "goal": "the default goal",
+      "category": "Category",
+      "metric": "Default goal",
+      "target": "Number",
+      "unit": "Unit",
+      "choose": "Choose…",
+      "missing": "Missing",
+      "light": "A light challenge",
+      "lightHint": "Offered for an empty month."
+    },
+    "library": {
+      "title": "The library",
+      "search": "Search the library",
+      "none": "No skill matches.",
+      "light": "Light",
+      "hidden": "Hidden",
+      "hiddenNote": "Hidden: not offered, kept by whoever chose it.",
+      "publishedNote": "In the library",
+      "save": "Save",
+      "hide": "Hide from the library",
+      "show": "Show in the library again",
+      "close": "Close"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "filter": "Feedback type",
+      "kinds": {
+        "all": "All",
+        "bug": "Bug",
+        "idea": "Idea",
+        "other": "Other"
+      },
+      "markHandled": "Handled",
+      "handled": "Handled",
+      "none": "All feedback is handled.",
+      "showHandled_one": "Show one handled",
+      "showHandled_two": "Show {{count}} handled",
+      "showHandled_other": "Show {{count}} handled",
+      "hideHandled": "Hide handled"
+    }
+  },
+  "push": {
+    "prompt": {
+      "title": "A reminder on your phone?",
+      "text": "A few days before the month ends, so no session goes unlogged, and before a month without a goal. Nothing else unless you choose it in settings.",
+      "install": "On iPhone, first add Twelve to the home screen:",
+      "allow": "Yes, remind me",
+      "later": "Not now",
+      "done": "Done. Reminders will come to this device."
     }
   }
 }

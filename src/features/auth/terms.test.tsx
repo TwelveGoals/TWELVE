@@ -12,14 +12,14 @@ describe('the terms page (#100)', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('shows the published beta version, both parts and every section', () => {
-    expect(TERMS_VERSION).toBe('beta-2026-12');
+  it('shows the published launch version, both parts and every section', () => {
+    expect(TERMS_VERSION).toBe('launch-2026-12');
     render(<TermsPage />, { wrapper: MemoryRouter });
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Terms of Use and Privacy Policy',
     );
-    expect(screen.getByText('Last updated: December 3, 2026')).toBeInTheDocument();
+    expect(screen.getByText('Last updated: December 31, 2026')).toBeInTheDocument();
     const terms = screen.getByRole('region', { name: 'Terms of use' });
     const privacy = screen.getByRole('region', { name: 'Privacy policy' });
     expect(within(terms).getAllByRole('heading', { level: 3 })).toHaveLength(12);

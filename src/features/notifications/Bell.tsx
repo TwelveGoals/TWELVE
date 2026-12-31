@@ -24,6 +24,8 @@ const ICONS: Record<NotificationType, IconName> = {
   empty_month_3: 'compass',
   empty_month_1: 'compass',
   log_on_time: 'pencil',
+  month_summary: 'trophy',
+  skill_suggested: 'plusSpark',
 };
 
 const TONES: Record<NotificationType, string | undefined> = {
@@ -32,6 +34,8 @@ const TONES: Record<NotificationType, string | undefined> = {
   empty_month_3: styles.toneGold,
   empty_month_1: styles.toneGold,
   log_on_time: styles.toneSoft,
+  month_summary: styles.toneBrand,
+  skill_suggested: styles.toneSoft,
 };
 
 // The bell at the top of every screen (#92, decisions of 28.11). A badge counts the unread ones.
@@ -176,6 +180,7 @@ export function Bell() {
                             index={index}
                             text={t(`bell.types.${item.type}`, {
                               month: monthName(item.params, i18n.language),
+                              name: typeof item.params.name === 'string' ? item.params.name : '',
                             })}
                             when={whenText(item.createdAt, now(), i18n.language)}
                             newLabel={t('bell.new')}
@@ -223,7 +228,7 @@ function Item({ item, isNew, index, text, when, newLabel, onOpen }: ItemProps) {
   return (
     <li className={styles.item} style={{ '--i': index } as CSSProperties}>
       <Link
-        to={notificationLink(item.type)}
+        to={notificationLink(item.type, item.params)}
         className={isNew ? `${styles.link} ${styles.isNew}` : styles.link}
         onClick={onOpen}
       >

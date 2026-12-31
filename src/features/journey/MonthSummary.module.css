@@ -1,0 +1,395 @@
+/* The month summary (#136, option D). Phone and tablet: one column, the moment, the numbers, the
+   road to the goal, the month's weather and the way on. Desktop (1024): the moment and the numbers
+   beside the chart, then the weather across, then the way on. Cards keep their own height; only
+   the chart stretches to the column beside it, and its plot fills that height. */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'main'
+    'path'
+    'weather'
+    'end';
+  gap: var(--card-gap);
+  align-items: start;
+}
+
+/* The moment and its numbers stay together, whatever the chart beside them does. */
+.main {
+  display: grid;
+  gap: var(--card-gap);
+  align-content: start;
+  min-width: 0;
+}
+
+@container app (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'main path'
+      'weather weather'
+      'end end';
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.notReady {
+  justify-items: start;
+}
+
+/* The month: the ring, then its words. */
+
+.hero {
+  justify-items: center;
+  text-align: center;
+}
+
+.heroText {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: center;
+  min-width: 0;
+}
+
+@container app (min-width: 640px) {
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-8);
+    justify-items: start;
+    text-align: start;
+  }
+
+  .heroText {
+    justify-items: start;
+  }
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.title {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+}
+
+.verdict {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-heavy);
+  line-height: 1.1;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero[data-state='missed'] .verdict {
+  background: none;
+  color: var(--warn-ink);
+}
+
+.numbers {
+  color: var(--muted);
+  font-weight: var(--fw-bold);
+  unicode-bidi: isolate;
+}
+
+.goal {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* The numbers: three in a row, each with a bar against the plan. */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap);
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-tile);
+  background: var(--glass);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.stat dd {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+}
+
+.big {
+  font-size: var(--fs-number);
+  font-weight: var(--fw-heavy);
+  line-height: 1;
+  unicode-bidi: isolate;
+}
+
+.of {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.bar {
+  display: block;
+  height: 6px;
+  margin-block-start: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--glass-line);
+  overflow: hidden;
+}
+
+.bar::after {
+  content: '';
+  display: block;
+  width: calc(var(--share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cat, var(--brand));
+  animation: fill var(--dur-count) ease-out both;
+}
+
+.bar[data-full]::after {
+  background: var(--accent);
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+/* The road to the goal: its words on top, the chart filling the rest. */
+
+.path {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+@container app (min-width: 1024px) {
+  .path {
+    align-self: stretch;
+  }
+}
+
+.pathHead {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.headline {
+  font-size: var(--fs-goal);
+  font-weight: var(--fw-heavy);
+  unicode-bidi: isolate;
+}
+
+/* The month's weather: each week as a small sky. On a phone and a tablet the skies sit in a row and
+   her words follow below; on a desktop each week holds its own words. */
+
+.cardTitle {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+}
+
+.weekList {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks, 4), minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--glass-strong);
+  text-align: center;
+}
+
+.sky {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-icon);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.sky[data-feeling='good'],
+.sky[data-feeling='great'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.sky svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feeling {
+  font-size: var(--fs-body-strong);
+}
+
+.range {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  unicode-bidi: isolate;
+}
+
+.weekNotes,
+.rangeLong {
+  display: none;
+}
+
+.noteList {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteItem {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+@container app (min-width: 1024px) {
+  .weekList {
+    gap: var(--sp-3);
+  }
+
+  .rangeShort {
+    display: none;
+  }
+
+  .rangeLong {
+    display: inline;
+  }
+
+  .week {
+    justify-items: start;
+    padding: var(--sp-5);
+    text-align: start;
+  }
+
+  .weekNotes {
+    display: grid;
+    gap: var(--sp-1);
+    margin-block-start: var(--sp-2);
+  }
+
+  .noteList {
+    display: none;
+  }
+}
+
+.notes {
+  overflow-wrap: break-word;
+}
+
+.notesLabel {
+  margin-inline-end: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+/* The end: a word on the month, and the way on. */
+
+.closing {
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-btn);
+  font-weight: var(--fw-heavy);
+  text-decoration: none;
+}
+
+.primary {
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-8);
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  box-shadow: var(--glow-brand), var(--btn-highlight);
+}
+
+.secondary {
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-7);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    animation: none;
+  }
+}

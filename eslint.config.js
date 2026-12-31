@@ -36,5 +36,10 @@ export default tseslint.config(
     files: ['*.config.{js,ts}', 'scripts/**/*', 'e2e/**/*'],
     languageOptions: { globals: globals.node },
   },
+  // Edge Functions run on Deno (#122).
+  {
+    files: ['supabase/functions/**/*.ts'],
+    languageOptions: { globals: { ...globals.browser, Deno: 'readonly' } },
+  },
   prettier,
 );

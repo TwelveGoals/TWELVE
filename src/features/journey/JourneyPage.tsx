@@ -4,7 +4,13 @@ import { Link } from 'react-router';
 import { paths } from '@/app/paths';
 import { useSession } from '@/features/auth/session';
 import { categoryColors } from '@/features/home/home';
-import { calendarOf, defaultMonth, type StationState, stationState } from '@/domain/journey';
+import {
+  calendarOf,
+  defaultMonth,
+  type StationState,
+  stationState,
+  summaryReady,
+} from '@/domain/journey';
 import { localDate } from '@/domain/journeyStart';
 import { bestValue, type ClockUnit, toClock } from '@/domain/practice';
 import { useAppNow } from '@/shared/lib/clock';
@@ -12,6 +18,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { CATEGORY_ICONS } from './categoryIcons';
 import { challengeIn, goalConditions, goalSentence, localName } from './goalText';
+import { summaryPath } from './monthSummary';
 import { type Library, useJourneyStatus, useSkillLibrary } from './journeySetup';
 import {
   type DayLog,
@@ -88,7 +95,6 @@ export function JourneyPage() {
             {timeline.map((s) => {
               const state = states.get(s.monthIndex)!;
               const skill = library.skills.find((k) => k.id === s.skillId);
-              const name = monthName(s.startsOn, language, 'long');
               return (
                 <li key={s.monthIndex}>
                   <button
@@ -96,21 +102,20 @@ export function JourneyPage() {
                     className={styles.station}
                     data-state={state}
                     aria-pressed={s.monthIndex === opened}
-                    aria-label={t('journey.page.stationLabel', {
-                      month: name,
-                      state: t(`journey.page.states.${state}`),
-                    })}
                     onClick={() => setChosen(s.monthIndex)}
                   >
+                    {/* The name is the words on the button, then the state, so a voice user can
+                        say what they see (WCAG 2.5.3). */}
                     <span className={styles.dot} aria-hidden="true">
                       {state === 'reached' ? <Icon name="check" /> : s.monthIndex}
                     </span>
-                    <span className={styles.stationMonth} aria-hidden="true">
+                    <span className={styles.stationMonth}>
                       {monthName(s.startsOn, language, 'short')}
-                    </span>
-                    <span className={styles.stationSkill} aria-hidden="true">
+                    </span>{' '}
+                    <span className={styles.stationSkill}>
                       {skill ? localName(skill, language === 'he' ? 'he' : 'en') : ''}
                     </span>
+                    <span className={styles.srOnly}>, {t(`journey.page.states.${state}`)}</span>
                   </button>
                 </li>
               );
@@ -252,6 +257,12 @@ function MonthPanel({
         {station.startsOn === nextMonthOf(today) && (
           <Link to={paths.journeySetup} className={styles.setNext}>
             {station.confirmedAt ? t('home.nextMonth.change') : t('home.nextMonth.cta')}
+          </Link>
+        )}
+        {/* A month that ended with its result has a summary of its own (#120). */}
+        {summaryReady(station, today) && (
+          <Link to={summaryPath(station.monthIndex)} className={styles.setNext}>
+            {t('summary.open')}
           </Link>
         )}
         {logs.length > 0 && (

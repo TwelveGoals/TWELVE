@@ -16,6 +16,7 @@ import {
   libraryKey,
   suggestSkill,
   useSetupJourney,
+  isPickable,
   useSkillLibrary,
   type Library,
   type Skill,
@@ -74,7 +75,13 @@ export function ChooseSkillPage() {
   return (
     <SkillChooser
       key={journey?.station.skillId ?? 'none'}
-      library={library.data}
+      library={{
+        ...library.data,
+        // The library and her waiting suggestions, plus the skill already chosen, even if hidden since.
+        skills: library.data.skills.filter(
+          (skill) => isPickable(skill, userId) || skill.id === journey?.station.skillId,
+        ),
+      }}
       initialSkillId={journey?.station.skillId ?? null}
       initialChallenge={journey?.station.challenge ?? null}
       startsOn={startsOn}

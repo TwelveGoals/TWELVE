@@ -79,36 +79,48 @@ export function journeyKey(userId: string | undefined) {
   return ['journey', userId, 'current'] as const;
 }
 
-// Categories, units, and the skills a user may pick: published ones and her own suggestions.
+// Categories, units, and the user's skills: published ones, her own suggestions, and any skill her
+// journey uses, even one an admin hid, rejected or merged since (#123), so its name still shows.
 // (RLS also shows admins everyone's suggestions, which nobody else may pick.)
+// Only some of them are offered for picking: see isPickable.
 export function useSkillLibrary(userId: string | undefined) {
   return useQuery({
     queryKey: [...libraryKey, userId],
     enabled: Boolean(userId),
     staleTime: 10 * 60_000,
     queryFn: async (): Promise<Library> => {
-      const [categories, skills, units] = await Promise.all([
+      const [categories, skills, units, stations] = await Promise.all([
         supabase.from('skill_categories').select('id, code, name_he, name_en').order('sort_order'),
         supabase
           .from('skills')
           .select(
             'id, category_id, name_he, name_en, description_he, description_en, default_metric_type, default_target, default_unit_id, status, suggested_by',
-          )
-          .in('status', ['published', 'pending']),
+          ),
         supabase.from('units').select('id, code, metric_type, name_he, name_en, lower_is_harder'),
+        supabase.from('stations').select('skill_id').eq('user_id', userId!),
       ]);
       if (categories.error) throw categories.error;
       if (skills.error) throw skills.error;
       if (units.error) throw units.error;
+      if (stations.error) throw stations.error;
+      const chosen = new Set(stations.data.map((s) => s.skill_id));
       return {
         categories: categories.data,
         skills: skills.data.filter(
-          (skill) => skill.status === 'published' || skill.suggested_by === userId,
+          (skill) =>
+            skill.status === 'published' || skill.suggested_by === userId || chosen.has(skill.id),
         ),
         units: units.data,
       };
     },
   });
+}
+
+// Offered when choosing a skill: the library, and the user's own suggestions still waiting.
+export function isPickable(skill: Skill, userId: string | undefined) {
+  return (
+    skill.status === 'published' || (skill.status === 'pending' && skill.suggested_by === userId)
+  );
 }
 
 // The user's latest journey with its first station, and her time zone for dates before it exists.

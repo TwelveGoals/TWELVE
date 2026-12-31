@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, setLanguage } from '@/shared/lib/i18n';
+import { type Language, LANGUAGES, setLanguage } from '@/shared/lib/i18n';
 import { LiquidIndicator } from './LiquidIndicator';
 import styles from './LanguageSwitch.module.css';
 
-export function LanguageSwitch() {
+// onChange: settings also keeps the choice in the profile (#121).
+export function LanguageSwitch({ onChange }: { onChange?: (language: Language) => void } = {}) {
   const { t, i18n } = useTranslation();
 
   return (
@@ -19,7 +20,10 @@ export function LanguageSwitch() {
           lang={lang}
           className={styles.option}
           aria-pressed={i18n.language === lang}
-          onClick={() => void setLanguage(lang)}
+          onClick={() => {
+            void setLanguage(lang);
+            onChange?.(lang);
+          }}
         >
           {t(`language.${lang}`)}
         </button>

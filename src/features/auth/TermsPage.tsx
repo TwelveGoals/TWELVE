@@ -2,14 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { TERMS_PUBLISHED_ON } from './terms';
 import styles from './TermsPage.module.css';
 
-// The terms of use and the privacy policy for the beta (#100, decisions of 29.11). The text lives
+// The terms of use and the privacy policy (#100, decisions of 29.11; launch version 30.12). The text lives
 // in the locale files, so the translation check keeps Hebrew and English section for section. The
-// order of the sections lives here. A lawyer reviews it before launch.
+// order of the sections lives here. Not yet reviewed by a lawyer (planned after launch).
 const MAIL = 'team@twelvegoals.app';
 
 const TERMS = [
   'what',
-  'beta',
+  'early',
   'account',
   'content',
   'lock',
@@ -66,7 +66,7 @@ export function TermsPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>{t('legal.title')}</h1>
         <p className={styles.muted}>{t('legal.updated', { date })}</p>
-        <p className={styles.note}>{t('legal.beta')}</p>
+        <p className={styles.note}>{t('legal.notice')}</p>
         <nav aria-label={t('legal.contents')} className={styles.contents}>
           <a href="#terms">{t('legal.terms.title')}</a>
           <a href="#privacy">{t('legal.privacy.title')}</a>

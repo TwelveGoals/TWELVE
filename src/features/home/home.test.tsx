@@ -426,7 +426,20 @@ describe('home, other months', () => {
         "December's goal was not reached this time. Next time is a fresh start.",
       ),
     ).toBeInTheDocument();
-    expect(within(card).queryByRole('link')).not.toBeInTheDocument();
+    // Its summary is ready (#120): from the card, and in the top line for the month's first week.
+    expect(within(card).getByRole('link', { name: 'See the summary' })).toHaveAttribute(
+      'href',
+      '/journey/month/1',
+    );
+    expect(screen.getByText("December's summary is ready.")).toBeInTheDocument();
+  });
+
+  it("offers last month's summary only in the first week", async () => {
+    at('2027-01-08T10:00:00Z');
+    seed([{ ...december, result: 'reached' }, january], [log('2026-12-02', 24)]);
+    renderHome();
+    await screen.findByRole('region', { name: 'Running' });
+    expect(screen.queryByText("December's summary is ready.")).not.toBeInTheDocument();
   });
 
   it('is in Hebrew too', async () => {

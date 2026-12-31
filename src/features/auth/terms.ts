@@ -4,9 +4,12 @@ import { supabase } from '@/shared/lib/supabase';
 
 // The version every user accepts. A new version asks everyone to accept again on their next
 // sign-in (the complete-account screen). Beta terms published on 3.12 (#100); a lawyer reviews
-// them before launch, and that review brings a new version.
-export const TERMS_VERSION = 'beta-2026-12';
-export const TERMS_PUBLISHED_ON = '2026-12-03';
+// them before launch, and that review brings a new version. Updated on 17.12 without a new version
+// (#122): deleting the account moved into settings, a change in the user's favor. Launch version
+// on 30.12: the beta section became "First version", so everyone accepts again. The lawyer's
+// review moved to after launch.
+export const TERMS_VERSION = 'launch-2026-12';
+export const TERMS_PUBLISHED_ON = '2026-12-31';
 
 export type TermsStatus = {
   accepted: boolean;

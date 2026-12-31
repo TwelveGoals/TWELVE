@@ -18,3 +18,9 @@ test('the verify-email screen is reachable signed out', async ({ page }) => {
   await page.goto('/verify-email');
   await expect(page.getByRole('heading', { level: 1, name: 'Verify your email' })).toBeAttached();
 });
+
+// The build once dropped the standard property and kept only the -webkit- one, which Chrome ignores.
+test('the built styles keep the glass blur', async ({ page }) => {
+  await page.goto('/sign-in');
+  await expect(page.getByLabel('Email')).toHaveCSS('backdrop-filter', /blur/);
+});

@@ -163,13 +163,16 @@ export function StoryPage() {
           {STORY_MONTHS.map((month, index) => {
             const lit = index < revealed;
             const state = !lit ? styles.hidden : month.achieved ? styles.achieved : styles.missed;
+            const longMonth = monthName(index, { month: 'long', year: 'numeric' });
+            // Lit, the dot shows only an icon, so the label names it. Hidden, it shows its number:
+            // the name starts with that number, then what the button does (WCAG 2.5.3).
             const label = lit
               ? t('story.stationLabel', {
-                  month: monthName(index, { month: 'long', year: 'numeric' }),
+                  month: longMonth,
                   challenge: t(`story.months.${month.key}`),
                   result: month.achieved ? t('story.achieved') : t('story.notAchieved'),
                 })
-              : t('story.reveal', { month: monthName(index, { month: 'long', year: 'numeric' }) });
+              : undefined;
             return (
               <li key={month.key} className={styles.station}>
                 <button
@@ -182,7 +185,12 @@ export function StoryPage() {
                   {lit ? (
                     <Icon name={month.achieved ? 'check' : 'x'} />
                   ) : (
-                    <span className={styles.number}>{index + 1}</span>
+                    <>
+                      <span className={styles.number}>{index + 1}</span>
+                      <span className={styles.srOnly}>
+                        . {t('story.reveal', { month: longMonth })}
+                      </span>
+                    </>
                   )}
                 </button>
                 <span className={styles.month} aria-hidden="true">

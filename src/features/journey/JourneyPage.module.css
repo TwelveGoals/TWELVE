@@ -36,6 +36,32 @@
       'detail calendar'
       'detail day';
     column-gap: var(--sp-8);
+    /* Rows keep their content's height, even when the page is taller than them. */
+    align-content: start;
+  }
+
+  /* No day open: no row for it. */
+  .page:not(:has(.dayCard)) {
+    grid-template-areas:
+      'summary summary'
+      'stations calendar'
+      'detail calendar';
+    /* The calendar's extra height goes to the month, not to a gap under the twelve. */
+    grid-template-rows: auto auto 1fr;
+  }
+}
+
+/* Tablet and desktop: the month and the calendar end on one line, so no hole is left under
+   either (#134). The month's words sit in its middle; the calendar's key goes to its bottom. */
+@container app (min-width: 640px) {
+  .page > .detail {
+    align-self: stretch;
+    align-content: center;
+  }
+
+  .page > .calendarCard {
+    align-self: stretch;
+    align-content: space-between;
   }
 }
 
@@ -161,7 +187,7 @@
   border: 1.5px dashed var(--line);
   background: transparent;
   box-shadow: none;
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 /* This month breathes: "you are here" (as on home). */
@@ -242,7 +268,7 @@
 .icon[data-empty='true'] {
   border: 1.5px dashed var(--line);
   background: transparent;
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 .icon svg {
@@ -337,7 +363,7 @@
 
 .weekday {
   padding-block-end: 2px;
-  color: var(--faint);
+  color: var(--subtle);
   font-size: var(--fs-caption);
   text-align: center;
 }
@@ -377,7 +403,7 @@ button.day {
 }
 
 .day[data-kind='future'] {
-  color: var(--faint);
+  color: var(--subtle);
 }
 
 .day[aria-pressed='true'] {
@@ -486,4 +512,14 @@ button.day {
   .station[data-state='current'] .dot::after {
     display: none;
   }
+}
+
+/* Read by screen readers only. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

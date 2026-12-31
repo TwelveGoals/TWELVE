@@ -90,6 +90,15 @@ describe('the bell (#92)', () => {
     expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
   });
 
+  it('leads a month summary to its own page (#120)', async () => {
+    rows = [row('a', 'month_summary', { month: '2026-12-01', index: 1 }, 1)];
+    renderBell();
+    fireEvent.click(await screen.findByRole('button', { name: 'Notifications, 1 new' }));
+    const link = within(screen.getByRole('dialog', { name: 'Notifications' })).getByRole('link');
+    expect(link).toHaveTextContent("December's summary is ready. A look back at the month.");
+    expect(link).toHaveAttribute('href', '/journey/month/1');
+  });
+
   it('does not call the database to mark read when nothing is new', async () => {
     rows = [row('a', 'checkin_open', { week: '2026-11-29' }, 5, true)];
     renderBell();
