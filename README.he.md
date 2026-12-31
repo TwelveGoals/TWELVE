@@ -130,11 +130,11 @@ cp .env.example .env.local
 
 </div>
 
-תוצאה צפויה: קובץ `.env.local` חדש עם ערכים ריקים. Git מתעלם ממנו.
+תוצאה צפויה: קובץ <code dir="ltr">.env.local</code> חדש עם ערכים ריקים. Git מתעלם ממנו.
 
 **4. מילוי הערכים**
 
-‏_Staging:_ מעתיקים את שני הערכים מלוח הבקרה של Supabase, תחת <span dir="ltr">`twelve-staging` > Project Settings > API Keys</span>.
+‏<em>Staging:</em> מעתיקים את שני הערכים מלוח הבקרה של Supabase, תחת <span dir="ltr">`twelve-staging` > Project Settings > API Keys</span>.
 
 _מקומי:_ מפעילים את Supabase על המחשב כש-Docker Desktop פועל. ההרצה הראשונה מורידה כמה GB.
 
@@ -171,7 +171,7 @@ npm run dev
 
 </div>
 
-תוצאה צפויה: `Local: http://localhost:5173/`. פותחים את הכתובת ורואים את מסך הכניסה, ושם אפשר ליצור חשבון.
+תוצאה צפויה: <code dir="ltr">Local: http://localhost:5173/</code>. פותחים את הכתובת ורואים את מסך הכניסה, ושם אפשר ליצור חשבון.
 
 ### משתני סביבה
 
@@ -182,13 +182,13 @@ npm run dev
 | `VITE_VAPID_PUBLIC_KEY`         | לא   | מפתח ה-VAPID הציבורי של staging. בלעדיו, התראות לטלפון אינן זמינות      |
 | `VITE_SENTRY_DSN`               | לא   | מוגדר רק בסביבת Production של Cloudflare. בסביבה המקומית לא ממלאים אותו |
 
-כל מה שמתחיל ב-`VITE_` נשלח לדפדפן. לעולם אין לשים כאן מפתח סודי או מפתח `service_role`.
+כל מה שמתחיל ב-<code dir="ltr">VITE_</code> נשלח לדפדפן. לעולם אין לשים כאן מפתח סודי או מפתח `service_role`.
 
 ### פתרון בעיות
 
 | בעיה                                                    | מה לעשות                                                                           |
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| בקונסול כתוב `Missing VITE_SUPABASE_URL`                | למלא את `.env.local`                                                               |
+| בקונסול כתוב `Missing VITE_SUPABASE_URL`                | למלא את <code dir="ltr">.env.local</code>                                          |
 | בקונסול כתוב שהמפתח הציבורי "holds a secret key"        | להחליף אותו במפתח הציבורי (publishable key)                                        |
 | באתר מופיע פס של שעון בדיקות ותאריך אחר                 | השעון של staging הוזז. ראו [שעון בדיקות](docs/supabase.md#test-clock-staging-only) |
 | `db:push`, `link` או `migration list` לא מצליחים להתחבר | הרשת חוסמת את הפורטים של מסד הנתונים. ראו [רשת](docs/supabase.md#network)          |
@@ -209,7 +209,7 @@ npm run dev
 | `npm run i18n:check`     | בדיקה שב-en.json וב-he.json יש אותם מפתחות                                    |
 | `npm test`               | בדיקות יחידה (Vitest)                                                         |
 | `npm run test:e2e`       | בדיקות קצה לקצה (Playwright). בפעם הראשונה: `npx playwright install chromium` |
-| `npm run supabase:check` | בדיקה ש-`.env.local` מתחבר לפרויקט Supabase                                   |
+| `npm run supabase:check` | בדיקה ש-<code dir="ltr">.env.local</code> מתחבר לפרויקט Supabase              |
 | `npm run db:types`       | יצירת טיפוסי TypeScript מסכמת מסד הנתונים (staging)                           |
 | `npm run db:push`        | החלת מיגרציות חדשות על הפרויקט המקושר                                         |
 | `npm run db:test`        | בדיקות מסד נתונים (pgTAP) מול ה-Supabase המקומי                               |
@@ -223,13 +223,13 @@ src/
   app/        נקודת הכניסה, נתיבים, ספקי הקשר
   features/   תיקייה לכל יכולת
   domain/     כללי המוצר כחישובים טהורים ובדוקים
-  shared/     רכיבי ממשק, hooks, ספריות עזר
+  shared/     רכיבי ממשק, הוקים, ספריות עזר
   locales/    en.json, he.json
   styles/     tokens.css, global.css
-supabase/     מיגרציות, פונקציות, תבניות אימייל, קטעי SQL, בדיקות מסד נתונים
-e2e/          בדיקות Playwright
+supabase/     מיגרציות, פונקציות, תבניות אימייל, קטעי שאילתות, בדיקות מסד נתונים
+e2e/          בדיקות קצה לקצה
 scripts/      כלי עזר (למשל בדיקה שמפתחות התרגום תואמים)
-docs/         מדריכים ותמונות ל-README
+docs/         מדריכים ותמונות לקובץ הזה
 ```
 
 </div>
@@ -242,17 +242,17 @@ docs/         מדריכים ותמונות ל-README
 | Staging            | `develop` | https://develop.twelve-goals.pages.dev | `twelve-staging` |
 | תצוגה מקדימה של PR | ענף אחר   | הקישור מופיע ב-PR                      | `twelve-staging` |
 
-האתר מתארח ב-Cloudflare Pages (פרויקט `twelve-goals`). משתני `VITE_SUPABASE_*` מוגדרים שם בנפרד ל-Production ול-Preview.
+האתר מתארח ב-Cloudflare Pages (פרויקט `twelve-goals`). משתני <code dir="ltr">VITE_SUPABASE_*</code> מוגדרים שם בנפרד ל-Production ול-Preview.
 
 ### בדיקות
 
 - **בדיקות יחידה** (`npm test`) נמצאות ליד הקוד שהן בודקות. ה-CI מריץ אותן בכל pull request, יחד עם בדיקת הטיפוסים, lint, עיצוב הקוד, בדיקת התרגום והבנייה.
-- **בדיקות מסד נתונים** (`npm run db:test`) רצות מול Supabase מקומי. ה-CI מריץ אותן כש-`supabase/` משתנה.
+- **בדיקות מסד נתונים** (`npm run db:test`) רצות מול Supabase מקומי. ה-CI מריץ אותן כש-<code dir="ltr">supabase/</code> משתנה.
 - **בדיקות קצה לקצה** (`npm run test:e2e`) רצות ב-CI על pull requests אל `main`.
 
 ### תהליך העבודה
 
-‏`main` = production, ‏`develop` = staging. ענף לכל משימה (`feat/`, `fix/`, `chore/`), pull request אל `develop`, בדיקות ירוקות ואישור של השותפה השנייה לפני המיזוג.
+‏<span dir="ltr">`main` = production</span>, <span dir="ltr">`develop` = staging</span>. ענף לכל משימה (<span dir="ltr">`feat/`, `fix/`, `chore/`</span>), pull request אל `develop`, בדיקות ירוקות ואישור של השותפה השנייה לפני המיזוג.
 
 ## תיעוד
 
