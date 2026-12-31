@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { CSSProperties } from 'react';
+import { challengeIn } from '@/features/journey/goalText';
 import type { Library } from '@/features/journey/journeySetup';
 import { practiceRoot } from '@/features/practice/practice';
 import { supabase } from '@/shared/lib/supabase';
@@ -52,4 +53,21 @@ export function categoryColors(library: Library, skillId: string | null) {
     '--cat': `var(--cat-${code})`,
     '--cat-grad': `var(--grad-cat-${code})`,
   } as CSSProperties;
+}
+
+// Formats a date of the form YYYY-MM-DD, read as a calendar day (no time zone shift).
+export function formatDay(day: string, language: string, options: Intl.DateTimeFormatOptions) {
+  return new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
+    new Date(`${day}T00:00:00Z`),
+  );
+}
+
+// The challenge in words: the user's own wording, or the skill's description.
+export function challengeOf(
+  station: { challenge: string | null; skillId: string | null },
+  library: Library,
+  language: string,
+) {
+  const skill = library.skills.find((s) => s.id === station.skillId);
+  return challengeIn(station.challenge, skill, language).title;
 }

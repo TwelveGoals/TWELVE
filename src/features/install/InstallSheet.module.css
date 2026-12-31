@@ -1,0 +1,409 @@
+/* The install screen (31.12): option 3 of the demo, lighter (Miri): a light glass sheet with soft
+   tints of the brand, sea blue and amber, dark text; the gradient only on the main button. A sheet
+   from the bottom on a phone, a dialog in the middle from 640px, like the log. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 10, 40, 0.38);
+  animation: fade 0.3s ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 61;
+  display: grid;
+  gap: var(--sp-6);
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-3) var(--sp-8) calc(var(--sp-8) + env(safe-area-inset-bottom));
+  border: 1px solid var(--glass-line);
+  border-bottom: 0;
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  background:
+    radial-gradient(120% 60% at 85% 0%, var(--brand-soft), transparent 70%),
+    radial-gradient(90% 50% at 0% 10%, var(--accent-soft), transparent 70%), var(--glass-strong);
+  color: var(--text);
+  box-shadow: 0 -12px 40px rgba(40, 20, 120, 0.22);
+  backdrop-filter: var(--glass-sheet-filter);
+  animation: sheet-up 0.45s var(--ease-out) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: min(480px, calc(100vw - 48px));
+    max-height: min(90dvh, 860px);
+    padding-bottom: var(--sp-8);
+    border-bottom: 1px solid var(--glass-line);
+    border-radius: var(--r-sheet);
+    transform: translate(-50%, -50%);
+    animation: dialog-in 0.35s var(--ease-out) both;
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 24px));
+    }
+  }
+}
+
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  min-height: var(--target-secondary);
+}
+
+.grip {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--faint);
+  opacity: 0.6;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .grip {
+    display: none;
+  }
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--target-secondary);
+  height: var(--target-secondary);
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---- The phone: a light device with the app's icon and a notification ---- */
+.hero {
+  display: grid;
+  place-items: center;
+  margin-top: calc(var(--sp-5) * -1);
+}
+
+.device {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-2);
+  width: 132px;
+  height: 172px;
+  padding-top: 30px;
+  border: 1px solid var(--glass-line);
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 60% at 30% 20%, var(--accent-soft), transparent 70%),
+    radial-gradient(80% 60% at 80% 90%, var(--warn-soft), transparent 70%), var(--glass-strong);
+  box-shadow: var(--shadow);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.notch {
+  position: absolute;
+  top: 9px;
+  width: 38px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--faint);
+  opacity: 0.5;
+}
+
+.appIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 6px 18px rgba(91, 63, 217, 0.22),
+    inset 0 0 0 1px var(--glass-line);
+}
+
+.appName {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+/* The notification that pops out of the phone's side. */
+.toast {
+  position: absolute;
+  inset-inline-start: -46px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 150px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--brand-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-filter);
+  animation: pop 0.6s var(--ease-spring) 0.5s both;
+}
+
+.toast svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ---- Words ---- */
+.eyebrow {
+  color: var(--brand-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.title {
+  margin-top: calc(var(--sp-4) * -1);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-heading);
+  text-align: center;
+}
+
+.lead {
+  margin-top: calc(var(--sp-3) * -1);
+  color: var(--muted);
+  text-align: center;
+}
+
+.benefits,
+.steps {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+}
+
+.benefit b {
+  display: block;
+  font-weight: var(--fw-bold);
+}
+
+.benefit small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.benefitIcon,
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.benefitIcon svg,
+.stepIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-tone='brand'] {
+  --soft: var(--brand-soft);
+  --ink: var(--brand-ink);
+}
+
+[data-tone='accent'] {
+  --soft: var(--accent-soft);
+  --ink: var(--accent-ink);
+}
+
+[data-tone='warm'] {
+  --soft: var(--warn-soft);
+  --ink: var(--warn-ink);
+}
+
+.calm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  color: var(--subtle);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+
+.calm svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--accent-ink);
+}
+
+/* ---- The steps ---- */
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-btn);
+  background: var(--glass);
+  font-weight: var(--fw-semibold);
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepIcon {
+  --soft: var(--brand-soft);
+  --ink: var(--brand-ink);
+}
+
+.step:last-child .stepIcon {
+  --soft: var(--accent-soft);
+  --ink: var(--accent-ink);
+}
+
+/* ---- Buttons ---- */
+.actions {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: var(--target-primary);
+  padding-inline: var(--sp-7);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--grad-brand) border-box;
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  box-shadow: var(--glow-brand);
+}
+
+.primary svg {
+  width: 18px;
+  height: 18px;
+}
+
+.later {
+  justify-self: center;
+  min-height: var(--target-secondary);
+  padding-inline: var(--sp-6);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.primary:hover,
+.later:hover,
+.close:hover {
+  filter: var(--hover-filter);
+}
+
+.primary:active,
+.later:active {
+  transform: var(--pressed-shift);
+}
+
+.primary:focus-visible,
+.later:focus-visible,
+.close:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .sheet,
+  .device,
+  .toast {
+    animation: none;
+  }
+}
