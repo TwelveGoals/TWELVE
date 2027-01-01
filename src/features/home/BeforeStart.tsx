@@ -131,7 +131,8 @@ function Countdown({
   skill: string | null;
 }) {
   const { t } = useTranslation();
-  const count = useCountUp(daysLeft, 0, Math.min(daysLeft + 9, 31));
+  // Whole days only: the count runs through fractions on its way down.
+  const count = Math.round(useCountUp(daysLeft, 0, Math.min(daysLeft + 9, 31)));
   const monthLength = Number(addDays(startsOn, -1).slice(8, 10));
   const passed = Math.min(1, Math.max(0.04, 1 - daysLeft / monthLength));
   const radius = 70;
