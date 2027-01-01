@@ -25,6 +25,7 @@ import {
   bestValue,
   type ClockUnit,
   openCheckinWeek,
+  weekHasCheckin,
   plannedHours,
   toClock,
 } from '@/domain/practice';
@@ -343,8 +344,7 @@ function MonthCards({
     Math.round(useCountUp(loggedMinutes / 60, 6 * STAGGER_MS + COUNT_MS / 3) * 10) / 10;
 
   const week = openCheckinWeek(today);
-  const weekInJourney =
-    week != null && status.journeyStartsOn != null && addDays(week, 6) >= status.journeyStartsOn;
+  const weekInJourney = week != null && weekHasCheckin(week, status.journeyStartsOn);
   const { data: checkinDone } = useCheckinDone(session?.user.id, weekInJourney ? week : null);
 
   return (

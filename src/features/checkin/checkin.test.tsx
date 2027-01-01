@@ -213,6 +213,15 @@ describe('the weekly check-in', () => {
     ).toBeInTheDocument();
   });
 
+  it('has no check-in in a first week that starts on Thursday or later', async () => {
+    // As on 1 January 2027, a Friday: the journey starts on Thursday 10 December.
+    rows.journeys = [{ id: 'j-1', starts_on: '2026-12-10', stations: [december] }];
+    renderAt(paths.checkIn);
+    expect(
+      await screen.findByText('The weekly check-in opens on Thursday, December 17.'),
+    ).toBeInTheDocument();
+  });
+
   it('opens a week already sent with its answers, to change until Saturday night', async () => {
     seed([{ id: 'c-1', feeling: 2, helped: 'Started small · Ran with a friend', hindered: null }]);
     renderAt(paths.checkIn);
