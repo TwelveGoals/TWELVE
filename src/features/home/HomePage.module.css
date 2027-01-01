@@ -552,11 +552,47 @@
       'cta cta';
     gap: var(--card-gap);
   }
+
+  /* No empty rows (and their gaps) without the check-in. */
+  .layout:not(:has([data-slot='checkin'])) {
+    grid-template-areas:
+      'note note'
+      'head head'
+      'month record'
+      'month timer'
+      'pace hours'
+      'strip strip'
+      'cta cta';
+  }
 }
 
 @container app (min-width: 640px) and (max-width: 1023px) {
   .layout:not(:has([data-slot='checkin'])) [data-slot='cta'] {
     grid-column: 1 / -1;
+  }
+}
+
+/* No holes when a card is not shown (Miri, 1.1.2027): the pace is hidden on the month's first day
+   (rule 6), and the record for a done-or-not goal. The cards beside them take their place. */
+@container app (min-width: 640px) {
+  .layout:not(:has([data-slot='record'])) [data-slot='timer'] {
+    grid-row: record-start / timer-end;
+  }
+}
+
+@container app (min-width: 640px) and (max-width: 1023px) {
+  .layout:not(:has([data-slot='pace'])) [data-slot='hours'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@container app (min-width: 1024px) {
+  .layout:not(:has([data-slot='pace'])) [data-slot='timer'] {
+    grid-column: timer-start / pace-end;
+  }
+
+  .layout:not(:has([data-slot='record'])) [data-slot='pace'] {
+    grid-row: record-start / timer-end;
   }
 }
 
